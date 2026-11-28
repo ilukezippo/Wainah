@@ -41,7 +41,14 @@ class MainActivity : AppCompatActivity() {
         val app = app
         setContent {
             val settings by app.settings.flow.collectAsState(initial = Settings())
-            WainahTheme(settings.theme) { AppNav(app) }
+            var splash by remember { mutableStateOf(savedInstanceState == null) }
+            LaunchedEffect(Unit) { kotlinx.coroutines.delay(1400); splash = false }
+            WainahTheme(settings.theme) {
+                androidx.compose.animation.Crossfade(splash, label = "splash") { s ->
+                    if (s) com.ilukezippo.wainah.ui.SplashScreen()
+                    else androidx.compose.material3.Surface(color = androidx.compose.material3.MaterialTheme.colorScheme.background) { AppNav(app) }
+                }
+            }
         }
     }
 }
