@@ -46,6 +46,12 @@ class WebViewFetcher(private val context: Context, private val settleMs: Long = 
             web.stopLoading(); web.destroy()
             if (cont.isActive) cont.resume(html)
         }
+        // Off-screen WebViews have no size; give it a phone-sized viewport so lazy-loaded product grids render.
+        web.measure(
+            android.view.View.MeasureSpec.makeMeasureSpec(1080, android.view.View.MeasureSpec.EXACTLY),
+            android.view.View.MeasureSpec.makeMeasureSpec(2400, android.view.View.MeasureSpec.EXACTLY),
+        )
+        web.layout(0, 0, 1080, 2400)
         web.settings.apply {
             javaScriptEnabled = true
             domStorageEnabled = true

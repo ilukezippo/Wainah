@@ -109,6 +109,31 @@ class HttpStoreFetcherTest {
         s.shutdown()
     }
 
+    @Test fun shopifyStyleBracketsInUrl() = runTest {
+        val s = MockWebServer()
+        s.enqueue(MockResponse().setBody("""{"resources":{"results":{"products":[{"title":"PS5","price":"149.900","url":"/products/ps5","available":true}]}}}"""))
+        val r = StoreRecipe("sh", "sh", "sh", "", s.url("/").toString(), Group.LOCAL, method = Method.API,
+            searchUrl = s.url("/").toString() + "search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+            fields = FieldMap("resources.results.products", "title", "price", link = "url", linkPrefix = s.url("/").toString()))
+        val out = HttpStoreFetcher(OkHttpClient()).fetch(r, "ps 5")
+        assertEquals("PS5", out.single().name)
+        assertTrue(s.takeRequest().path!!.contains("q=ps%205"))
+        s.shutdown()
+    }
+
+    @Test fun bigPageExtractsQuickly() {
+        val cards = (1..400).joinToString("") { """<div class="c"><a href="/p/$it"><img src="/i/$it.jpg"></a><h3>Item $it</h3><div><div><span>KWD</span><b>$it.500</b></div></div></div>""" }
+        val filler = (1..3000).joinToString("") { "<div><div><div><span>text $it</span></div></div></div>" }
+        val html = "<html><body><div>$filler</div><section>$cards</section></body></html>"
+        com.ilukezippo.dawwar.core.extract.AutoExtractor.extract(html, "https://x.com/s", r0) // JIT warm-up
+        val t0 = System.nanoTime()
+        val out = com.ilukezippo.dawwar.core.extract.AutoExtractor.extract(html, "https://x.com/s", r0)
+        val ms = (System.nanoTime() - t0) / 1_000_000
+        assertEquals(400, out.size)
+        assertTrue("took $ms ms", ms < 500)
+    }
+    private val r0 = StoreRecipe("x", "x", "x", "", "https://x.com", Group.LOCAL, method = Method.WEBVIEW)
+
     @Test(expected = BlockedException::class) fun status403Blocked() = runTest {
         val s = MockWebServer(); s.enqueue(MockResponse().setResponseCode(403))
         try { HttpStoreFetcher(OkHttpClient()).fetch(recipeFor(s), "x") } finally { s.shutdown() }
