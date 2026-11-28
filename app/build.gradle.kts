@@ -6,6 +6,11 @@ plugins {
 }
 
 android {
+    applicationVariants.all {
+        outputs.all {
+            (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName = "Dawwar-v${versionName}.apk"
+        }
+    }
     namespace = "com.ilukezippo.dawwar"
     compileSdk = 35
     defaultConfig {
@@ -15,8 +20,20 @@ android {
         versionCode = 1
         versionName = "1.0"
     }
+    signingConfigs {
+        create("release") {
+            val ks = System.getenv("DAWWAR_KEYSTORE") ?: (project.findProperty("dawwarKeystore") as String?)
+            if (ks != null) {
+                storeFile = file(ks)
+                storePassword = System.getenv("DAWWAR_KEY_PASS") ?: project.findProperty("dawwarKeyPass") as String?
+                keyAlias = "dawwar"
+                keyPassword = storePassword
+            }
+        }
+    }
     buildTypes {
         release {
+            signingConfig = signingConfigs.getByName("release").takeIf { it.storeFile != null }
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
