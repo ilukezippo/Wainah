@@ -464,6 +464,7 @@
    "method": "HTML",
    "searchUrl": "https://www.taw9eel.com/en/catalogsearch/result/?q={query}",
    "categories": [
+    "groceries",
     "marketplaces",
     "electronics",
     "home"

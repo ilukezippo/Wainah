@@ -50,7 +50,7 @@ S = [
  page("andalus","Andalus","الأندلس","https://andalus.com.kw/en/","https://andalus.com.kw/en/catalogsearch/result/?q={query}","HTML",["electronics","home"]),
  page("sssports","Sun & Sand Sports","صن آند ساند سبورتس","https://en-kw.sssports.com/","https://en-kw.sssports.com/search?q={query}","HTML",["sports","fashion"]),
  page("cityhyper","City Hypermarket","سيتي هايبر ماركت","https://www.cityhyper.com/","https://www.cityhyper.com/product-search/?q={query}","WEBVIEW",["groceries","home","electronics"]),
- page("taw9eel","Taw9eel","توصيل","https://www.taw9eel.com/en/","https://www.taw9eel.com/en/catalogsearch/result/?q={query}","HTML",["marketplaces","electronics","home"]),
+ page("taw9eel","Taw9eel","توصيل","https://www.taw9eel.com/en/","https://www.taw9eel.com/en/catalogsearch/result/?q={query}","HTML",["groceries","marketplaces","electronics","home"]),
  shopify("future","Future Store","فيوتشر","https://future.com.kw/",["phones","electronics"]),
  shopify("wibi","WiBi","وي بي","https://wibi.com.kw/",["electronics","phones","home"]),
  shopify("webstore","Web Store","ويب ستور","https://webstoreshops.com/",["phones","electronics"]),
