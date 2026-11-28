@@ -10,7 +10,7 @@ object HtmlExtractor {
     private val lazyAttrs = listOf("data-src", "data-lazy-src", "data-original", "data-srcset", "srcset")
 
     fun extract(html: String, baseUrl: String, recipe: StoreRecipe): List<ProductResult> {
-        val f = recipe.fields ?: return emptyList()
+        val f = recipe.fields ?: return AutoExtractor.extract(html, baseUrl, recipe)
         val doc = runCatching { Jsoup.parse(html, baseUrl) }.getOrNull() ?: return emptyList()
         return doc.select(f.items).mapNotNull { card ->
             val name = value(card, f.name)?.trim()?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null

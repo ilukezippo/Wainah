@@ -23,6 +23,8 @@ data class FieldMap(
     /** Prefix for relative links/images when the response has no base URL (API responses). */
     val linkPrefix: String? = null,
     val imagePrefix: String? = null,
+    /** Appended to API links (e.g. Xcite slug + "/p"). */
+    val linkSuffix: String? = null,
 )
 
 @Serializable

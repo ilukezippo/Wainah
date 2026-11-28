@@ -1,0 +1,118 @@
+package com.ilukezippo.dawwar.core.extract
+
+import com.ilukezippo.dawwar.core.price.PriceParser
+import com.ilukezippo.dawwar.core.recipe.StoreRecipe
+import com.ilukezippo.dawwar.core.search.ProductResult
+import com.ilukezippo.dawwar.core.search.StockStatus
+import org.jsoup.Jsoup
+import org.jsoup.nodes.Element
+
+/**
+ * Finds product cards on any search-results page without store-specific selectors:
+ * price-looking text → nearest ancestor holding a link and an image = card;
+ * the most common card shape wins (drops header cart totals, banners, etc.).
+ */
+object AutoExtractor {
+    private const val CUR = """(?:KWD|K\.?D\.?|د\.ك|دينار)"""
+    private const val NUM = """[\d٠-٩][\d.,٫٬]*"""
+    private val price = Regex("""(?i)(?<![A-Za-z])$CUR\s*$NUM|$NUM\s*$CUR(?![A-Za-z])""")
+    private val skipImg = Regex("""(?i)placeholder|\.svg|icon|logo|wishlist|badge|sprite|loader|spinner|blank\.""")
+    private val outOfStock = Regex("""(?i)out of stock|sold out|unavailable|غير متوفر|نفذ|نفدت""")
+    private val oldPriceSel = "s, del, strike, [class*=compare], [class*=old], [class*=was], [class*=strike], [class*=regular], [class*=before]"
+    private val lazyAttrs = listOf("data-src", "data-lazy-src", "data-original", "data-srcset", "srcset", "src")
+
+    fun extract(html: String, baseUrl: String, recipe: StoreRecipe): List<ProductResult> {
+        val doc = runCatching { Jsoup.parse(html, baseUrl) }.getOrNull() ?: return emptyList()
+        doc.select("script, style, noscript, svg").remove()
+        val priceNodes = doc.body()?.select("*").orEmpty().filter { e ->
+            val t = e.text()
+            t.length <= 40 && price.containsMatchIn(t) && e.children().none { price.containsMatchIn(it.text()) } &&
+                e.closest(oldPriceSel) == null
+        }
+        val cards = LinkedHashSet<Element>()
+        for (p in priceNodes) {
+            var e: Element? = p
+            var depth = 0
+            while (e != null && depth < 12 && e.tagName() != "body") {
+                if (e.text().length > 900) break
+                val hasLink = (e.tagName() == "a" && e.hasAttr("href")) || e.selectFirst("a[href]") != null
+                if (hasLink && e.selectFirst("img") != null) { cards.add(e); break }
+                e = e.parent(); depth++
+            }
+        }
+        val candidates = cards.filter { c -> c.closest("header, nav, footer") == null && cards.none { o -> o !== c && c.isAncestorOf(o) } }
+        if (candidates.isEmpty()) return emptyList()
+        val groups = candidates.groupBy(::signature)
+        val best = groups.values.maxBy { it.size }
+        val chosen = if (best.size >= 2) best else candidates
+        return chosen.mapNotNull { toResult(it, recipe) }.distinctBy { it.url }
+    }
+
+    private fun Element.isAncestorOf(other: Element): Boolean {
+        var p = other.parent()
+        while (p != null) { if (p === this) return true; p = p.parent() }
+        return false
+    }
+
+    private fun signature(e: Element): String {
+        val p = e.parent()
+        return e.tagName() + "." + e.classNames().sorted().joinToString(".") +
+            "<" + (p?.tagName() ?: "") + "." + (p?.classNames()?.sorted()?.joinToString(".") ?: "")
+    }
+
+    private fun toResult(card: Element, recipe: StoreRecipe): ProductResult? {
+        val link = (if (card.tagName() == "a") card else card.select("a[href]")
+            .firstOrNull { val h = it.attr("href"); h.isNotBlank() && !h.startsWith("#") && !h.startsWith("javascript") })
+            ?.absUrl("href")?.takeIf { it.startsWith("http") } ?: return null
+        val name = nameOf(card) ?: return null
+        val priceText = card.select("*").firstOrNull { e ->
+            price.containsMatchIn(e.text()) && e.text().length <= 40 &&
+                e.children().none { price.containsMatchIn(it.text()) } && e.closest(oldPriceSel) == null
+        }?.text()
+        val p = PriceParser.parse(priceText?.let { price.find(it)?.value })
+        val old = card.select(oldPriceSel).firstNotNullOfOrNull { PriceParser.parse(it.text()) }
+            ?.takeIf { p != null && it > p }
+        return ProductResult(
+            storeId = recipe.id,
+            name = name,
+            price = p,
+            oldPrice = old,
+            currency = recipe.currency,
+            imageUrl = imageOf(card),
+            url = link,
+            stock = if (outOfStock.containsMatchIn(card.text())) StockStatus.OUT_OF_STOCK else StockStatus.UNKNOWN,
+        )
+    }
+
+    private fun good(s: String?): String? = s?.trim()?.takeIf {
+        it.length >= 3 && !price.containsMatchIn(it) && it.any(Char::isLetter) && !Regex("(?i)placeholder|image \\d").matches(it)
+    }
+
+    private fun nameOf(card: Element): String? {
+        card.select("h1[title],h2[title],h3[title],h4[title],[data-qa*=name][title]").firstNotNullOfOrNull { good(it.attr("title")) }?.let { return it }
+        card.select("h1,h2,h3,h4,h5,h6").firstNotNullOfOrNull { good(it.text()) }?.let { return it }
+        card.select("[class*=title],[class*=name],[itemprop=name]").firstNotNullOfOrNull { good(it.text()) }?.let { return it }
+        card.select("a[title]").firstNotNullOfOrNull { good(it.attr("title")) }?.let { return it }
+        card.select("a").mapNotNull { good(it.ownText()) }.maxByOrNull { it.length }?.let { return it }
+        val leaves = card.select("*").filter { it.children().isEmpty() }.mapNotNull { good(it.text()) }
+            .filterNot { outOfStock.containsMatchIn(it) }
+        leaves.maxByOrNull { it.length }?.let { return it }
+        return card.select("img[alt]").firstNotNullOfOrNull { good(it.attr("alt")?.substringBefore(" - Image")) }
+    }
+
+    private fun imageOf(card: Element): String? {
+        for (img in card.select("img")) {
+            for (a in lazyAttrs) {
+                val raw = img.attr(a).trim().substringBefore(' ').substringBefore(',')
+                if (raw.isBlank() || raw.startsWith("data:")) continue
+                if (skipImg.containsMatchIn(raw) || skipImg.containsMatchIn(img.attr("alt"))) break
+                return when {
+                    raw.startsWith("//") -> "https:$raw"
+                    raw.startsWith("http") -> raw
+                    else -> runCatching { java.net.URI(img.baseUri()).resolve(raw).toString() }.getOrNull()
+                }
+            }
+        }
+        return null
+    }
+}
