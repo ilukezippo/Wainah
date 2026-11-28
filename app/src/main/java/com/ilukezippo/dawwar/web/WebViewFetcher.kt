@@ -1,0 +1,70 @@
+package com.ilukezippo.dawwar.web
+
+import android.annotation.SuppressLint
+import android.content.Context
+import android.os.Handler
+import android.os.Looper
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import com.ilukezippo.dawwar.core.extract.HtmlExtractor
+import com.ilukezippo.dawwar.core.extract.buildSearchUrl
+import com.ilukezippo.dawwar.core.recipe.StoreRecipe
+import com.ilukezippo.dawwar.core.search.BlockedException
+import com.ilukezippo.dawwar.core.search.MOBILE_UA
+import com.ilukezippo.dawwar.core.search.ProductResult
+import com.ilukezippo.dawwar.core.search.StoreFetcher
+import com.ilukezippo.dawwar.core.search.looksBlocked
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
+import org.json.JSONTokener
+import kotlin.coroutines.resume
+
+/** Fallback for JS-rendered stores: loads the search page off-screen and reads the rendered HTML. */
+class WebViewFetcher(private val context: Context, private val settleMs: Long = 2_500) : StoreFetcher {
+    private val gate = Semaphore(2)
+
+    override suspend fun fetch(recipe: StoreRecipe, query: String): List<ProductResult> = gate.withPermit {
+        val url = recipe.buildSearchUrl(query)
+        val html = withContext(Dispatchers.Main) { render(url) }
+        val items = withContext(Dispatchers.Default) { HtmlExtractor.extract(html, url, recipe) }
+        if (items.isEmpty() && looksBlocked(html)) throw BlockedException("bot check")
+        items
+    }
+
+    @SuppressLint("SetJavaScriptEnabled")
+    private suspend fun render(url: String): String = suspendCancellableCoroutine { cont ->
+        val web = WebView(context.applicationContext)
+        val handler = Handler(Looper.getMainLooper())
+        var finished = false
+        fun done(html: String) {
+            if (finished) return
+            finished = true
+            handler.removeCallbacksAndMessages(null)
+            web.stopLoading(); web.destroy()
+            if (cont.isActive) cont.resume(html)
+        }
+        web.settings.apply {
+            javaScriptEnabled = true
+            domStorageEnabled = true
+            userAgentString = MOBILE_UA
+            loadsImagesAutomatically = false
+            blockNetworkImage = true
+        }
+        web.webViewClient = object : WebViewClient() {
+            override fun onPageFinished(view: WebView, u: String) {
+                handler.removeCallbacksAndMessages(null)
+                handler.postDelayed({
+                    view.evaluateJavascript("document.documentElement.outerHTML") { raw ->
+                        val html = runCatching { JSONTokener(raw).nextValue() as String }.getOrDefault("")
+                        done(html)
+                    }
+                }, settleMs)
+            }
+        }
+        cont.invokeOnCancellation { handler.post { if (!finished) { finished = true; web.stopLoading(); web.destroy() } } }
+        web.loadUrl(url)
+    }
+}
