@@ -30,6 +30,8 @@ class SearchEngine(
     private val fetchers: Map<Method, StoreFetcher>,
     private val clock: () -> Long,
     private val timeoutMs: Long = 15_000,
+    /** Hidden-browser stores (and HTML stores that may fall back to it) render pages, so they get longer. */
+    private val slowTimeoutMs: Long = 25_000,
     private val cacheMs: Long = 10 * 60_000,
 ) {
     private data class Entry(val at: Long, val items: List<ProductResult>)
@@ -56,7 +58,8 @@ class SearchEngine(
             }
             val fetcher = fetchers[store.method] ?: return@launch finish(store.id, StoreStatus.Failed("unsupported"))
             try {
-                val items = withTimeout(timeoutMs) { fetcher.fetch(store, query) }
+                val limit = if (store.method == Method.API) timeoutMs else slowTimeoutMs
+                val items = withTimeout(limit) { fetcher.fetch(store, query) }
                 cache[key] = Entry(clock(), items)
                 finish(store.id, StoreStatus.Done(items.size), items)
             } catch (e: TimeoutCancellationException) {

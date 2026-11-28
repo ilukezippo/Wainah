@@ -12,7 +12,7 @@ import java.math.BigDecimal
 const val RATES_URL = "https://open.er-api.com/v6/latest/KWD"
 
 /** Units of each currency per 1 KWD, or null if unavailable. */
-suspend fun fetchRates(client: OkHttpClient, url: String = RATES_URL): Map<String, BigDecimal>? =
+@Suppress("unused") suspend fun fetchRates(client: OkHttpClient, url: String = RATES_URL): Map<String, BigDecimal>? =
     withContext(Dispatchers.IO) {
         runCatching {
             client.newCall(Request.Builder().url(url).build()).execute().use { resp ->

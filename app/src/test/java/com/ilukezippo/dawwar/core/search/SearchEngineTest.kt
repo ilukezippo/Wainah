@@ -37,8 +37,14 @@ class SearchEngineTest {
 
     @Test fun timeoutMarksFailed() = runTest {
         val f = FakeFetcher { delay(20_000); emptyList() }
-        val events = SearchEngine(mapOf(Method.HTML to f), { 0L }).search("q", listOf(store("a"))).toList()
+        val events = SearchEngine(mapOf(Method.API to f), { 0L }).search("q", listOf(store("a", Method.API))).toList()
         assertTrue(events.contains(SearchEvent.Status("a", StoreStatus.Failed("timeout"))))
+    }
+
+    @Test fun hiddenBrowserStoresGetLongerTimeout() = runTest {
+        val f = FakeFetcher { delay(20_000); listOf(item(it.id)) }
+        val events = SearchEngine(mapOf(Method.WEBVIEW to f), { 0L }).search("q", listOf(store("w", Method.WEBVIEW))).toList()
+        assertTrue(events.contains(SearchEvent.Status("w", StoreStatus.Done(1))))
     }
 
     @Test fun blockedExceptionMarksBlocked() = runTest {

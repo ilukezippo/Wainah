@@ -23,8 +23,8 @@ import org.json.JSONTokener
 import kotlin.coroutines.resume
 
 /** Fallback for JS-rendered stores: loads the search page off-screen and reads the rendered HTML. */
-class WebViewFetcher(private val context: Context, private val settleMs: Long = 2_500) : StoreFetcher {
-    private val gate = Semaphore(2)
+class WebViewFetcher(private val context: Context, private val settleMs: Long = 1_500) : StoreFetcher {
+    private val gate = Semaphore(5)
 
     override suspend fun fetch(recipe: StoreRecipe, query: String): List<ProductResult> = gate.withPermit {
         val url = recipe.buildSearchUrl(query)
