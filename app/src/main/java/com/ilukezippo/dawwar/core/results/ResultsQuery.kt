@@ -63,6 +63,10 @@ fun List<RankedResult>.applyQuery(q: ResultsQuery, recipes: Map<String, StoreRec
             (q.minKwd == null || (r.kwd != null && r.kwd.kwd >= q.minKwd)) &&
             (q.maxKwd == null || (r.kwd != null && r.kwd.kwd <= q.maxKwd))
     }
+    // Stores often return "popular" or loosely related items for unmatched searches; keep only decent matches
+    // in every sort. If nothing matches well (e.g. English query vs Arabic-only names), keep everything.
+    val best = filtered.maxOfOrNull { it.relevance } ?: 0.0
+    val relevant = if (best == 0.0) filtered else filtered.filter { it.relevance >= minOf(0.6, best) }
     val cmp: Comparator<RankedResult> = when (q.sort) {
         SortBy.RELEVANCE -> compareByDescending<RankedResult> { it.relevance }.then(priceAsc)
         SortBy.PRICE_ASC -> priceAsc
@@ -77,5 +81,5 @@ fun List<RankedResult>.applyQuery(q: ResultsQuery, recipes: Map<String, StoreRec
         }
         SortBy.STORE -> compareBy<RankedResult> { recipes[it.result.storeId]?.nameEn?.lowercase() ?: it.result.storeId }.then(priceAsc)
     }
-    return filtered.sortedWith(cmp)
+    return relevant.sortedWith(cmp)
 }

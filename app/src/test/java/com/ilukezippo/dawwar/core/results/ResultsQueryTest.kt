@@ -70,13 +70,40 @@ class ResultsQueryTest {
     @Test fun relevanceTiesBrokenByLowerPrice() {
         val out = ranked("ps5", pr("PS5 Slim", "150"), pr("PS5 Pro", "120"), pr("Xbox", "50"))
             .applyQuery(ResultsQuery(sort = SortBy.RELEVANCE), recipes)
-        assertEquals(listOf("PS5 Pro", "PS5 Slim", "Xbox"), out.map { it.result.name })
+        assertEquals(listOf("PS5 Pro", "PS5 Slim"), out.map { it.result.name })
     }
 
     @Test fun duplicatesCollapsed() {
         val out = ranked("tv", pr("tv", "1", url = "same"), pr("tv", "1", url = "same"))
             .applyQuery(ResultsQuery(), recipes)
         assertEquals(1, out.size)
+    }
+
+    @Test fun priceSortDropsWeakMatches() {
+        // From a real search: City Hypermarket returns unrelated groceries; other stores return older phones' protectors.
+        val q = "z fold 8 screen protector"
+        val out = ranked(q,
+            pr("KFM Sesame Burger Buns 8pcs", "0.220"),
+            pr("Hoda Screen Protector for Samsung Galaxy SIII", "0.250"),
+            pr("Screen Protector for Samsung Galaxy Z Fold 8 Ultra", "1.690"),
+            pr("Amayra Glass Screen Protector for Galaxy Z Fold8", "1.610"),
+        ).applyQuery(ResultsQuery(sort = SortBy.PRICE_ASC), recipes)
+        assertEquals(listOf("Amayra Glass Screen Protector for Galaxy Z Fold8", "Screen Protector for Samsung Galaxy Z Fold 8 Ultra"),
+            out.map { it.result.name })
+    }
+
+    @Test fun priceSortKeepsEverythingWhenNothingMatchesWell() {
+        // e.g. English query against Arabic-only product names: don't empty the list.
+        val out = ranked("fridge", pr("ثلاجة سامسونج", "100"), pr("ثلاجة ال جي", "90"))
+            .applyQuery(ResultsQuery(sort = SortBy.PRICE_ASC), recipes)
+        assertEquals(2, out.size)
+    }
+
+    @Test fun bestMatchAlsoDropsWeakMatches() {
+        val out = ranked("z fold 8 screen protector", pr("KFM Sesame Burger Buns", "0.2"),
+            pr("Hoda Screen Protector for Galaxy SIII", "0.25"), pr("Z Fold 8 Screen Protector", "2"))
+            .applyQuery(ResultsQuery(sort = SortBy.RELEVANCE), recipes)
+        assertEquals(listOf("Z Fold 8 Screen Protector"), out.map { it.result.name })
     }
 
     @Test fun storeSortByName() {

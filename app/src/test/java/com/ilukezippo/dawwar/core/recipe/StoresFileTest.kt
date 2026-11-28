@@ -13,7 +13,7 @@ class StoresFileTest {
     @Test fun allStoresParse() {
         val raw = Regex("\"id\":").findAll(assets.readText()).count() - file.categories.size
         assertEquals(raw, file.stores.size)
-        assertEquals(38, file.stores.size)
+        assertEquals(42, file.stores.size)
     }
     @Test fun idsUnique() = assertEquals(file.stores.size, file.stores.map { it.id }.toSet().size)
     @Test fun categoriesKnown() {
@@ -21,7 +21,7 @@ class StoresFileTest {
         file.stores.forEach { s -> assertTrue("${s.id} has no category", s.categories.isNotEmpty()); assertTrue(s.id, ids.containsAll(s.categories)) }
     }
     @Test fun searchUrlsHaveQueryOrPostBody() {
-        file.stores.filter { it.id != "yaboow" }.forEach { s ->
+        file.stores.filter { it.id !in setOf("yaboow", "grandhyper") }.forEach { s ->
             assertNotNull(s.id, s.searchUrl)
             assertTrue(s.id, s.searchUrl!!.contains("{query}") || s.postBody?.contains("{query}") == true)
         }

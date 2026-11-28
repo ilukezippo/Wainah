@@ -680,6 +680,72 @@
    "logo": "https://www.google.com/s2/favicons?domain=souq-kw.com&sz=128"
   },
   {
+   "id": "makani",
+   "nameEn": "Makani Foods",
+   "nameAr": "مكاني فودز",
+   "homepage": "https://makanifoods.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "groceries"
+   ],
+   "searchUrl": "https://makanifoods.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://makanifoods.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=makanifoods.com&sz=128"
+  },
+  {
+   "id": "drops",
+   "nameEn": "Drops",
+   "nameAr": "دروبس",
+   "homepage": "https://drops.me/en-kw",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://drops.me/en-kw/s?q={query}",
+   "categories": [
+    "groceries"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=drops.me&sz=128"
+  },
+  {
+   "id": "sultan",
+   "nameEn": "The Sultan Center",
+   "nameAr": "مركز سلطان",
+   "homepage": "https://www.sultan-center.com/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.sultan-center.com/sultansearchs?q={query}",
+   "categories": [
+    "groceries",
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.sultan-center.com&sz=128"
+  },
+  {
+   "id": "grandhyper",
+   "nameEn": "Grand Hypermarket",
+   "nameAr": "جراند هايبر ماركت",
+   "homepage": "https://kw.grandhyper.com/kw/en",
+   "group": "LOCAL",
+   "method": "LINK_ONLY",
+   "searchUrl": "https://kw.grandhyper.com/kw/en",
+   "categories": [
+    "groceries"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=kw.grandhyper.com&sz=128"
+  },
+  {
    "id": "ashya2",
    "nameEn": "Ashyaa",
    "nameAr": "أشياء",
