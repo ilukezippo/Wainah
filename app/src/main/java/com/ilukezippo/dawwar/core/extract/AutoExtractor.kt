@@ -18,7 +18,9 @@ object AutoExtractor {
     private val price = Regex("""(?i)(?<![A-Za-z])$CUR\s*$NUM|$NUM\s*$CUR(?![A-Za-z])""")
     private val skipImg = Regex("""(?i)placeholder|\.svg|icon|logo|wishlist|badge|sprite|loader|spinner|blank\.""")
     private val outOfStock = Regex("""(?i)out of stock|sold out|unavailable|غير متوفر|نفذ|نفدت""")
-    private val oldPriceSel = "s, del, strike, [class*=compare], [class*=old], [class*=was], [class*=strike], [class*=regular], [class*=before]"
+    private val inStock = Regex("""(?i)add to cart|add to bag|add to basket|buy now|in stock|available|أضف|اضف|اشتر|متوفر""")
+    // Whole-word class match: "old" must not hit Tailwind's "font-extrabold"/"bold".
+    private val oldPriceSel = "s, del, strike, [class~=(?i)(^|[\\s_-])(old|was|compare\\w*|strike\\w*|line-through|regular|before)([\\s_-]|$)]"
     private val lazyAttrs = listOf("data-src", "data-lazy-src", "data-original", "data-srcset", "srcset", "src")
 
     fun extract(html: String, baseUrl: String, recipe: StoreRecipe): List<ProductResult> {
@@ -80,8 +82,15 @@ object AutoExtractor {
             currency = recipe.currency,
             imageUrl = imageOf(card),
             url = link,
-            stock = if (outOfStock.containsMatchIn(card.text())) StockStatus.OUT_OF_STOCK else StockStatus.UNKNOWN,
+            stock = stockOf(card.text()),
         )
+    }
+
+    /** Out-of-stock wording wins (so "Unavailable"/"غير متوفر" aren't read as "available"/"متوفر"). */
+    private fun stockOf(text: String): StockStatus = when {
+        outOfStock.containsMatchIn(text) -> StockStatus.OUT_OF_STOCK
+        inStock.containsMatchIn(text) -> StockStatus.IN_STOCK
+        else -> StockStatus.UNKNOWN
     }
 
     private fun good(s: String?): String? = s?.trim()?.takeIf {

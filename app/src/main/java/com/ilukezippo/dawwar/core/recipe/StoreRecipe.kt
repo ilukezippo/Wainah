@@ -25,6 +25,8 @@ data class FieldMap(
     val imagePrefix: String? = null,
     /** Appended to API links (e.g. Xcite slug + "/p"). */
     val linkSuffix: String? = null,
+    /** Prices given in minor units (e.g. WooCommerce: 3 → "3999" means 3.999). */
+    val priceScale: Int = 0,
 )
 
 @Serializable

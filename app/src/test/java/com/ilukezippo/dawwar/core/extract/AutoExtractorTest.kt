@@ -81,6 +81,44 @@ class AutoExtractorTest {
         assertEquals(2, HtmlExtractor.extract(shopifyLike, "https://gulfstore.com/search?q=ps5", recipe).size)
     }
 
+    // Shapes taken from chipsorders.com and sheeel.com search results.
+    private val chipsLike = """<div class="grid">${(1..2).joinToString("") { i -> """
+      <div class="rounded-xl"><a href="/kw-en/product/uniq-optix-$i"><img src="/img/$i.webp"></a>
+        <span>40% off</span><a href="/kw-en/product/uniq-optix-$i"><h3>Uniq Optix Glass for Galaxy Z Fold 8 $i</h3></a>
+        <span class="block text-sm text-brand line-through">7.750 KWD</span><span class="text-lg font-extrabold">4.650 KWD</span>
+        <button class="rounded-full bg-brand">Add to cart</button><span class="font-medium">Available in 12 branches</span></div>""" }}</div>"""
+
+    private val sheeelLike = """<ol class="UNX-grid-block">${(1..2).joinToString("") { i -> """
+      <li class="item product product-item"><span class="discount-percent-item">Save 84%</span><a href="/en/cable-$i.html"><img src="/m/$i.jpg"></a>
+        <a href="/en/cable-$i.html">5A Type-C Cable $i by Samsung</a><span class="time">83 h : 9 m</span>
+        <span class="UNX-strike-price price">KD6.000</span><span class="product-deal-price price">KD0.990</span><span>Buy now</span></li>""" }}</ol>"""
+
+    @Test fun chipsInStockAndStruckOldPrice() {
+        val out = AutoExtractor.extract(chipsLike, "https://chipsorders.com/kw-en/search?q=fold", recipe)
+        assertEquals(2, out.size)
+        assertEquals(StockStatus.IN_STOCK, out[0].stock)
+        assertEquals(0, bd("4.650").compareTo(out[0].price))
+        assertEquals(0, bd("7.750").compareTo(out[0].oldPrice))
+    }
+
+    @Test fun sheeelBuyNowIsInStock() {
+        val out = AutoExtractor.extract(sheeelLike, "https://www.sheeel.com/en/catalogsearch/result/?q=samsung", recipe)
+        assertEquals(2, out.size)
+        assertEquals(StockStatus.IN_STOCK, out[0].stock)
+        assertEquals(0, bd("0.990").compareTo(out[0].price))
+        assertEquals(0, bd("6.000").compareTo(out[0].oldPrice))
+    }
+
+    @Test fun unavailableIsOutOfStockNotIn() {
+        val html = chipsLike.replace("Available in 12 branches", "Unavailable").replace("Add to cart", "Notify me")
+        assertEquals(StockStatus.OUT_OF_STOCK, AutoExtractor.extract(html, "https://chipsorders.com/", recipe)[0].stock)
+    }
+
+    @Test fun arabicAddToCartIsInStock() {
+        val html = chipsLike.replace("Add to cart", "أضف إلى السلة").replace("Available in 12 branches", "")
+        assertEquals(StockStatus.IN_STOCK, AutoExtractor.extract(html, "https://chipsorders.com/", recipe)[0].stock)
+    }
+
     @Test fun noProductsGivesEmpty() {
         assertTrue(AutoExtractor.extract("<html><body><p>No results for xyz</p></body></html>", "https://x.com", recipe).isEmpty())
     }
@@ -97,6 +135,20 @@ class AutoExtractorTest {
 }
 
 class JsonExtractorExtrasTest {
+    @Test fun wooCommerceMinorUnits() {
+        // Shape from souq-kw.com /wp-json/wc/store/v1/products (prices in thousandths of a KD).
+        val r = StoreRecipe("souq", "S", "S", "", "https://souq-kw.com/", Group.LOCAL, method = Method.API,
+            fields = com.ilukezippo.dawwar.core.recipe.FieldMap(items = "", name = "name", price = "prices.price",
+                oldPrice = "prices.regular_price", image = "images.0.src", link = "permalink",
+                inStock = "is_in_stock", inStockTrue = listOf("true"), priceScale = 3))
+        val body = """[{"name":"رف تخزين","permalink":"https://souq-kw.com/product/x/","prices":{"price":"3999","regular_price":"6000"},
+            "images":[{"src":"https://souq-kw.com/a.webp"}],"is_in_stock":true}]"""
+        val out = JsonExtractor.extract(body, r).single()
+        assertEquals(0, BigDecimal("3.999").compareTo(out.price))
+        assertEquals(0, BigDecimal("6.000").compareTo(out.oldPrice))
+        assertEquals(StockStatus.IN_STOCK, out.stock)
+    }
+
     @Test fun linkSuffixAndZeroOldPrice() {
         val r = StoreRecipe("x", "X", "X", "", "https://www.xcite.com", Group.LOCAL, method = Method.API,
             fields = com.ilukezippo.dawwar.core.recipe.FieldMap(items = "hits", name = "name", price = "price", oldPrice = "was",

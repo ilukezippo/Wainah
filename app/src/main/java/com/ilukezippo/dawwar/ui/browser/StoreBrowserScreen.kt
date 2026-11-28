@@ -75,6 +75,11 @@ fun StoreBrowserScreen(startUrl: String, title: String, onClose: () -> Unit) {
             if (progress in 1..99) LinearProgressIndicator(progress = { progress / 100f }, modifier = Modifier.fillMaxWidth())
             AndroidView(modifier = Modifier.fillMaxSize(), factory = { ctx ->
                 WebView(ctx).apply {
+                    // Without MATCH_PARENT the WebView is wrap-content, so pages that size their scroll area to the
+                    // screen height (e.g. eMarket's #wrapwrap at 100%) collapse to a blank page.
+                    layoutParams = android.view.ViewGroup.LayoutParams(
+                        android.view.ViewGroup.LayoutParams.MATCH_PARENT, android.view.ViewGroup.LayoutParams.MATCH_PARENT)
+                    android.webkit.CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
                     settings.javaScriptEnabled = true
                     settings.domStorageEnabled = true
                     settings.loadWithOverviewMode = true

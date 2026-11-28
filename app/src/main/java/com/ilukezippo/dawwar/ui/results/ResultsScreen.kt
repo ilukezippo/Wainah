@@ -58,7 +58,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -103,8 +103,15 @@ fun ResultsScreen(
     val categoryId by vm.category.collectAsState()
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
-    val atTop by remember { derivedStateOf { list.firstVisibleItemIndex == 0 && list.firstVisibleItemScrollOffset < 40 } }
-    LaunchedEffect(atTop) { vm.setAtTop(atTop) }
+    // "Pinned" follows the user's own scrolling only. LazyColumn keeps the first visible item in view when new
+    // results are inserted above it, which would otherwise look like the user scrolled away from the top.
+    var pinned by remember { mutableStateOf(true) }
+    LaunchedEffect(list) {
+        snapshotFlow { list.isScrollInProgress to (list.firstVisibleItemIndex == 0 && list.firstVisibleItemScrollOffset < 40) }
+            .collect { (scrolling, top) -> if (scrolling) pinned = top }
+    }
+    LaunchedEffect(pinned) { vm.setAtTop(pinned) }
+    LaunchedEffect(s.visible) { if (pinned && s.visible.isNotEmpty()) list.requestScrollToItem(0) }
     var showStatus by remember { mutableStateOf(false) }
     val byId = remember(vm.stores) { vm.stores.associateBy { it.id } }
     val q = s.query

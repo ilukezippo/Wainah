@@ -18,12 +18,12 @@ object JsonExtractor {
         return items.mapNotNull { item ->
             val name = text(item, f.name)?.trim()?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
             val url = prefixed(f.linkPrefix ?: recipe.homepage, text(item, f.link))?.plus(f.linkSuffix.orEmpty()) ?: return@mapNotNull null
-            val price = PriceParser.parse(text(item, f.price))
+            val price = PriceParser.parse(text(item, f.price))?.movePointLeft(f.priceScale)
             ProductResult(
                 storeId = recipe.id,
                 name = name,
                 price = price,
-                oldPrice = f.oldPrice?.let { PriceParser.parse(text(item, it)) }?.takeIf { price != null && it > price },
+                oldPrice = f.oldPrice?.let { PriceParser.parse(text(item, it))?.movePointLeft(f.priceScale) }?.takeIf { price != null && it > price },
                 currency = recipe.currency,
                 imageUrl = f.image?.let { prefixed(f.imagePrefix ?: recipe.homepage, text(item, it)) },
                 url = url,

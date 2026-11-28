@@ -652,6 +652,34 @@
    "logo": "https://www.google.com/s2/favicons?domain=www.geekay.com&sz=128"
   },
   {
+   "id": "souqkw",
+   "nameEn": "Souq Kuwait",
+   "nameAr": "سوق الكويت",
+   "homepage": "https://souq-kw.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "home",
+    "marketplaces",
+    "electronics"
+   ],
+   "searchUrl": "https://souq-kw.com/wp-json/wc/store/v1/products?search={query}&per_page=20",
+   "fields": {
+    "items": "",
+    "name": "name",
+    "price": "prices.price",
+    "oldPrice": "prices.regular_price",
+    "image": "images.0.src",
+    "link": "permalink",
+    "inStock": "is_in_stock",
+    "inStockTrue": [
+     "true"
+    ],
+    "priceScale": 3
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=souq-kw.com&sz=128"
+  },
+  {
    "id": "ashya2",
    "nameEn": "Ashyaa",
    "nameAr": "أشياء",
