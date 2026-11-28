@@ -119,6 +119,16 @@ class AutoExtractorTest {
         assertEquals(StockStatus.IN_STOCK, AutoExtractor.extract(html, "https://chipsorders.com/", recipe)[0].stock)
     }
 
+    @Test fun geekaySaleLabelIsNotTheProductImage() {
+        // From geekay.com search results: a transparent "save" label image comes before the product photo.
+        val html = """<ol>${(1..2).joinToString("") { i -> """<li class="item product product-item">
+          <a href="https://www.geekay.com/kuwait_en/dual-sense-gta-$i"><img src="https://cdn.geekay.com/media/wysiwyg/pc-upload/campaign/save-label-new.png" alt="">
+          <img class="product-image-photo" src="https://www.geekay.com/media/catalog/product/cache/x/2/0/$i.jpg" alt="Dual Sense GTA VI Controller $i"></a>
+          <a href="https://www.geekay.com/kuwait_en/dual-sense-gta-$i">Dual Sense GTA VI Controller $i</a><span class="price">KD 30.500</span></li>""" }}</ol>"""
+        val out = AutoExtractor.extract(html, "https://www.geekay.com/kuwait_en/catalogsearch/result/?q=gta", recipe)
+        assertEquals("https://www.geekay.com/media/catalog/product/cache/x/2/0/1.jpg", out[0].imageUrl)
+    }
+
     @Test fun noProductsGivesEmpty() {
         assertTrue(AutoExtractor.extract("<html><body><p>No results for xyz</p></body></html>", "https://x.com", recipe).isEmpty())
     }

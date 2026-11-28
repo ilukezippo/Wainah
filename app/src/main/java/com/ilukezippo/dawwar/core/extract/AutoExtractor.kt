@@ -16,7 +16,7 @@ object AutoExtractor {
     private const val CUR = """(?:KWD|K\.?D\.?|د\.ك|دينار)"""
     private const val NUM = """[\d٠-٩][\d.,٫٬]*"""
     private val price = Regex("""(?i)(?<![A-Za-z])$CUR\s*$NUM|$NUM\s*$CUR(?![A-Za-z])""")
-    private val skipImg = Regex("""(?i)placeholder|\.svg|icon|logo|wishlist|badge|sprite|loader|spinner|blank\.""")
+    private val skipImg = Regex("""(?i)placeholder|\.svg|icon|logo|wishlist|badge|sprite|loader|spinner|blank\.|label|ribbon|sticker|campaign|/tag|flag""")
     private val outOfStock = Regex("""(?i)out of stock|sold out|unavailable|غير متوفر|نفذ|نفدت""")
     private val inStock = Regex("""(?i)add to cart|add to bag|add to basket|buy now|in stock|available|أضف|اضف|اشتر|متوفر""")
     // Whole-word class match: "old" must not hit Tailwind's "font-extrabold"/"bold".
@@ -110,7 +110,9 @@ object AutoExtractor {
     }
 
     private fun imageOf(card: Element): String? {
-        for (img in card.select("img")) {
+        // Product photos usually carry the product name as alt text; badges/labels usually don't.
+        val imgs = card.select("img").sortedBy { if (it.attr("alt").trim().length >= 3) 0 else 1 }
+        for (img in imgs) {
             for (a in lazyAttrs) {
                 val raw = img.attr(a).trim().substringBefore(' ').substringBefore(',')
                 if (raw.isBlank() || raw.startsWith("data:")) continue
