@@ -1,4 +1,4 @@
-# Dawwar · دوّر
+# Wainah · وينه؟
 
 All Kuwait online stores in one Android app. Browse any store, or search them all at once and get one live list
 (photo, price in KWD, store, stock) that you can sort and filter — results appear as each store answers, like flight-search sites.
@@ -57,4 +57,4 @@ Stores without `fields` are read automatically (the app finds product cards by t
 `fields` with CSS selectors (`"img.photo@src"` reads an attribute) or point `method` at the store's JSON search.
 
 ## Build
-`./gradlew :app:assembleRelease` with `DAWWAR_KEYSTORE` and `DAWWAR_KEY_PASS` set. JDK 17+, Android SDK 35.
+`./gradlew :app:assembleRelease` with `WAINAH_KEYSTORE` and `WAINAH_KEY_PASS` set. JDK 17+, Android SDK 35.

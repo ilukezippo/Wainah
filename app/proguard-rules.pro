@@ -1,7 +1,7 @@
 -keepattributes *Annotation*, InnerClasses
--keep,includedescriptorclasses class com.ilukezippo.dawwar.**$$serializer { *; }
--keepclassmembers class com.ilukezippo.dawwar.** { *** Companion; }
--keepclasseswithmembers class com.ilukezippo.dawwar.** { kotlinx.serialization.KSerializer serializer(...); }
+-keep,includedescriptorclasses class com.ilukezippo.wainah.**$$serializer { *; }
+-keepclassmembers class com.ilukezippo.wainah.** { *** Companion; }
+-keepclasseswithmembers class com.ilukezippo.wainah.** { kotlinx.serialization.KSerializer serializer(...); }
 -dontwarn org.jspecify.annotations.**
 -dontwarn com.google.re2j.**
 -dontwarn okhttp3.internal.platform.**

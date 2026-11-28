@@ -8,13 +8,13 @@ plugins {
 android {
     applicationVariants.all {
         outputs.all {
-            (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName = "Dawwar-v${versionName}.apk"
+            (this as com.android.build.gradle.internal.api.BaseVariantOutputImpl).outputFileName = "Wainah-v${versionName}.apk"
         }
     }
-    namespace = "com.ilukezippo.dawwar"
+    namespace = "com.ilukezippo.wainah"
     compileSdk = 35
     defaultConfig {
-        applicationId = "com.ilukezippo.dawwar"
+        applicationId = "com.ilukezippo.wainah"
         minSdk = 26
         targetSdk = 35
         versionCode = 1
@@ -22,11 +22,11 @@ android {
     }
     signingConfigs {
         create("release") {
-            val ks = System.getenv("DAWWAR_KEYSTORE") ?: (project.findProperty("dawwarKeystore") as String?)
+            val ks = System.getenv("WAINAH_KEYSTORE") ?: (project.findProperty("wainahKeystore") as String?)
             if (ks != null) {
                 storeFile = file(ks)
-                storePassword = System.getenv("DAWWAR_KEY_PASS") ?: project.findProperty("dawwarKeyPass") as String?
-                keyAlias = "dawwar"
+                storePassword = System.getenv("WAINAH_KEY_PASS") ?: project.findProperty("wainahKeyPass") as String?
+                keyAlias = "wainah"
                 keyPassword = storePassword
             }
         }

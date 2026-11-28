@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">Dawwar</string>
+    <string name="app_name" translatable="false">Wainah</string>
     <string name="search_hint">Search all stores…</string>
     <string name="search_hint_in">Search in %1$s…</string>
     <string name="all">All</string>
