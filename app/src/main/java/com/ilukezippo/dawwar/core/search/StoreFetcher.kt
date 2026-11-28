@@ -70,3 +70,11 @@ suspend fun Call.await(): Response = suspendCancellableCoroutine { cont ->
         override fun onResponse(call: Call, response: Response) { cont.resume(response) }
     })
 }
+
+/** Tries [primary] (fast HTTP); if it finds nothing or is blocked, tries [secondary] (hidden browser). */
+class FallbackFetcher(private val primary: StoreFetcher, private val secondary: StoreFetcher) : StoreFetcher {
+    override suspend fun fetch(recipe: StoreRecipe, query: String): List<ProductResult> {
+        val first = try { primary.fetch(recipe, query) } catch (e: BlockedException) { emptyList() }
+        return first.ifEmpty { secondary.fetch(recipe, query) }
+    }
+}

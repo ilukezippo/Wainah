@@ -1,0 +1,759 @@
+{
+ "version": 1,
+ "categories": [
+  {
+   "id": "electronics",
+   "nameEn": "Electronics",
+   "nameAr": "إلكترونيات",
+   "icon": "devices"
+  },
+  {
+   "id": "phones",
+   "nameEn": "Phones",
+   "nameAr": "هواتف",
+   "icon": "phone"
+  },
+  {
+   "id": "groceries",
+   "nameEn": "Groceries",
+   "nameAr": "بقالة",
+   "icon": "grocery"
+  },
+  {
+   "id": "fashion",
+   "nameEn": "Fashion",
+   "nameAr": "أزياء",
+   "icon": "checkroom"
+  },
+  {
+   "id": "sports",
+   "nameEn": "Sports",
+   "nameAr": "رياضة",
+   "icon": "sports"
+  },
+  {
+   "id": "home",
+   "nameEn": "Home & Furniture",
+   "nameAr": "المنزل والأثاث",
+   "icon": "chair"
+  },
+  {
+   "id": "books-office",
+   "nameEn": "Books & Office",
+   "nameAr": "كتب ومكتب",
+   "icon": "book"
+  },
+  {
+   "id": "gaming",
+   "nameEn": "Gaming",
+   "nameAr": "ألعاب",
+   "icon": "gamepad"
+  },
+  {
+   "id": "beauty",
+   "nameEn": "Beauty",
+   "nameAr": "تجميل",
+   "icon": "spa"
+  },
+  {
+   "id": "marketplaces",
+   "nameEn": "Marketplaces",
+   "nameAr": "متاجر شاملة",
+   "icon": "store"
+  }
+ ],
+ "stores": [
+  {
+   "id": "xcite",
+   "nameEn": "Xcite",
+   "nameAr": "اكسايت",
+   "homepage": "https://www.xcite.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "electronics",
+    "phones",
+    "gaming",
+    "home"
+   ],
+   "searchUrl": "https://www.xcite.com/api/algolia/proxy",
+   "headers": {
+    "Content-Type": "application/json",
+    "Origin": "https://www.xcite.com",
+    "Referer": "https://www.xcite.com/search"
+   },
+   "postBody": "{\"requests\":[{\"indexName\":\"xcite_prod_kw_en_main\",\"params\":{\"hitsPerPage\":30,\"page\":0,\"query\":\"{query}\"}}],\"operation\":\"search\"}",
+   "fields": {
+    "items": "results.0.hits",
+    "name": "name",
+    "price": "price",
+    "oldPrice": "unmodifiedPrice",
+    "image": "image_url",
+    "link": "slug",
+    "linkPrefix": "https://www.xcite.com/",
+    "linkSuffix": "/p",
+    "inStock": "inStock",
+    "inStockTrue": [
+     "true"
+    ]
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=www.xcite.com&sz=128"
+  },
+  {
+   "id": "be3ah",
+   "nameEn": "Be3ah",
+   "nameAr": "بيعة",
+   "homepage": "https://www.be3ah.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "electronics",
+    "phones"
+   ],
+   "searchUrl": "https://www.be3ah.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://www.be3ah.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=www.be3ah.com&sz=128"
+  },
+  {
+   "id": "yaboow",
+   "nameEn": "Yaboow",
+   "nameAr": "يابوو",
+   "homepage": "https://yaboow.com/en",
+   "group": "LOCAL",
+   "method": "LINK_ONLY",
+   "searchUrl": "https://yaboow.com/en",
+   "categories": [
+    "marketplaces"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=yaboow.com&sz=128"
+  },
+  {
+   "id": "alfuhod",
+   "nameEn": "Alfuhod",
+   "nameAr": "الفهود",
+   "homepage": "https://www.alfuhod.com/en-kw",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.alfuhod.com/en-kw/search?search={query}",
+   "categories": [
+    "gaming",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.alfuhod.com&sz=128"
+  },
+  {
+   "id": "3roodq8",
+   "nameEn": "3R Store",
+   "nameAr": "عروض 3R",
+   "homepage": "https://3roodq8.com/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://3roodq8.com/products?search={query}",
+   "categories": [
+    "electronics",
+    "gaming",
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=3roodq8.com&sz=128"
+  },
+  {
+   "id": "blink",
+   "nameEn": "Blink",
+   "nameAr": "بلينك",
+   "homepage": "https://www.blink.com.kw/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "electronics",
+    "phones",
+    "home",
+    "marketplaces"
+   ],
+   "searchUrl": "https://www.blink.com.kw/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://www.blink.com.kw"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=www.blink.com.kw&sz=128"
+  },
+  {
+   "id": "trikart",
+   "nameEn": "Trikart",
+   "nameAr": "تراي كارت",
+   "homepage": "https://www.trikart.com/kwt_en/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.trikart.com/kwt_en/catalogsearch/result/?q={query}",
+   "categories": [
+    "electronics",
+    "phones"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.trikart.com&sz=128"
+  },
+  {
+   "id": "zayoom",
+   "nameEn": "Zayoom",
+   "nameAr": "زيوم",
+   "homepage": "https://zayoom.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "electronics",
+    "phones"
+   ],
+   "searchUrl": "https://zayoom.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://zayoom.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=zayoom.com&sz=128"
+  },
+  {
+   "id": "eureka",
+   "nameEn": "Eureka",
+   "nameAr": "يوريكا",
+   "homepage": "https://www.eureka.com.kw/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.eureka.com.kw/?instant_records%5Bquery%5D={query}",
+   "categories": [
+    "electronics",
+    "phones",
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.eureka.com.kw&sz=128"
+  },
+  {
+   "id": "nextstore",
+   "nameEn": "Next Store",
+   "nameAr": "نكست ستور",
+   "homepage": "https://www.nextstore.com.kw/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://www.nextstore.com.kw/catalogsearch/result/?q={query}",
+   "categories": [
+    "electronics",
+    "gaming"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.nextstore.com.kw&sz=128"
+  },
+  {
+   "id": "gulfstore",
+   "nameEn": "GulfStore",
+   "nameAr": "جلف ستور",
+   "homepage": "https://gulfstore.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "electronics",
+    "phones"
+   ],
+   "searchUrl": "https://gulfstore.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://gulfstore.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=gulfstore.com&sz=128"
+  },
+  {
+   "id": "sanam",
+   "nameEn": "Sanam",
+   "nameAr": "سنام",
+   "homepage": "https://kw.sanamstore.net/en",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://kw.sanamstore.net/en/search?q={query}",
+   "categories": [
+    "marketplaces",
+    "home",
+    "beauty"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=kw.sanamstore.net&sz=128"
+  },
+  {
+   "id": "chips",
+   "nameEn": "Chips",
+   "nameAr": "تشيبس",
+   "homepage": "https://chipsorders.com/kw-en",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://chipsorders.com/kw-en/search?q={query}",
+   "categories": [
+    "electronics",
+    "phones"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=chipsorders.com&sz=128"
+  },
+  {
+   "id": "emarket",
+   "nameEn": "eMarket",
+   "nameAr": "إي ماركت",
+   "homepage": "https://www.emarketkw.com/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.emarketkw.com/shop?search={query}",
+   "categories": [
+    "electronics",
+    "phones"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.emarketkw.com&sz=128"
+  },
+  {
+   "id": "mobile2000",
+   "nameEn": "Mobile 2000",
+   "nameAr": "موبايل 2000",
+   "homepage": "https://mobile2000.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "phones",
+    "electronics"
+   ],
+   "searchUrl": "https://mobile2000.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://mobile2000.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=mobile2000.com&sz=128"
+  },
+  {
+   "id": "ourshopee",
+   "nameEn": "OurShopee",
+   "nameAr": "أورشوبي",
+   "homepage": "https://ourshopee.com/kuwait-en/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://ourshopee.com/kuwait-en/search-result/{query}/",
+   "categories": [
+    "marketplaces",
+    "electronics",
+    "phones"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=ourshopee.com&sz=128"
+  },
+  {
+   "id": "muji",
+   "nameEn": "MUJI",
+   "nameAr": "موجي",
+   "homepage": "https://www.muji.com.kw/en/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.muji.com.kw/en/search?q={query}",
+   "categories": [
+    "home",
+    "fashion",
+    "books-office",
+    "beauty"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.muji.com.kw&sz=128"
+  },
+  {
+   "id": "lulu",
+   "nameEn": "LuLu Hypermarket",
+   "nameAr": "لولو هايبر ماركت",
+   "homepage": "https://gcc.luluhypermarket.com/en-kw/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://gcc.luluhypermarket.com/en-kw/list/?search_text={query}",
+   "categories": [
+    "groceries",
+    "electronics",
+    "home",
+    "marketplaces",
+    "beauty"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=gcc.luluhypermarket.com&sz=128"
+  },
+  {
+   "id": "andalus",
+   "nameEn": "Andalus",
+   "nameAr": "الأندلس",
+   "homepage": "https://andalus.com.kw/en/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://andalus.com.kw/en/catalogsearch/result/?q={query}",
+   "categories": [
+    "electronics",
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=andalus.com.kw&sz=128"
+  },
+  {
+   "id": "sssports",
+   "nameEn": "Sun & Sand Sports",
+   "nameAr": "صن آند ساند سبورتس",
+   "homepage": "https://en-kw.sssports.com/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://en-kw.sssports.com/search?q={query}",
+   "categories": [
+    "sports",
+    "fashion"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=en-kw.sssports.com&sz=128"
+  },
+  {
+   "id": "cityhyper",
+   "nameEn": "City Hypermarket",
+   "nameAr": "سيتي هايبر ماركت",
+   "homepage": "https://www.cityhyper.com/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.cityhyper.com/product-search/?q={query}",
+   "categories": [
+    "groceries",
+    "home",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.cityhyper.com&sz=128"
+  },
+  {
+   "id": "taw9eel",
+   "nameEn": "Taw9eel",
+   "nameAr": "توصيل",
+   "homepage": "https://www.taw9eel.com/en/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://www.taw9eel.com/en/catalogsearch/result/?q={query}",
+   "categories": [
+    "marketplaces",
+    "electronics",
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.taw9eel.com&sz=128"
+  },
+  {
+   "id": "future",
+   "nameEn": "Future Store",
+   "nameAr": "فيوتشر",
+   "homepage": "https://future.com.kw/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "phones",
+    "electronics"
+   ],
+   "searchUrl": "https://future.com.kw/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://future.com.kw"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=future.com.kw&sz=128"
+  },
+  {
+   "id": "wibi",
+   "nameEn": "WiBi",
+   "nameAr": "وي بي",
+   "homepage": "https://wibi.com.kw/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "electronics",
+    "phones",
+    "home"
+   ],
+   "searchUrl": "https://wibi.com.kw/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://wibi.com.kw"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=wibi.com.kw&sz=128"
+  },
+  {
+   "id": "webstore",
+   "nameEn": "Web Store",
+   "nameAr": "ويب ستور",
+   "homepage": "https://webstoreshops.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "phones",
+    "electronics"
+   ],
+   "searchUrl": "https://webstoreshops.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://webstoreshops.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=webstoreshops.com&sz=128"
+  },
+  {
+   "id": "itcity",
+   "nameEn": "IT City",
+   "nameAr": "آي تي سيتي",
+   "homepage": "https://itcityonlinestore.com/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://itcityonlinestore.com/search?value={query}",
+   "categories": [
+    "electronics",
+    "phones",
+    "gaming"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=itcityonlinestore.com&sz=128"
+  },
+  {
+   "id": "cos",
+   "nameEn": "COS",
+   "nameAr": "كوس",
+   "homepage": "https://kw.cos.com/en/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://kw.cos.com/en/search?q={query}",
+   "categories": [
+    "fashion"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=kw.cos.com&sz=128"
+  },
+  {
+   "id": "jarir",
+   "nameEn": "Jarir Bookstore",
+   "nameAr": "مكتبة جرير",
+   "homepage": "https://www.jarir.com/kw-en/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.jarir.com/kw-en/catalogsearch/result?search={query}",
+   "categories": [
+    "books-office",
+    "electronics",
+    "phones",
+    "gaming"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.jarir.com&sz=128"
+  },
+  {
+   "id": "pinoyhyper",
+   "nameEn": "Pinoy Hyper",
+   "nameAr": "بينوي هايبر",
+   "homepage": "https://pinoyhyper.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "groceries"
+   ],
+   "searchUrl": "https://pinoyhyper.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://pinoyhyper.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=pinoyhyper.com&sz=128"
+  },
+  {
+   "id": "sheeel",
+   "nameEn": "Sheeel",
+   "nameAr": "شيل",
+   "homepage": "https://www.sheeel.com/en/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.sheeel.com/en/catalogsearch/result/?q={query}",
+   "categories": [
+    "marketplaces",
+    "home",
+    "beauty"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.sheeel.com&sz=128"
+  },
+  {
+   "id": "geekay",
+   "nameEn": "Geekay",
+   "nameAr": "جيكاي",
+   "homepage": "https://www.geekay.com/kuwait_en/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://www.geekay.com/kuwait_en/catalogsearch/result/?q={query}",
+   "categories": [
+    "gaming",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.geekay.com&sz=128"
+  },
+  {
+   "id": "ashya2",
+   "nameEn": "Ashyaa",
+   "nameAr": "أشياء",
+   "homepage": "https://www.ashya2stores.com/en",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "marketplaces",
+    "home"
+   ],
+   "searchUrl": "https://www.ashya2stores.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://www.ashya2stores.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=www.ashya2stores.com&sz=128"
+  },
+  {
+   "id": "noon",
+   "nameEn": "noon",
+   "nameAr": "نون",
+   "homepage": "https://www.noon.com/kuwait-en/",
+   "group": "INTERNATIONAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.noon.com/kuwait-en/search/?q={query}",
+   "categories": [
+    "marketplaces",
+    "electronics",
+    "phones",
+    "fashion",
+    "beauty",
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.noon.com&sz=128"
+  },
+  {
+   "id": "ubuy",
+   "nameEn": "Ubuy",
+   "nameAr": "يوباي",
+   "homepage": "https://www.a.ubuy.com.kw/en/",
+   "group": "INTERNATIONAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.a.ubuy.com.kw/en/search/?q={query}",
+   "categories": [
+    "marketplaces",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.a.ubuy.com.kw&sz=128"
+  },
+  {
+   "id": "amazon",
+   "nameEn": "Amazon",
+   "nameAr": "أمازون",
+   "homepage": "https://www.amazon.com/",
+   "group": "INTERNATIONAL",
+   "method": "LINK_ONLY",
+   "searchUrl": "https://www.amazon.com/s?k={query}",
+   "categories": [
+    "marketplaces",
+    "electronics",
+    "books-office"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.amazon.com&sz=128"
+  },
+  {
+   "id": "temu",
+   "nameEn": "Temu",
+   "nameAr": "تيمو",
+   "homepage": "https://www.temu.com/",
+   "group": "INTERNATIONAL",
+   "method": "LINK_ONLY",
+   "searchUrl": "https://www.temu.com/search_result.html?search_key={query}",
+   "categories": [
+    "marketplaces",
+    "fashion",
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.temu.com&sz=128"
+  },
+  {
+   "id": "shein",
+   "nameEn": "SHEIN",
+   "nameAr": "شي إن",
+   "homepage": "https://ar.shein.com/",
+   "group": "INTERNATIONAL",
+   "method": "LINK_ONLY",
+   "searchUrl": "https://ar.shein.com/pdsearch/{query}/",
+   "categories": [
+    "fashion",
+    "beauty",
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=ar.shein.com&sz=128"
+  }
+ ]
+}
