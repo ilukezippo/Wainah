@@ -64,4 +64,8 @@
     <string name="version">Version %1$s</string>
     <string name="github">GitHub page</string>
     <string name="approx">≈</string>
+    <string name="mode_products">Products</string>
+    <string name="mode_stores">Stores</string>
+    <string name="search_stores_hint">Find a store…</string>
+    <string name="no_stores">No stores match</string>
 </resources>

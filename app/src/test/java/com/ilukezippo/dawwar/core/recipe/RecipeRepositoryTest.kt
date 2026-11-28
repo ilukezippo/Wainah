@@ -64,6 +64,21 @@ class RecipeRepositoryTest {
         assertEquals(listOf("new"), repo.current().map { it.id })
     }
 
+    @Test fun storeNameSearch() {
+        val stores = listOf(
+            StoreRecipe("xcite", "Xcite", "اكسايت", "", "https://www.xcite.com/", Group.LOCAL, method = Method.API),
+            StoreRecipe("lulu", "LuLu Hypermarket", "لولو هايبر ماركت", "", "https://gcc.luluhypermarket.com/", Group.LOCAL, method = Method.HTML),
+            StoreRecipe("sultan", "The Sultan Center", "مركز سلطان", "", "https://www.sultan-center.com/", Group.LOCAL, method = Method.HTML),
+        )
+        assertEquals(listOf("lulu"), stores.matchingName("lulu").map { it.id })
+        assertEquals(listOf("lulu"), stores.matchingName("hyper").map { it.id })
+        assertEquals(listOf("xcite"), stores.matchingName("اكسايت").map { it.id })
+        assertEquals(listOf("lulu"), stores.matchingName("هايبر").map { it.id })
+        assertEquals(listOf("sultan"), stores.matchingName("sultan-center").map { it.id })   // by web address
+        assertEquals(3, stores.matchingName("  ").size)
+        assertEquals(0, stores.matchingName("amazon").size)
+    }
+
     @Test fun inCategoryFilters() {
         val repo = RecipeRepository({
             file(1, store("x", cats = """["phones","electronics"]"""), store("l", cats = """["groceries"]"""))

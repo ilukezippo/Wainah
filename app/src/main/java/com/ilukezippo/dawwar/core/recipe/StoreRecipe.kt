@@ -57,3 +57,12 @@ data class RecipeFile(val version: Int, val categories: List<Category> = emptyLi
 /** null = All. */
 fun List<StoreRecipe>.inCategory(id: String?): List<StoreRecipe> =
     if (id == null) this else filter { id in it.categories }
+
+/** Store search: matches English or Arabic name, or web address. Blank query = all. */
+fun List<StoreRecipe>.matchingName(query: String): List<StoreRecipe> {
+    val q = com.ilukezippo.dawwar.core.results.normalize(query.trim())
+    if (q.isEmpty()) return this
+    return filter { s ->
+        listOf(s.nameEn, s.nameAr, s.homepage).any { com.ilukezippo.dawwar.core.results.normalize(it).contains(q) }
+    }
+}

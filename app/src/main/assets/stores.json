@@ -746,6 +746,183 @@
    "logo": "https://www.google.com/s2/favicons?domain=kw.grandhyper.com&sz=128"
   },
   {
+   "id": "ebaqala",
+   "nameEn": "eBaqala",
+   "nameAr": "إي بقالة",
+   "homepage": "https://ebaqala.com/en/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://ebaqala.com/en/search?s={query}",
+   "categories": [
+    "groceries"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=ebaqala.com&sz=128"
+  },
+  {
+   "id": "gourmet",
+   "nameEn": "Gourmet Grocers",
+   "nameAr": "جورميه جروسرز",
+   "homepage": "https://gourmet-grocers.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "groceries"
+   ],
+   "searchUrl": "https://gourmet-grocers.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://gourmet-grocers.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=gourmet-grocers.com&sz=128"
+  },
+  {
+   "id": "gofresh",
+   "nameEn": "Go Fresh",
+   "nameAr": "جو فريش",
+   "homepage": "https://gofresh.com.kw/shop.php",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://gofresh.com.kw/shop.php?q={query}",
+   "categories": [
+    "groceries"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=gofresh.com.kw&sz=128"
+  },
+  {
+   "id": "coop",
+   "nameEn": "Co-op Kuwait",
+   "nameAr": "الجمعيات التعاونية",
+   "homepage": "https://www.co-opkw.com/",
+   "group": "LOCAL",
+   "method": "LINK_ONLY",
+   "searchUrl": "https://www.co-opkw.com/",
+   "categories": [
+    "groceries"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.co-opkw.com&sz=128"
+  },
+  {
+   "id": "ninja",
+   "nameEn": "Ninja",
+   "nameAr": "نينجا",
+   "homepage": "https://ananinja.com/kw/en",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://ananinja.com/kw/en/product/search?q={query}",
+   "categories": [
+    "groceries",
+    "home",
+    "beauty"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=ananinja.com&sz=128"
+  },
+  {
+   "id": "best",
+   "nameEn": "Best Al-Yousifi",
+   "nameAr": "بست اليوسفي",
+   "homepage": "https://best.com.kw/en/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://best.com.kw/en/search/{query}",
+   "categories": [
+    "electronics",
+    "phones",
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=best.com.kw&sz=128"
+  },
+  {
+   "id": "ikea",
+   "nameEn": "IKEA",
+   "nameAr": "ايكيا",
+   "homepage": "https://www.ikea.com/kw/en/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.ikea.com/kw/en/search/?q={query}",
+   "categories": [
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.ikea.com&sz=128"
+  },
+  {
+   "id": "homecentre",
+   "nameEn": "Home Centre",
+   "nameAr": "هوم سنتر",
+   "homepage": "https://www.homecentre.com/kw/en/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://www.homecentre.com/kw/en/search?q={query}",
+   "categories": [
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.homecentre.com&sz=128"
+  },
+  {
+   "id": "centrepoint",
+   "nameEn": "Centrepoint",
+   "nameAr": "سنتربوينت",
+   "homepage": "https://www.centrepointstores.com/kw/en/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://www.centrepointstores.com/kw/en/search?q={query}",
+   "categories": [
+    "fashion",
+    "beauty",
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.centrepointstores.com&sz=128"
+  },
+  {
+   "id": "max",
+   "nameEn": "Max Fashion",
+   "nameAr": "ماكس",
+   "homepage": "https://www.maxfashion.com/kw/en/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://www.maxfashion.com/kw/en/search?q={query}",
+   "categories": [
+    "fashion"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.maxfashion.com&sz=128"
+  },
+  {
+   "id": "sephora",
+   "nameEn": "Sephora",
+   "nameAr": "سيفورا",
+   "homepage": "https://www.sephora.me/kw-en/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://www.sephora.me/kw-en/search?q={query}",
+   "categories": [
+    "beauty"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.sephora.me&sz=128"
+  },
+  {
+   "id": "namshi",
+   "nameEn": "Namshi",
+   "nameAr": "نمشي",
+   "homepage": "https://www.namshi.com/kuwait-en/",
+   "group": "INTERNATIONAL",
+   "method": "HTML",
+   "searchUrl": "https://www.namshi.com/kuwait-en/search?q={query}",
+   "categories": [
+    "fashion",
+    "beauty",
+    "sports"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.namshi.com&sz=128"
+  },
+  {
    "id": "ashya2",
    "nameEn": "Ashyaa",
    "nameAr": "أشياء",
@@ -833,6 +1010,35 @@
     "home"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.temu.com&sz=128"
+  },
+  {
+   "id": "aliexpress",
+   "nameEn": "AliExpress",
+   "nameAr": "علي إكسبريس",
+   "homepage": "https://ar.aliexpress.com/",
+   "group": "INTERNATIONAL",
+   "method": "LINK_ONLY",
+   "searchUrl": "https://ar.aliexpress.com/w/wholesale-{query}.html",
+   "categories": [
+    "marketplaces",
+    "electronics",
+    "fashion",
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=ar.aliexpress.com&sz=128"
+  },
+  {
+   "id": "alibaba",
+   "nameEn": "Alibaba",
+   "nameAr": "علي بابا",
+   "homepage": "https://www.alibaba.com/",
+   "group": "INTERNATIONAL",
+   "method": "LINK_ONLY",
+   "searchUrl": "https://www.alibaba.com/trade/search?SearchText={query}",
+   "categories": [
+    "marketplaces"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.alibaba.com&sz=128"
   },
   {
    "id": "shein",

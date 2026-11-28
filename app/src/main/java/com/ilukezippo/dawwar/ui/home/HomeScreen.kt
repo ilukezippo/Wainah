@@ -50,6 +50,10 @@ import com.ilukezippo.dawwar.core.recipe.Category
 import com.ilukezippo.dawwar.core.recipe.Group
 import com.ilukezippo.dawwar.core.recipe.StoreRecipe
 import com.ilukezippo.dawwar.core.recipe.inCategory
+import com.ilukezippo.dawwar.core.recipe.matchingName
+import androidx.compose.material3.SegmentedButton
+import androidx.compose.material3.SegmentedButtonDefaults
+import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import com.ilukezippo.dawwar.ui.StoreLogo
 import com.ilukezippo.dawwar.ui.displayName
 
@@ -64,10 +68,14 @@ fun HomeScreen(
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     var tab by rememberSaveable { mutableStateOf<String?>(null) }
+    var storeMode by rememberSaveable { mutableStateOf(false) }
     val keyboard = LocalSoftwareKeyboardController.current
-    val shown = stores.inCategory(tab)
+    val shown = stores.inCategory(tab).let { if (storeMode) it.matchingName(query) else it }
     val tabName = categories.firstOrNull { it.id == tab }?.displayName()
-    fun submit() { if (query.isNotBlank()) { keyboard?.hide(); onSearch(query.trim(), tab) } }
+    fun submit() {
+        keyboard?.hide()
+        if (!storeMode && query.isNotBlank()) onSearch(query.trim(), tab)
+    }
 
     Scaffold(topBar = {
         TopAppBar(
@@ -76,10 +84,20 @@ fun HomeScreen(
         )
     }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize()) {
+            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
+                listOf(false to R.string.mode_products, true to R.string.mode_stores).forEachIndexed { i, (m, label) ->
+                    SegmentedButton(selected = storeMode == m, onClick = { storeMode = m },
+                        shape = SegmentedButtonDefaults.itemShape(i, 2)) { Text(stringResource(label)) }
+                }
+            }
             OutlinedTextField(
                 value = query, onValueChange = { query = it },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                placeholder = { Text(if (tabName != null) stringResource(R.string.search_hint_in, tabName) else stringResource(R.string.search_hint)) },
+                placeholder = { Text(when {
+                    storeMode -> stringResource(R.string.search_stores_hint)
+                    tabName != null -> stringResource(R.string.search_hint_in, tabName)
+                    else -> stringResource(R.string.search_hint)
+                }) },
                 leadingIcon = { Icon(Icons.Filled.Search, null) },
                 trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Filled.Close, stringResource(R.string.clear)) } },
                 singleLine = true, shape = RoundedCornerShape(28.dp),
@@ -106,6 +124,10 @@ fun HomeScreen(
                 verticalArrangement = Arrangement.spacedBy(14.dp),
                 modifier = Modifier.fillMaxSize(),
             ) {
+                if (shown.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {
+                    Text(stringResource(R.string.no_stores), color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 24.dp), textAlign = TextAlign.Center)
+                }
                 section(R.string.local_stores, shown.filter { it.group == Group.LOCAL }, onOpenStore)
                 section(R.string.international_stores, shown.filter { it.group == Group.INTERNATIONAL }, onOpenStore)
             }

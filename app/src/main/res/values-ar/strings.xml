@@ -64,4 +64,8 @@
     <string name="version">الإصدار %1$s</string>
     <string name="github">صفحة GitHub</string>
     <string name="approx">≈</string>
+    <string name="mode_products">المنتجات</string>
+    <string name="mode_stores">المتاجر</string>
+    <string name="search_stores_hint">ابحث عن متجر…</string>
+    <string name="no_stores">لا توجد متاجر مطابقة</string>
 </resources>
