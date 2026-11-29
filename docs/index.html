@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wainah (وينه؟): Search Every Online Store in Kuwait at Once</title>
+<meta name="description" content="Free Android app that searches 56 Kuwait online stores at once: Xcite, Blink, Jarir, Lulu, Noon, Best Al-Yousifi, Sultan Center and more. Compare prices in KWD, filter by stock and category, and open the store that has it.">
+<meta name="keywords" content="kuwait online shopping app, compare prices kuwait, kuwait price comparison, xcite blink jarir prices, cheapest iphone kuwait, kuwait grocery online, وينه, مقارنة الأسعار الكويت, تسوق اونلاين الكويت">
+<link rel="canonical" href="https://ilukezippo.github.io/Wainah/">
+<link rel="icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="theme-color" content="#0b1412">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wainah · وينه؟ — type it once, see every store in Kuwait that sells it">
+<meta property="og:description" content="Free Android app: 56 Kuwaiti and international stores in one search, with live prices in KWD.">
+<meta property="og:url" content="https://ilukezippo.github.io/Wainah/">
+<meta property="og:image" content="https://ilukezippo.github.io/Wainah/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Wainah","alternateName":"وينه؟","applicationCategory":"ShoppingApplication","operatingSystem":"Android 8.0 or newer","softwareVersion":"1.0",
+"description":"Searches 56 Kuwait online stores at once and shows every result in one list with prices in KWD that you can sort and filter.",
+"url":"https://ilukezippo.github.io/Wainah/","downloadUrl":"https://github.com/ilukezippo/Wainah/releases/latest","license":"https://opensource.org/licenses/MIT",
+"author":{"@type":"Person","name":"ilukezippo (BoYaqoub)","url":"https://github.com/ilukezippo"},"offers":{"@type":"Offer","price":"0","priceCurrency":"KWD"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --desk: #0b1412;        /* hero background, the app's own canvas */
+  --page: #0f1715;
+  --ink: #f4f2fa;
+  --muted: #9fb3ad;
+  --surface: #15201d;     /* app cards */
+  --surface-2: #1d2a26;
+  --stroke: #2b3b36;
+  --violet: #0e7c66;
+  --pink: #14a085;
+  --amber: #ffc83d;
+  --green: #34d399;
+  --red: #f43f5e;
+  --grad: linear-gradient(100deg, var(--violet), var(--pink) 55%, var(--amber));
+  --line: #24312d;
+  --card: #17221f;
+  --link: #7fe0c6;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --desk: #e6f2ee; --page: #f6faf8; --ink: #10201b; --muted: #50645e;
+    --line: #d3e3dd; --card: #ffffff; --link: #0b6b57;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--page); color: var(--ink);
+  font: 400 17px/1.55 "Schibsted Grotesk", "Segoe UI", system-ui, sans-serif;
+}
+a { color: var(--link); }
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 6px; }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- top bar */
+.bar { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; color: var(--ink); text-decoration: none; }
+.brand img { width: 30px; height: 30px; border-radius: 8px; }
+.bar nav { display: flex; gap: 22px; font-size: 15px; }
+.bar nav a { color: var(--muted); text-decoration: none; }
+.bar nav a:hover { color: var(--ink); }
+
+/* ---------- hero */
+.hero { background:
+  radial-gradient(800px 500px at 85% 20%, rgba(14,124,102,.35), transparent 60%),
+  radial-gradient(700px 500px at 70% 90%, rgba(255,200,61,.14), transparent 60%),
+  var(--desk); }
+.hero .split { display: grid; grid-template-columns: 1fr minmax(300px, 400px); gap: 48px; align-items: center; padding: 48px 0 72px; }
+.hero h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 800; margin: 0 0 22px; max-width: 12ch; }
+.hero h1 span { display: block; }
+.hero p.lede { font-size: 19px; color: var(--muted); max-width: 46ch; margin: 0 0 30px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 999px;
+  font: 700 16px/1 inherit; font-family: inherit; text-decoration: none; border: 0; cursor: pointer;
+}
+.btn-main { background: var(--grad); color: #fff; box-shadow: 0 8px 24px rgba(14,124,102,.35); }
+.btn-main:hover { filter: brightness(1.06); }
+.btn-quiet { background: var(--surface-2); color: #f4f2fa; border: 1px solid var(--stroke); }
+.btn-big { padding: 12px 26px 12px 14px; border-radius: 18px; gap: 14px; text-align: left;
+  box-shadow: 0 3px 0 rgba(6,63,52,.6), 0 12px 30px rgba(14,124,102,.35); }
+.btn-big .dl-icon { width: 42px; height: 42px; flex: none; }
+.btn-big .dl-text { display: grid; gap: 4px; }
+.btn-big .dl-main { font-size: 21px; font-weight: 800; line-height: 1.1; }
+.btn-big .dl-sub { font-size: 13px; font-weight: 600; opacity: .9; line-height: 1.1; }
+.btn-big:active { transform: translateY(2px); }
+.fine { font-size: 14px; color: var(--muted); margin-top: 14px; }
+
+/* ---------- the live phone demo */
+.stage { display: grid; justify-items: center; gap: 18px; }
+.phone {
+  width: 100%; max-width: 360px; border-radius: 46px; padding: 12px; background: #16151c;
+  border: 2px solid #3a3646; box-shadow: 0 40px 80px rgba(0,0,0,.45), inset 0 0 0 2px #0b0a10;
+}
+.screen { border-radius: 36px; overflow: hidden; background: #0e0d14; color: #f4f2fa; padding: 22px 16px 16px; position: relative; font-size: 14px; }
+.screen .notch { width: 12px; height: 12px; border-radius: 50%; background: #000; margin: -10px auto 12px; }
+.app-title { font-size: 26px; font-weight: 800; letter-spacing: -.02em; margin: 0; }
+.app-sub { color: #9c97ae; font-size: 12px; margin: 0 0 12px; }
+.linkbox { background: #17151f; border-radius: 18px; padding: 10px; display: grid; gap: 8px; }
+.url { background: #211e2c; border: 1px solid #2e2a3b; border-radius: 12px; padding: 10px 12px; font-size: 13px; color: #f4f2fa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.grab { background: var(--grad); border-radius: 12px; padding: 10px; text-align: center; font-weight: 700; color: #fff; }
+.card { margin-top: 12px; background: #17151f; border-radius: 18px; overflow: hidden; }
+.thumb { aspect-ratio: 16 / 9; position: relative; background-size: cover; background-position: center; transition: background-image .2s; }
+.thumb .tag { position: absolute; top: 8px; left: 8px; display: flex; gap: 6px; }
+.thumb .tag span, .thumb .dur { background: rgba(0,0,0,.6); color: #fff; border-radius: 999px; padding: 3px 9px; font-size: 10px; font-weight: 700; }
+.thumb .tag .live { background: var(--red); }
+.thumb .tag .count { background: var(--violet); }
+.thumb .dur { position: absolute; right: 8px; bottom: 8px; }
+.meta { padding: 10px 12px; }
+.meta b { display: block; font-size: 13px; line-height: 1.3; }
+.meta small { color: #9c97ae; font-size: 11px; }
+.seg { display: flex; background: #211e2c; border-radius: 14px; padding: 3px; margin-top: 12px; }
+.seg button { flex: 1; border: 0; background: none; color: #9c97ae; font: 600 13px inherit; font-family: inherit; padding: 8px; border-radius: 11px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--grad); color: #fff; }
+.lbl { color: #9c97ae; font-size: 10px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin: 12px 0 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { border: 1px solid #2e2a3b; background: #211e2c; color: #f4f2fa; border-radius: 11px; padding: 7px 11px; font: 600 12px inherit; font-family: inherit; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--grad); border-color: transparent; color: #fff; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
+.tiles div { aspect-ratio: 1; border-radius: 10px; background-size: cover; }
+.go { margin-top: 12px; width: 100%; border: 0; border-radius: 14px; padding: 12px; background: var(--grad); color: #fff; font: 700 14px inherit; font-family: inherit; cursor: pointer; position: relative; overflow: hidden; }
+.go .fill { position: absolute; inset: 0; width: 0; background: rgba(255,255,255,.25); transition: width .1s linear; }
+.go span { position: relative; }
+.go.done { background: #1f3b31; color: var(--green); }
+.pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.pill {
+  font: 600 14px/1 inherit; font-family: inherit; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--stroke);
+  background: var(--surface-2); color: #f4f2fa; cursor: pointer;
+}
+.pill[aria-pressed="true"] { background: var(--grad); color: #fff; border-color: transparent; }
+.stage-note { font-size: 14px; color: var(--muted); text-align: center; margin: 0; min-height: 1.5em; }
+
+/* ---------- sections */
+section { padding: 72px 0; }
+section + section { border-top: 1px solid var(--line); }
+h2 { font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 14px; font-weight: 800; }
+.intro { color: var(--muted); max-width: 62ch; margin: 0 0 36px; }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; counter-reset: s; }
+.steps li { counter-increment: s; }
+.steps li::before {
+  content: counter(s); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  background: var(--grad); color: #fff; font-weight: 800; font-size: 20px; margin-bottom: 14px;
+}
+.steps h3 { margin: 0 0 6px; font-size: 21px; }
+.steps p { margin: 0; color: var(--muted); }
+.keys { margin-top: 28px; color: var(--muted); }
+.keys kbd {
+  display: inline-block; padding: 2px 9px; border-radius: 6px; border: 1px solid var(--line); border-bottom-width: 2px;
+  background: var(--card); color: var(--ink); font: 600 14px/1.5 inherit; font-family: inherit;
+}
+
+.shot { margin: 0; }
+.shot img { border-radius: 18px; }
+.shot figcaption { font-size: 14px; color: var(--muted); margin-top: 10px; text-align: center; }
+.wide { margin-bottom: 40px; }
+.wide img { box-shadow: 0 30px 70px rgba(0,0,0,0.3); }
+.phones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; align-items: start; }
+
+.formats { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px 40px; margin: 0; }
+.formats div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.formats dt { font-weight: 700; margin-bottom: 4px; }
+.formats dd { margin: 0; color: var(--muted); font-size: 15px; }
+.formats dd b { color: var(--ink); font-weight: 600; }
+.popular { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.popular li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 500; }
+.note { font-size: 15px; color: var(--muted); margin-top: 26px; max-width: 70ch; }
+
+.faq { max-width: 760px; }
+.faq details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+.faq summary { font-weight: 700; font-size: 18px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--pink); font-weight: 800; }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin: 10px 0 0; color: var(--muted); max-width: 66ch; }
+
+footer { padding: 40px 0 56px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 28px; justify-content: space-between; }
+footer nav { display: flex; flex-wrap: wrap; gap: 20px; }
+
+@media (max-width: 860px) {
+  .hero .split { grid-template-columns: 1fr; padding: 28px 0 48px; }
+  .steps { grid-template-columns: 1fr; }
+  .phones { grid-template-columns: repeat(2, 1fr); }
+  .bar nav a.hide-sm { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+.search { background:#1d2a26; border:1px solid #2b3b36; border-radius:999px; padding:10px 14px; font-size:13px; display:flex; gap:8px; align-items:center; }
+.tabs { display:flex; gap:6px; margin:10px 0 6px; overflow:hidden; }
+.tabs span { font-size:11px; padding:5px 10px; border-radius:999px; background:#1d2a26; color:#9fb3ad; white-space:nowrap; }
+.tabs span.on { background:var(--grad); color:#fff; }
+.prog { font-size:11px; color:#9fb3ad; margin:8px 2px 4px; }
+.bar2 { height:4px; border-radius:4px; background:#1d2a26; overflow:hidden; margin:0 2px 10px; }
+.bar2 i { display:block; height:100%; width:0; background:var(--grad); transition:width .25s; }
+.res { display:grid; gap:8px; min-height:330px; align-content:start; }
+.item { display:flex; gap:10px; background:#15201d; border-radius:14px; padding:8px; animation:in .35s ease; }
+.item .ph { width:52px; height:52px; border-radius:10px; flex:none; background:#fff center/60% no-repeat; display:grid; place-items:center; font-size:24px; }
+.item b { display:block; font-size:12px; line-height:1.3; font-weight:600; }
+.item .pr { color:#5fd8b8; font-weight:800; font-size:14px; }
+.item .pr s { color:#7d8f8a; font-weight:500; font-size:11px; margin-inline-start:6px; }
+.item small { color:#9fb3ad; font-size:11px; }
+.item .st { margin-inline-start:6px; font-size:10px; padding:1px 7px; border-radius:999px; background:#0e3f34; color:#a7f0db; }
+@keyframes in { from { opacity:0; transform:translateY(6px);} to { opacity:1; transform:none; } }
+.ar { font-family: "Segoe UI", Tahoma, sans-serif; }
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="wrap bar">
+    <a class="brand" href="./"><img src="img/icon.png" alt="" width="30" height="30">Wainah <span class="ar" style="color:var(--muted);font-weight:700">وينه؟</span></a>
+    <nav aria-label="Page">
+      <a class="hide-sm" href="#how">How it works</a>
+      <a class="hide-sm" href="#look">Screens</a>
+      <a class="hide-sm" href="#features">Features</a>
+      <a class="hide-sm" href="#stores">Stores</a>
+      <a class="hide-sm" href="#install">Install</a>
+      <a href="https://github.com/ilukezippo/Wainah">GitHub</a>
+    </nav>
+  </div>
+  <div class="wrap split">
+    <div>
+      <h1><span>Type it once.</span><span>See every store</span><span class="grad-text">that sells it.</span></h1>
+      <p class="lede">Wainah (<span class="ar">وينه؟</span>, "where is it?") searches 56 online stores in Kuwait at the same time — Xcite, Blink, Jarir, Lulu, Noon, Best Al-Yousifi, Sultan Center and more — and shows every result in one list with prices in KWD. Sort by price, keep what's in stock, and tap straight into the store.</p>
+      <div class="cta">
+        <a class="btn btn-main btn-big" data-dl href="https://github.com/ilukezippo/Wainah/releases/latest">
+          <svg class="dl-icon" viewBox="-24 -24 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle r="20" stroke-opacity=".35"/><path d="M0 -10 V8 M-8 1 L0 9 L8 1"/></svg>
+          <span class="dl-text"><span class="dl-main">Download for Android</span><span class="dl-sub">Free · No ads · Android 8.0 and newer</span></span>
+        </a>
+        <a class="btn btn-quiet" href="https://github.com/ilukezippo/Wainah">View source</a>
+      </div>
+      <p class="fine">Version <span data-ver>1.0</span> APK for Android 8.0+. Free and open source, MIT License. <a href="#install">How to install</a></p>
+    </div>
+    <div class="stage">
+      <div class="phone" aria-label="Interactive preview of Wainah">
+        <div class="screen">
+          <div class="notch"></div>
+          <div class="search">🔍 <span id="q">iphone 17</span></div>
+          <div class="tabs" id="tabs"></div>
+          <div class="prog" id="prog">Searching… 0 of 56 stores</div>
+          <div class="bar2"><i id="pb"></i></div>
+          <div class="res" id="res"></div>
+        </div>
+      </div>
+      <div class="pills" role="group" aria-label="Example search">
+        <button class="pill" data-q="phone" aria-pressed="true">iPhone 17</button>
+        <button class="pill" data-q="ps5" aria-pressed="false">PS5</button>
+        <button class="pill" data-q="milk" aria-pressed="false">Milk</button>
+        <button class="pill" data-q="shoes" aria-pressed="false">Nike shoes</button>
+        <button class="pill" data-sort aria-pressed="false">Cheapest first</button>
+      </div>
+      <p class="stage-note" id="note" aria-live="polite">Results appear as each store answers.</p>
+    </div>
+  </div>
+</div>
+<main>
+  <section id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <p class="intro">No more opening a dozen store apps to find who has it and who's cheapest.</p>
+      <ol class="steps">
+        <li><h3>Type what you want</h3><p>In English or Arabic. Pick a category tab first — Phones, Groceries, Fashion… — to search only those stores.</p></li>
+        <li><h3>Watch the results arrive</h3><p>Every store is asked at once. Results stream in with photo, price in KWD and stock, and a <b>+N new results</b> button so the list never jumps.</p></li>
+        <li><h3>Sort, filter, buy</h3><p>Cheapest first, in stock only, local or international, a price range. Tap a result to open it in the store.</p></li>
+      </ol>
+      <p class="keys">Looking for a store, not a product? Switch to <b>Stores</b> and type its name in English or <span class="ar">بالعربي</span>.</p>
+    </div>
+  </section>
+  <section id="look">
+    <div class="wrap">
+      <h2>One list, every store</h2>
+      <p class="intro">A clean design with big photos and clear prices, in Arabic or English, dark or light.</p>
+      <div class="phones">
+        <figure class="shot"><img src="img/results.webp" width="540" height="1153" loading="lazy" alt="Z Fold 8 screen protector results from Noon, sorted by best match"><figcaption>Results from every store</figcaption></figure>
+      </div>
+    </div>
+  </section>
+  <section id="features">
+    <div class="wrap">
+      <h2>Everything in 1.0</h2>
+      <p class="intro">A shopping search built for Kuwait. <a href="https://github.com/ilukezippo/Wainah/blob/main/CHANGELOG.md">Changelog</a>.</p>
+      <dl class="formats">
+        <div><dt>56 stores</dt><dd>Electronics, phones, groceries, fashion, beauty, home and gaming stores in Kuwait, plus <b>Noon, Namshi, Ubuy</b> and links to <b>Amazon, Temu, SHEIN, AliExpress</b>.</dd></div>
+        <div><dt>Live results</dt><dd>Fast stores show up first; slow stores never hold up the list. Tap the progress line to see each store's status.</dd></div>
+        <div><dt>Sort &amp; filter</dt><dd><b>Best match</b> or <b>price</b>; in stock, local / international, price range, chosen stores, exact match.</dd></div>
+        <div><dt>Only what you asked for</dt><dd>Unrelated items some stores send back are dropped, so cheapest-first really is the cheapest of what you searched.</dd></div>
+        <div><dt>Categories</dt><dd>Electronics, Phones, Groceries, Fashion, Sports, Home & Furniture, Books & Office, Gaming, Beauty, Marketplaces.</dd></div>
+        <div><dt>Prices in KWD</dt><dd>Old prices crossed out, foreign prices converted daily and marked <b>≈</b>.</dd></div>
+        <div><dt>Store search</dt><dd>Find any store by name in English or Arabic and open it in the built-in browser.</dd></div>
+        <div><dt>Always current</dt><dd>The store list updates from GitHub when the app starts — new and fixed stores arrive without an app update.</dd></div>
+        <div><dt>Arabic and English</dt><dd>Full right-to-left Arabic, plus dark, light or system theme.</dd></div>
+        <div><dt>No ads, no account</dt><dd>Nothing to sign up for and nothing tracked. Searches go straight from your phone to the stores.</dd></div>
+      </dl>
+    </div>
+  </section>
+  <section id="stores">
+    <div class="wrap">
+      <h2>Stores</h2>
+      <p class="intro">In Kuwait:</p>
+      <ul class="popular"><li>Xcite</li><li>Be3ah</li><li>Yaboow</li><li>Alfuhod</li><li>3R Store</li><li>Blink</li><li>Trikart</li><li>Zayoom</li><li>Eureka</li><li>Next Store</li><li>GulfStore</li><li>Sanam</li><li>Chips</li><li>eMarket</li><li>Mobile 2000</li><li>OurShopee</li><li>MUJI</li><li>LuLu Hypermarket</li><li>Andalus</li><li>Sun & Sand Sports</li><li>City Hypermarket</li><li>Taw9eel</li><li>Future Store</li><li>WiBi</li><li>Web Store</li><li>IT City</li><li>COS</li><li>Jarir Bookstore</li><li>Pinoy Hyper</li><li>Sheeel</li><li>Geekay</li><li>Souq Kuwait</li><li>Makani Foods</li><li>Drops</li><li>The Sultan Center</li><li>Grand Hypermarket</li><li>eBaqala</li><li>Gourmet Grocers</li><li>Go Fresh</li><li>Co-op Kuwait</li><li>Ninja</li><li>Best Al-Yousifi</li><li>IKEA</li><li>Home Centre</li><li>Centrepoint</li><li>Max Fashion</li><li>Sephora</li><li>Ashyaa</li></ul>
+      <p class="intro" style="margin-top:28px">Ships to Kuwait:</p>
+      <ul class="popular"><li>Namshi</li><li>noon</li><li>Ubuy</li><li>Amazon</li><li>Temu</li><li>AliExpress</li><li>Alibaba</li><li>SHEIN</li></ul>
+      <p class="note">Missing a store? <a href="https://github.com/ilukezippo/Wainah/issues">Tell us</a> and it can be added to everyone's app without an update. Wainah is independent and not affiliated with any of these stores.</p>
+    </div>
+  </section>
+  <section id="install">
+    <div class="wrap">
+      <h2>Install</h2>
+      <ol class="steps">
+        <li><h3>Download</h3><p><a data-dl href="https://github.com/ilukezippo/Wainah/releases/latest">Get the APK</a> on your phone.</p></li>
+        <li><h3>Allow once</h3><p>Android asks to allow <b>Install unknown apps</b> for your browser: allow it, go back and tap <b>Install</b>.</p></li>
+        <li><h3>Search</h3><p>Open Wainah and type what you're looking for.</p></li>
+      </ol>
+      <p class="note">Play Protect may say it hasn't seen the app before: tap <b>More details → Install anyway</b>. Wainah is built from the public source code on GitHub.</p>
+    </div>
+  </section>
+  <section id="faq">
+    <div class="wrap faq">
+      <h2>Questions</h2>
+      <details><summary>Is Wainah free?</summary><p>Yes. Free and open source under the MIT License, with no ads and no in-app purchases.</p></details>
+      <details><summary>Does Wainah sell anything?</summary><p>No. It finds products; you buy them on the store's own website, which opens inside the app.</p></details>
+      <details><summary>Why do some stores open as links?</summary><p>Amazon, Temu, SHEIN, AliExpress and a few others block apps from reading their results, so Wainah opens their own search page for what you typed.</p></details>
+      <details><summary>Is it affiliated with the stores?</summary><p>No. Wainah is an independent app. Store names belong to their owners.</p></details>
+      <details><summary>Does it track me?</summary><p>No. There's no account, no analytics and no Wainah server. See the <a href="https://github.com/ilukezippo/Wainah/blob/main/PRIVACY.md">privacy policy</a>.</p></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 ilukezippo (BoYaqoub) · MIT License</span>
+    <nav>
+      <a href="https://github.com/ilukezippo/Wainah">GitHub</a>
+      <a href="https://github.com/ilukezippo/Wainah/releases/latest">Releases</a>
+      <a href="https://github.com/ilukezippo/Wainah/blob/main/PRIVACY.md">Privacy</a>
+      <a href="https://buymeacoffee.com/ilukezippo">Donate</a>
+    </nav>
+  </div>
+</footer>
+<script>
+(function () {
+  try {
+    fetch("https://api.github.com/repos/ilukezippo/Wainah/releases/latest", { headers: { Accept: "application/vnd.github+json" } })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rel) {
+        if (!rel || !rel.assets) return;
+        var apk = rel.assets.filter(function (a) { return /\.apk$/i.test(a.name); })[0];
+        if (!apk) return;
+        document.querySelectorAll("[data-dl]").forEach(function (a) { a.href = apk.browser_download_url; });
+        var v = String(rel.tag_name || "").replace(/^v/, "");
+        if (v) document.querySelectorAll("[data-ver]").forEach(function (e) { e.textContent = v; });
+      }).catch(function () {});
+  } catch (e) {}
+})();
+</script>
+<script>
+(function () {
+  var TOTAL = 56;
+  var SETS = {
+    phone: { q: "iphone 17", tab: "Phones", em: "📱", items: [
+      ["Apple iPhone 17 256GB Black", "Xcite", 299.900, 329.900, 1], ["iPhone 17 256GB eSIM", "Blink", 294.900, 0, 1],
+      ["Apple iPhone 17 256GB", "noon", 289.500, 319.000, 1], ["iPhone 17 256GB Lavender", "Jarir Bookstore", 299.000, 0, 1],
+      ["Apple iPhone 17 256GB", "Best Al-Yousifi", 304.900, 0, 0], ["iPhone 17 256GB Sage", "Eureka", 297.900, 0, 1] ] },
+    ps5: { q: "ps5 slim", tab: "Gaming", em: "🎮", items: [
+      ["PlayStation 5 Slim Disc", "Geekay", 154.900, 169.900, 1], ["PS5 Slim Digital Edition", "Xcite", 129.900, 0, 1],
+      ["PlayStation 5 Slim + 2 controllers", "Alfuhod", 179.000, 0, 1], ["PS5 Slim Disc Console", "noon", 149.000, 165.000, 1],
+      ["PS5 Slim Disc (Japan)", "Next Store", 145.500, 0, 0] ] },
+    milk: { q: "almarai milk", tab: "Groceries", em: "🥛", items: [
+      ["Almarai Full Fat Milk 1L", "LuLu Hypermarket", 0.450, 0, 1], ["Almarai Fresh Milk 1L", "The Sultan Center", 0.475, 0, 1],
+      ["Almarai Milk Full Fat 1L", "City Hypermarket", 0.440, 0, 1], ["Almarai Fresh Milk Low Fat 1L", "Drops", 0.460, 0, 1],
+      ["Almarai Milk 1L", "Ninja", 0.495, 0, 1] ] },
+    shoes: { q: "nike air force 1", tab: "Fashion", em: "👟", items: [
+      ["Nike Air Force 1 '07 White", "Sun & Sand Sports", 34.000, 0, 1], ["Nike Air Force 1 Low", "Namshi", 31.500, 36.000, 1],
+      ["Nike Air Force 1 '07", "Centrepoint", 33.000, 0, 0], ["Air Force 1 Shadow", "Max Fashion", 29.900, 0, 1] ] }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var cur = "phone", cheap = false, timer = null, shown = [];
+  function fmt(x) { return x.toFixed(3) + " KWD"; }
+  function render() {
+    var list = shown.slice();
+    if (cheap) list.sort(function (a, b) { return a[2] - b[2]; });
+    $("res").innerHTML = list.map(function (it) {
+      return '<div class="item"><div class="ph">' + SETS[cur].em + '</div><div><b>' + it[0] + '</b><span class="pr">' + fmt(it[2]) +
+        (it[3] ? '<s>' + it[3].toFixed(3) + '</s>' : '') + '</span><br><small>' + it[1] + '</small>' + (it[4] ? '<span class="st">In stock</span>' : '') + '</div></div>';
+    }).join("");
+  }
+  function run(k) {
+    cur = k; shown = []; clearInterval(timer);
+    var s = SETS[k], i = 0, done = 0;
+    $("q").textContent = s.q;
+    $("tabs").innerHTML = ["All", s.tab, "Electronics", "Home"].filter(function (v, j, a) { return a.indexOf(v) === j; })
+      .map(function (t) { return '<span class="' + (t === s.tab ? "on" : "") + '">' + t + '</span>'; }).join("");
+    render();
+    timer = setInterval(function () {
+      done = Math.min(TOTAL, done + Math.ceil(TOTAL / 9));
+      if (i < s.items.length) shown.push(s.items[i++]);
+      $("prog").textContent = done < TOTAL ? "Searching… " + done + " of " + TOTAL + " stores" : shown.length + " results from " + TOTAL + " stores";
+      $("pb").style.width = (done / TOTAL * 100) + "%";
+      render();
+      if (done >= TOTAL) clearInterval(timer);
+    }, 450);
+    document.querySelectorAll(".pill[data-q]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.q === k ? "true" : "false"); });
+  }
+  document.querySelectorAll(".pill[data-q]").forEach(function (b) { b.addEventListener("click", function () { run(b.dataset.q); }); });
+  document.querySelector(".pill[data-sort]").addEventListener("click", function (e) {
+    cheap = !cheap; e.currentTarget.setAttribute("aria-pressed", cheap ? "true" : "false");
+    $("note").textContent = cheap ? "Sorted cheapest first." : "Results appear as each store answers.";
+    render();
+  });
+  run("phone");
+})();
+</script>
+</body>
+</html>
