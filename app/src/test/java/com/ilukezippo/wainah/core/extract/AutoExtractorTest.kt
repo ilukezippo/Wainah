@@ -129,6 +129,17 @@ class AutoExtractorTest {
         assertEquals("https://www.geekay.com/media/catalog/product/cache/x/2/0/1.jpg", out[0].imageUrl)
     }
 
+    @Test fun maxIconsAreNotTheProductImage() {
+        // From maxfashion.com / centrepointstores.com: "add to list" and "compare" icons (with alt text) come first.
+        val html = """<div class="grid">${(1..2).joinToString("") { i -> """<div class="product">
+          <a href="/kw/en/buyshirt-$i/p/$i"><img src="https://max.a.bigcontent.io/v1/static/max_v2" alt="add to list">
+          <img src="https://lmg.a.bigcontent.io/v1/static/similarItemIcon" alt="compare">
+          <img width="100%" loading="lazy" src="https://media.maxfashion.com/i/max/SHIRT$i.jpg?fmt=auto&sm=c" srcset="https://media.maxfashion.com/i/max/SHIRT$i.jpg?w=400 400w"></a>
+          <a href="/kw/en/buyshirt-$i/p/$i">Solid Oxford Shirt $i</a><span>KWD 5.000</span></div>""" }}</div>"""
+        val out = AutoExtractor.extract(html, "https://www.maxfashion.com/kw/en/search?q=shirt", recipe)
+        assertEquals("https://media.maxfashion.com/i/max/SHIRT1.jpg?fmt=auto&sm=c", out[0].imageUrl)
+    }
+
     @Test fun noProductsGivesEmpty() {
         assertTrue(AutoExtractor.extract("<html><body><p>No results for xyz</p></body></html>", "https://x.com", recipe).isEmpty())
     }

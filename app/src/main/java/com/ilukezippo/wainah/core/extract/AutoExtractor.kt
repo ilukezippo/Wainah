@@ -21,7 +21,7 @@ object AutoExtractor {
     private val inStock = Regex("""(?i)add to cart|add to bag|add to basket|buy now|in stock|available|أضف|اضف|اشتر|متوفر""")
     // Whole-word class match: "old" must not hit Tailwind's "font-extrabold"/"bold".
     private val oldPriceSel = "s, del, strike, [class~=(?i)(^|[\\s_-])(old|was|compare\\w*|strike\\w*|line-through|regular|before)([\\s_-]|$)]"
-    private val lazyAttrs = listOf("data-src", "data-lazy-src", "data-original", "data-srcset", "srcset", "src")
+    private val lazyAttrs = listOf("data-src", "data-lazy-src", "data-original", "src", "data-srcset", "srcset")
 
     fun extract(html: String, baseUrl: String, recipe: StoreRecipe): List<ProductResult> {
         val doc = runCatching { Jsoup.parse(html, baseUrl) }.getOrNull() ?: return emptyList()
@@ -80,7 +80,7 @@ object AutoExtractor {
             price = p,
             oldPrice = old,
             currency = recipe.currency,
-            imageUrl = imageOf(card),
+            imageUrl = imageOf(card, name),
             url = link,
             stock = stockOf(card.text()),
         )
@@ -109,19 +109,33 @@ object AutoExtractor {
         return card.select("img[alt]").firstNotNullOfOrNull { good(it.attr("alt")?.substringBefore(" - Image")) }
     }
 
-    private fun imageOf(card: Element): String? {
-        // Product photos usually carry the product name as alt text; badges/labels usually don't.
-        val imgs = card.select("img").sortedBy { if (it.attr("alt").trim().length >= 3) 0 else 1 }
-        for (img in imgs) {
-            for (a in lazyAttrs) {
-                val raw = img.attr(a).trim().substringBefore(' ').substringBefore(',')
-                if (raw.isBlank() || raw.startsWith("data:")) continue
-                if (skipImg.containsMatchIn(raw) || skipImg.containsMatchIn(img.attr("alt"))) break
-                return when {
-                    raw.startsWith("//") -> "https:$raw"
-                    raw.startsWith("http") -> raw
-                    else -> runCatching { java.net.URI(img.baseUri()).resolve(raw).toString() }.getOrNull()
-                }
+    private val iconWords = Regex("""(?i)add to|compare|wishlist|cart|share|rating|star|/static/|icon|logo|badge|label|placeholder""")
+    private val photoExt = Regex("""(?i)\.(jpe?g|png|webp|avif)(\?|$)|fmt=|/media/|/products?/|/catalog/""")
+
+    /** Picks the product photo: scores each image instead of trusting order (badges, icons and labels come first on many sites). */
+    private fun imageOf(card: Element, name: String): String? {
+        val nameTokens = com.ilukezippo.wainah.core.results.tokens(name).filter { it.length >= 3 }.toSet()
+        return card.select("img").mapIndexedNotNull { i, img ->
+            val url = urlOf(img) ?: return@mapIndexedNotNull null
+            val alt = img.attr("alt")
+            if (skipImg.containsMatchIn(url)) return@mapIndexedNotNull null
+            var score = 0
+            if (iconWords.containsMatchIn(alt)) score -= 5
+            if (com.ilukezippo.wainah.core.results.tokens(alt).any { it in nameTokens }) score += 3
+            if (img.hasAttr("srcset") || img.hasAttr("data-srcset") || img.attr("loading") == "lazy") score += 2
+            if (photoExt.containsMatchIn(url)) score += 2
+            Triple(score, -i, url)
+        }.maxWithOrNull(compareBy<Triple<Int, Int, String>> { it.first }.thenBy { it.second })?.third
+    }
+
+    private fun urlOf(img: Element): String? {
+        for (a in lazyAttrs) {
+            val raw = img.attr(a).trim().substringBefore(' ').substringBefore(',')
+            if (raw.isBlank() || raw.startsWith("data:")) continue
+            return when {
+                raw.startsWith("//") -> "https:$raw"
+                raw.startsWith("http") -> raw
+                else -> runCatching { java.net.URI(img.baseUri()).resolve(raw).toString() }.getOrNull()
             }
         }
         return null

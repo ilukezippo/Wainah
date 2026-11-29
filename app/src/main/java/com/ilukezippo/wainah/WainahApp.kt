@@ -11,6 +11,7 @@ import com.ilukezippo.wainah.core.recipe.RecipeRepository
 import com.ilukezippo.wainah.core.search.FallbackFetcher
 import com.ilukezippo.wainah.core.search.HttpStoreFetcher
 import com.ilukezippo.wainah.core.search.SearchEngine
+import com.ilukezippo.wainah.core.search.withBrowserHeaders
 import com.ilukezippo.wainah.data.AppSettings
 import com.ilukezippo.wainah.web.WebViewFetcher
 import kotlinx.coroutines.CoroutineScope
@@ -27,7 +28,7 @@ import java.util.concurrent.TimeUnit
 const val RECIPES_URL = "https://raw.githubusercontent.com/ilukezippo/Wainah/main/recipes/stores.json"
 const val GITHUB_URL = "https://github.com/ilukezippo/Wainah"
 
-class WainahApp : Application() {
+class WainahApp : Application(), coil.ImageLoaderFactory {
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     lateinit var http: OkHttpClient private set
     lateinit var settings: AppSettings private set
@@ -65,6 +66,15 @@ class WainahApp : Application() {
         appScope.launch { refreshStoreList() }
         appScope.launch { loadRates(prefs) }
     }
+
+    override fun newImageLoader(): coil.ImageLoader = coil.ImageLoader.Builder(this)
+        .okHttpClient {
+            http.newBuilder()
+                .addInterceptor { chain -> chain.proceed(chain.request().withBrowserHeaders()) }
+                .build()
+        }
+        .crossfade(true)
+        .build()
 
     suspend fun refreshStoreList(): Boolean {
         val changed = recipes.refresh()

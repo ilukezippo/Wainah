@@ -290,7 +290,8 @@ private fun ResultCard(r: RankedResult, store: StoreRecipe?, onClick: () -> Unit
     Card(onClick = onClick, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         shape = RoundedCornerShape(16.dp)) {
         Row(Modifier.padding(10.dp)) {
-            AsyncImage(model = p.imageUrl, contentDescription = null, contentScale = ContentScale.Fit,
+            AsyncImage(model = coil.request.ImageRequest.Builder(androidx.compose.ui.platform.LocalContext.current).data(p.imageUrl)
+                .apply { store?.let { addHeader("Referer", it.homepage) } }.build(), contentDescription = null, contentScale = ContentScale.Fit,
                 modifier = Modifier.size(96.dp).clip(RoundedCornerShape(12.dp)).background(androidx.compose.ui.graphics.Color.White))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
