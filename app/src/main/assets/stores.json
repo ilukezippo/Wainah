@@ -1165,6 +1165,20 @@
    "logo": "https://www.google.com/s2/favicons?domain=www.a.ubuy.com.kw&sz=128"
   },
   {
+   "id": "gccgamers",
+   "nameEn": "GCC Gamers",
+   "nameAr": "جي سي سي جيمرز",
+   "homepage": "https://gccgamers.com/kw",
+   "group": "INTERNATIONAL",
+   "method": "HTML",
+   "searchUrl": "https://gccgamers.com/kw/search?q={query}",
+   "categories": [
+    "gaming",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=gccgamers.com&sz=128"
+  },
+  {
    "id": "amazon",
    "nameEn": "Amazon",
    "nameAr": "أمازون",

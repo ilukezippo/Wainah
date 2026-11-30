@@ -92,6 +92,7 @@ S = [
  shopify("ashya2","Ashyaa","أشياء","https://www.ashya2stores.com/en",["marketplaces","home"]),
  page("noon","noon","نون","https://www.noon.com/kuwait-en/","https://www.noon.com/kuwait-en/search/?q={query}","WEBVIEW",["marketplaces","electronics","phones","fashion","beauty","home"],"INTERNATIONAL"),
  page("ubuy","Ubuy","يوباي","https://www.a.ubuy.com.kw/en/","https://www.a.ubuy.com.kw/en/search/?q={query}","WEBVIEW",["marketplaces","electronics"],"INTERNATIONAL"),
+ page("gccgamers","GCC Gamers","جي سي سي جيمرز","https://gccgamers.com/kw","https://gccgamers.com/kw/search?q={query}","HTML",["gaming","electronics"],"INTERNATIONAL"),
  page("amazon","Amazon","أمازون","https://www.amazon.com/","https://www.amazon.com/s?k={query}","LINK_ONLY",["marketplaces","electronics","books-office"],"INTERNATIONAL"),
  page("temu","Temu","تيمو","https://www.temu.com/","https://www.temu.com/search_result.html?search_key={query}","LINK_ONLY",["marketplaces","fashion","home"],"INTERNATIONAL"),
  page("aliexpress","AliExpress","علي إكسبريس","https://ar.aliexpress.com/","https://ar.aliexpress.com/w/wholesale-{query}.html","LINK_ONLY",["marketplaces","electronics","fashion","home"],"INTERNATIONAL"),
