@@ -1106,6 +1106,362 @@
    "logo": "https://www.google.com/s2/favicons?domain=kw.gentooshop.com&sz=128"
   },
   {
+   "id": "soooq",
+   "nameEn": "SOOOQ",
+   "nameAr": "سوق",
+   "homepage": "https://soooq.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "home",
+    "marketplaces",
+    "phones"
+   ],
+   "searchUrl": "https://soooq.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://soooq.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=soooq.com&sz=128"
+  },
+  {
+   "id": "tashqila",
+   "nameEn": "Tashqila",
+   "nameAr": "تشكيلة",
+   "homepage": "https://tashqila.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "phones",
+    "electronics",
+    "home"
+   ],
+   "searchUrl": "https://tashqila.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://tashqila.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=tashqila.com&sz=128"
+  },
+  {
+   "id": "bobyangold",
+   "nameEn": "Bobyan Gold",
+   "nameAr": "بوبيان الذهبي",
+   "homepage": "https://bobyangold.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "phones",
+    "electronics"
+   ],
+   "searchUrl": "https://bobyangold.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://bobyangold.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=bobyangold.com&sz=128"
+  },
+  {
+   "id": "colorwaves",
+   "nameEn": "Colorwaves",
+   "nameAr": "كلر ويفز",
+   "homepage": "https://www.colorwaveskw.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "books-office",
+    "electronics"
+   ],
+   "searchUrl": "https://www.colorwaveskw.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://www.colorwaveskw.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=www.colorwaveskw.com&sz=128"
+  },
+  {
+   "id": "pczone",
+   "nameEn": "PC Zone",
+   "nameAr": "بي سي زون",
+   "homepage": "https://pczonekw.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "gaming",
+    "electronics"
+   ],
+   "searchUrl": "https://pczonekw.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://pczonekw.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=pczonekw.com&sz=128"
+  },
+  {
+   "id": "amctech",
+   "nameEn": "AMC Tech",
+   "nameAr": "إي إم سي تك",
+   "homepage": "https://amctechkwt.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "electronics",
+    "phones",
+    "gaming"
+   ],
+   "searchUrl": "https://amctechkwt.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://amctechkwt.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=amctechkwt.com&sz=128"
+  },
+  {
+   "id": "newtech",
+   "nameEn": "NewTech",
+   "nameAr": "نيوتيك",
+   "homepage": "https://newtechq8.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "electronics",
+    "phones"
+   ],
+   "searchUrl": "https://newtechq8.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://newtechq8.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=newtechq8.com&sz=128"
+  },
+  {
+   "id": "burhani",
+   "nameEn": "Burhani Car Accessories",
+   "nameAr": "برهاني لإكسسوارات السيارات",
+   "homepage": "https://burhanicaracc.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "electronics"
+   ],
+   "searchUrl": "https://burhanicaracc.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://burhanicaracc.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=burhanicaracc.com&sz=128"
+  },
+  {
+   "id": "blando",
+   "nameEn": "Blando Store",
+   "nameAr": "بلاندو ستور",
+   "homepage": "https://blandostore.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "home"
+   ],
+   "searchUrl": "https://blandostore.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://blandostore.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=blandostore.com&sz=128"
+  },
+  {
+   "id": "tbark",
+   "nameEn": "Tbark Store",
+   "nameAr": "متجر تبارك",
+   "homepage": "https://tbarkstore.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "home",
+    "beauty"
+   ],
+   "searchUrl": "https://tbarkstore.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://tbarkstore.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=tbarkstore.com&sz=128"
+  },
+  {
+   "id": "gait",
+   "nameEn": "Gait",
+   "nameAr": "جيت",
+   "homepage": "https://gait.com.kw/g_kw_ar/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://gait.com.kw/g_kw_ar/catalogsearch/result/?q={query}",
+   "categories": [
+    "phones",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=gait.com.kw&sz=128"
+  },
+  {
+   "id": "aawhome",
+   "nameEn": "AAW Home",
+   "nameAr": "إيه إيه دبليو هوم",
+   "homepage": "https://aawhome.com/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://aawhome.com/catalogsearch/result/?q={query}",
+   "categories": [
+    "home",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=aawhome.com&sz=128"
+  },
+  {
+   "id": "pixelhub",
+   "nameEn": "Pixel Hub",
+   "nameAr": "بكسل هب",
+   "homepage": "https://pixelhubkw.com/en/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://pixelhubkw.com/en/?s={query}&post_type=product",
+   "categories": [
+    "gaming",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=pixelhubkw.com&sz=128"
+  },
+  {
+   "id": "deerah",
+   "nameEn": "Deerah Market",
+   "nameAr": "ديرة ماركت",
+   "homepage": "https://deerahmarket.com/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://deerahmarket.com/?s={query}&post_type=product",
+   "categories": [
+    "home",
+    "electronics",
+    "sports"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=deerahmarket.com&sz=128"
+  },
+  {
+   "id": "gamestore",
+   "nameEn": "GameStore",
+   "nameAr": "جيم ستور",
+   "homepage": "https://www.gamestore.com.kw/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://www.gamestore.com.kw/shop?search={query}",
+   "categories": [
+    "gaming"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.gamestore.com.kw&sz=128"
+  },
+  {
+   "id": "kokonano",
+   "nameEn": "Kokonano",
+   "nameAr": "كوكونانو",
+   "homepage": "https://kokonano.com/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://kokonano.com/index.php?route=product/search&search={query}",
+   "categories": [
+    "marketplaces",
+    "electronics",
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=kokonano.com&sz=128"
+  },
+  {
    "id": "ashya2",
    "nameEn": "Ashyaa",
    "nameAr": "أشياء",
@@ -1177,6 +1533,21 @@
     "electronics"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=gccgamers.com&sz=128"
+  },
+  {
+   "id": "jomla",
+   "nameEn": "Jomla",
+   "nameAr": "متجر جملة",
+   "homepage": "https://jomla.ae/ar/",
+   "group": "INTERNATIONAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://jomla.ae/ar/shop/?query={query}",
+   "categories": [
+    "electronics",
+    "phones",
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=jomla.ae&sz=128"
   },
   {
    "id": "amazon",
