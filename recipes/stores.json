@@ -1462,6 +1462,280 @@
    "logo": "https://www.google.com/s2/favicons?domain=kokonano.com&sz=128"
   },
   {
+   "id": "saffaar",
+   "nameEn": "Saffaar",
+   "nameAr": "صفار",
+   "homepage": "https://saffaar.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "home",
+    "sports"
+   ],
+   "searchUrl": "https://saffaar.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://saffaar.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=saffaar.com&sz=128"
+  },
+  {
+   "id": "tripleoud",
+   "nameEn": "Triple Oud",
+   "nameAr": "تربل عود",
+   "homepage": "https://tripleoud.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "beauty"
+   ],
+   "searchUrl": "https://tripleoud.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://tripleoud.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=tripleoud.com&sz=128"
+  },
+  {
+   "id": "afnan",
+   "nameEn": "Afnan Perfumes",
+   "nameAr": "عطور أفنان",
+   "homepage": "https://kw.afnan.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "beauty"
+   ],
+   "searchUrl": "https://kw.afnan.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://kw.afnan.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=kw.afnan.com&sz=128"
+  },
+  {
+   "id": "souqscent",
+   "nameEn": "Souq Scent",
+   "nameAr": "سوق سنت",
+   "homepage": "https://kw.souqscent.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "beauty"
+   ],
+   "searchUrl": "https://kw.souqscent.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://kw.souqscent.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=kw.souqscent.com&sz=128"
+  },
+  {
+   "id": "goodgame",
+   "nameEn": "Good Game",
+   "nameAr": "جود جيم",
+   "homepage": "https://goodgamekw.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "gaming"
+   ],
+   "searchUrl": "https://goodgamekw.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://goodgamekw.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=goodgamekw.com&sz=128"
+  },
+  {
+   "id": "complexq8",
+   "nameEn": "Q8 Complex",
+   "nameAr": "كيو 8 كومبلكس",
+   "homepage": "https://complexq8.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "gaming"
+   ],
+   "searchUrl": "https://complexq8.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://complexq8.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=complexq8.com&sz=128"
+  },
+  {
+   "id": "bumbum",
+   "nameEn": "BumBum",
+   "nameAr": "بم بم",
+   "homepage": "https://mybumbum.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "home"
+   ],
+   "searchUrl": "https://mybumbum.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://mybumbum.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=mybumbum.com&sz=128"
+  },
+  {
+   "id": "aljraiwy",
+   "nameEn": "Aljraiwy Online",
+   "nameAr": "الجريوي أونلاين",
+   "homepage": "https://aljraiwyonline.com/ar",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "home"
+   ],
+   "searchUrl": "https://aljraiwyonline.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://aljraiwyonline.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=aljraiwyonline.com&sz=128"
+  },
+  {
+   "id": "alfouz",
+   "nameEn": "AlFouz",
+   "nameAr": "الفوز للمفروشات",
+   "homepage": "https://alfouzshop.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "home"
+   ],
+   "searchUrl": "https://alfouzshop.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://alfouzshop.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=alfouzshop.com&sz=128"
+  },
+  {
+   "id": "boardgamesq8",
+   "nameEn": "BoardGames Q8",
+   "nameAr": "بورد جيمز كيو 8",
+   "homepage": "https://boardgamesq8.com/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://boardgamesq8.com/index.php?route=product/search&search={query}",
+   "categories": [
+    "gaming"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=boardgamesq8.com&sz=128"
+  },
+  {
+   "id": "jackaro",
+   "nameEn": "JackaroKW",
+   "nameAr": "جاكارو",
+   "homepage": "https://jackarokw.com/en/shop/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://jackarokw.com/en/?s={query}&post_type=product",
+   "categories": [
+    "gaming"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=jackarokw.com&sz=128"
+  },
+  {
+   "id": "albaghli",
+   "nameEn": "AlBaghli United",
+   "nameAr": "البغلي المتحدة",
+   "homepage": "https://www.albaghli-united.com/ar/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://www.albaghli-united.com/ar/?s={query}&post_type=product",
+   "categories": [
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.albaghli-united.com&sz=128"
+  },
+  {
    "id": "ashya2",
    "nameEn": "Ashyaa",
    "nameAr": "أشياء",
