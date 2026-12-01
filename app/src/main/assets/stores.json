@@ -1762,6 +1762,19 @@
    "logo": "https://www.google.com/s2/favicons?domain=shopwafir.com&sz=128"
   },
   {
+   "id": "yamama",
+   "nameEn": "Yamama Shop",
+   "nameAr": "يمامة شوب",
+   "homepage": "https://yamamashop.com/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://yamamashop.com/?s={query}&post_type=product",
+   "categories": [
+    "groceries"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=yamamashop.com&sz=128"
+  },
+  {
    "id": "ashya2",
    "nameEn": "Ashyaa",
    "nameAr": "أشياء",
