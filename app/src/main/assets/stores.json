@@ -1775,6 +1775,303 @@
    "logo": "https://www.google.com/s2/favicons?domain=yamamashop.com&sz=128"
   },
   {
+   "id": "levelup",
+   "nameEn": "Level Up",
+   "nameAr": "ليفل أب",
+   "homepage": "https://level-up.gg/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "gaming",
+    "electronics",
+    "phones"
+   ],
+   "searchUrl": "https://level-up.gg/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://level-up.gg"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=level-up.gg&sz=128"
+  },
+  {
+   "id": "starlight",
+   "nameEn": "Star Light",
+   "nameAr": "ستار لايت",
+   "homepage": "https://starlight-kw.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "books-office",
+    "electronics"
+   ],
+   "searchUrl": "https://starlight-kw.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://starlight-kw.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=starlight-kw.com&sz=128"
+  },
+  {
+   "id": "mfono",
+   "nameEn": "Mufaddal Fono",
+   "nameAr": "مفضل فونو",
+   "homepage": "https://mfono.com/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://mfono.com/?s={query}&post_type=product",
+   "categories": [
+    "phones",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=mfono.com&sz=128"
+  },
+  {
+   "id": "xtreme",
+   "nameEn": "Xtreme Store",
+   "nameAr": "إكستريم ستور",
+   "homepage": "https://xtremestorekw.com/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://xtremestorekw.com/en/search?sq={query}",
+   "categories": [
+    "phones",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=xtremestorekw.com&sz=128"
+  },
+  {
+   "id": "pckuwait",
+   "nameEn": "PC Kuwait",
+   "nameAr": "بي سي الكويت",
+   "homepage": "https://pckuwait.com/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://pckuwait.com/?s={query}&post_type=product",
+   "categories": [
+    "electronics",
+    "gaming"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=pckuwait.com&sz=128"
+  },
+  {
+   "id": "techty",
+   "nameEn": "Techty",
+   "nameAr": "تكتي",
+   "homepage": "https://techty.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "electronics",
+    "phones"
+   ],
+   "searchUrl": "https://techty.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://techty.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=techty.com&sz=128"
+  },
+  {
+   "id": "hsstore",
+   "nameEn": "H&S Store",
+   "nameAr": "إتش آند إس ستور",
+   "homepage": "https://hsstore.com/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://hsstore.com/search?q={query}",
+   "categories": [
+    "electronics",
+    "phones"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=hsstore.com&sz=128"
+  },
+  {
+   "id": "brandsforless",
+   "nameEn": "Brands For Less",
+   "nameAr": "براندز فور لس",
+   "homepage": "https://www.brandsforless.com/en-kw",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://www.brandsforless.com/search?q={query}",
+   "categories": [
+    "fashion"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.brandsforless.com&sz=128"
+  },
+  {
+   "id": "axstore",
+   "nameEn": "AX Store",
+   "nameAr": "إيه إكس ستور",
+   "homepage": "https://ax.com.kw/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://ax.com.kw/?s={query}&post_type=product",
+   "categories": [
+    "gaming",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=ax.com.kw&sz=128"
+  },
+  {
+   "id": "godukkan",
+   "nameEn": "Godukkan",
+   "nameAr": "جو دكان",
+   "homepage": "https://www.godukkan.com/kuwait_ar/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://www.godukkan.com/kuwait_ar/catalogsearch/result/?q={query}",
+   "categories": [
+    "electronics",
+    "gaming",
+    "phones"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.godukkan.com&sz=128"
+  },
+  {
+   "id": "gamewavez",
+   "nameEn": "GameWavez",
+   "nameAr": "جيم ويفز",
+   "homepage": "https://gamewavez.com/en/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://gamewavez.com/en/catalogsearch/result/?q={query}",
+   "categories": [
+    "gaming"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=gamewavez.com&sz=128"
+  },
+  {
+   "id": "gayar",
+   "nameEn": "Gayar",
+   "nameAr": "قيار",
+   "homepage": "https://www.getgayar.com/en",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://www.getgayar.com/en/shop/search?keyword={query}",
+   "categories": [
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.getgayar.com&sz=128"
+  },
+  {
+   "id": "kash5a",
+   "nameEn": "Kash5a Store",
+   "nameAr": "كشخة ستور",
+   "homepage": "https://kash5astore.com/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://kash5astore.com/en/search?sq={query}",
+   "categories": [
+    "marketplaces",
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=kash5astore.com&sz=128"
+  },
+  {
+   "id": "bazaar",
+   "nameEn": "Bazaar",
+   "nameAr": "بازار",
+   "homepage": "https://bazaar.com.kw/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://bazaar.com.kw/catalogsearch/result/?q={query}",
+   "categories": [
+    "marketplaces",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=bazaar.com.kw&sz=128"
+  },
+  {
+   "id": "bzaaarz",
+   "nameEn": "Bzaaarz",
+   "nameAr": "بزارز",
+   "homepage": "https://www.bzaaarz.com/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.bzaaarz.com/search?keyword={query}",
+   "categories": [
+    "marketplaces",
+    "beauty",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.bzaaarz.com&sz=128"
+  },
+  {
+   "id": "hadafy",
+   "nameEn": "Hadafy",
+   "nameAr": "هدفي",
+   "homepage": "https://hadafy.com.kw/en",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://hadafy.com.kw/en/search?q={query}",
+   "categories": [
+    "books-office"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=hadafy.com.kw&sz=128"
+  },
+  {
+   "id": "lawazm",
+   "nameEn": "Lawazm",
+   "nameAr": "لوازم",
+   "homepage": "https://lawazm.com/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://lawazm.com/products?q={query}",
+   "categories": [
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=lawazm.com&sz=128"
+  },
+  {
+   "id": "andmore",
+   "nameEn": "And More",
+   "nameAr": "أند مور",
+   "homepage": "https://andmoree.com/ar",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "beauty",
+    "marketplaces"
+   ],
+   "searchUrl": "https://andmoree.com/ar/search?search={query}",
+   "fields": {
+    "items": "results",
+    "name": "name",
+    "price": "regular_price",
+    "image": "img",
+    "link": "url",
+    "imagePrefix": "https://andmoree.com/assets/images/products/min/small_"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=andmoree.com&sz=128"
+  },
+  {
    "id": "ashya2",
    "nameEn": "Ashyaa",
    "nameAr": "أشياء",
