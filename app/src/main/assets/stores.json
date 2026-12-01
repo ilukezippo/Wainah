@@ -1096,8 +1096,8 @@
    "nameAr": "جنتو شوب",
    "homepage": "https://kw.gentooshop.com/ar",
    "group": "LOCAL",
-   "method": "HTML",
-   "searchUrl": "https://kw.gentooshop.com/search?q={query}",
+   "method": "LINK_ONLY",
+   "searchUrl": "https://kw.gentooshop.com/ar",
    "categories": [
     "phones",
     "electronics",
@@ -2070,6 +2070,177 @@
     "imagePrefix": "https://andmoree.com/assets/images/products/min/small_"
    },
    "logo": "https://www.google.com/s2/favicons?domain=andmoree.com&sz=128"
+  },
+  {
+   "id": "outdoor",
+   "nameEn": "Outdoor Kuwait",
+   "nameAr": "آوت دور كويت",
+   "homepage": "https://www.outdoor.com.kw/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "sports",
+    "home"
+   ],
+   "searchUrl": "https://www.outdoor.com.kw/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://www.outdoor.com.kw"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=www.outdoor.com.kw&sz=128"
+  },
+  {
+   "id": "gamespot",
+   "nameEn": "GameSpot KW",
+   "nameAr": "جيم سبوت",
+   "homepage": "https://gamespotkw.com/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://gamespotkw.com/search?key={query}",
+   "categories": [
+    "gaming"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=gamespotkw.com&sz=128"
+  },
+  {
+   "id": "dabdoob",
+   "nameEn": "Dabdoob",
+   "nameAr": "دبدوب",
+   "homepage": "https://dabdoob.com/en-KW",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://dabdoob.com/en-KW/search?q={query}",
+   "categories": [
+    "gaming"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=dabdoob.com&sz=128"
+  },
+  {
+   "id": "mamaspapas",
+   "nameEn": "Mamas & Papas",
+   "nameAr": "ماماز آند باباز",
+   "homepage": "https://en.mamasandpapas.com.kw/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://en.mamasandpapas.com.kw/search?q={query}",
+   "categories": [
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=en.mamasandpapas.com.kw&sz=128"
+  },
+  {
+   "id": "newline",
+   "nameEn": "Newline Kuwait",
+   "nameAr": "نيولاين",
+   "homepage": "https://www.newlinekuwait.com/en",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.newlinekuwait.com/en/search?q={query}",
+   "categories": [
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.newlinekuwait.com&sz=128"
+  },
+  {
+   "id": "alessa",
+   "nameEn": "Alessa Online",
+   "nameAr": "العيسى أونلاين",
+   "homepage": "https://www.alessaonline.com/default/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://www.alessaonline.com/default/catalogsearch/result/?q={query}",
+   "categories": [
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.alessaonline.com&sz=128"
+  },
+  {
+   "id": "abyat",
+   "nameEn": "Abyat",
+   "nameAr": "أبيات",
+   "homepage": "https://www.abyat.com/kw/en/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.abyat.com/kw/en/search?q={query}",
+   "categories": [
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.abyat.com&sz=128"
+  },
+  {
+   "id": "jysk",
+   "nameEn": "JYSK",
+   "nameAr": "يوسك",
+   "homepage": "https://jysk.com.kw/ar/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://jysk.com.kw/ar/catalogsearch/result/?q={query}",
+   "categories": [
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=jysk.com.kw&sz=128"
+  },
+  {
+   "id": "safathome",
+   "nameEn": "Safat Home",
+   "nameAr": "صفاة هوم",
+   "homepage": "https://www.safathome.com/ar-KW",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.safathome.com/ar-KW/search?q={query}",
+   "categories": [
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.safathome.com&sz=128"
+  },
+  {
+   "id": "next",
+   "nameEn": "Next",
+   "nameAr": "نكست",
+   "homepage": "https://www.nextdirect.com/kw/en",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.nextdirect.com/kw/en/search?w={query}",
+   "categories": [
+    "fashion",
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.nextdirect.com&sz=128"
+  },
+  {
+   "id": "4sale",
+   "nameEn": "4Sale",
+   "nameAr": "فورسيل",
+   "homepage": "https://www.q84sale.com/en",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.q84sale.com/en/search/1/{query}",
+   "categories": [
+    "marketplaces"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.q84sale.com&sz=128"
+  },
+  {
+   "id": "opensooq",
+   "nameEn": "OpenSooq",
+   "nameAr": "السوق المفتوح",
+   "homepage": "https://kw.opensooq.com/ar",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://kw.opensooq.com/ar/find?term={query}",
+   "categories": [
+    "marketplaces"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=kw.opensooq.com&sz=128"
   },
   {
    "id": "ashya2",
