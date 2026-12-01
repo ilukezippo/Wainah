@@ -166,6 +166,8 @@ S = [
  page("gccgamers","GCC Gamers","جي سي سي جيمرز","https://gccgamers.com/kw","https://gccgamers.com/kw/search?q={query}","HTML",["gaming","electronics"],"INTERNATIONAL"),
  page("jomla","Jomla","متجر جملة","https://jomla.ae/ar/","https://jomla.ae/ar/shop/?query={query}","WEBVIEW",["electronics","phones","home"],"INTERNATIONAL"),
  page("newegg","Newegg","نيوإيج","https://www.newegg.com/global/kw-en/","https://www.newegg.com/p/pl?d={query}","LINK_ONLY",["electronics","gaming"],"INTERNATIONAL"),
+ page("bikeinn","Bikeinn (Tradeinn)","بايك إن","https://www.tradeinn.com/bikeinn/en","https://www.tradeinn.com/bikeinn/en","LINK_ONLY",["sports"],"INTERNATIONAL"),
+ page("motardinn","Motardinn (Tradeinn)","موتارد إن","https://www.tradeinn.com/motardinn/en","https://www.tradeinn.com/motardinn/en","LINK_ONLY",["sports"],"INTERNATIONAL"),
  page("amazon","Amazon","أمازون","https://www.amazon.com/","https://www.amazon.com/s?k={query}","LINK_ONLY",["marketplaces","electronics","books-office"],"INTERNATIONAL"),
  page("temu","Temu","تيمو","https://www.temu.com/","https://www.temu.com/search_result.html?search_key={query}","LINK_ONLY",["marketplaces","fashion","home"],"INTERNATIONAL"),
  page("aliexpress","AliExpress","علي إكسبريس","https://ar.aliexpress.com/","https://ar.aliexpress.com/w/wholesale-{query}.html","LINK_ONLY",["marketplaces","electronics","fashion","home"],"INTERNATIONAL"),
@@ -173,7 +175,7 @@ S = [
  page("shein","SHEIN","شي إن","https://ar.shein.com/","https://ar.shein.com/pdsearch/{query}/","LINK_ONLY",["fashion","beauty","home"],"INTERNATIONAL"),
 ]
 for s in S: s.setdefault("logo", logo(s["homepage"]))
-out = dict(version=1, categories=[dict(id=a,nameEn=b,nameAr=c,icon=d) for a,b,c,d in CATS], stores=S)
+out = dict(version=2, categories=[dict(id=a,nameEn=b,nameAr=c,icon=d) for a,b,c,d in CATS], stores=S)
 txt = json.dumps(out, ensure_ascii=False, indent=1)
 open("recipes/stores.json","w").write(txt)
 shutil.copy("recipes/stores.json","app/src/main/assets/stores.json")
