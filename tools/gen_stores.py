@@ -119,6 +119,7 @@ S = [
  page("boardgamesq8","BoardGames Q8","بورد جيمز كيو 8","https://boardgamesq8.com/","https://boardgamesq8.com/index.php?route=product/search&search={query}","HTML",["gaming"]),
  page("jackaro","JackaroKW","جاكارو","https://jackarokw.com/en/shop/","https://jackarokw.com/en/?s={query}&post_type=product","HTML",["gaming"]),
  page("albaghli","AlBaghli United","البغلي المتحدة","https://www.albaghli-united.com/ar/","https://www.albaghli-united.com/ar/?s={query}&post_type=product","HTML",["home"]),
+ shopify("wafir","Wafir","وافر","https://shopwafir.com/",["groceries"]),
  shopify("ashya2","Ashyaa","أشياء","https://www.ashya2stores.com/en",["marketplaces","home"]),
  page("noon","noon","نون","https://www.noon.com/kuwait-en/","https://www.noon.com/kuwait-en/search/?q={query}","WEBVIEW",["marketplaces","electronics","phones","fashion","beauty","home"],"INTERNATIONAL"),
  page("ubuy","Ubuy","يوباي","https://www.a.ubuy.com.kw/en/","https://www.a.ubuy.com.kw/en/search/?q={query}","WEBVIEW",["marketplaces","electronics"],"INTERNATIONAL"),
