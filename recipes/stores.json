@@ -2243,6 +2243,61 @@
    "logo": "https://www.google.com/s2/favicons?domain=kw.opensooq.com&sz=128"
   },
   {
+   "id": "aabworld",
+   "nameEn": "AAB World",
+   "nameAr": "إيه إيه بي وورلد",
+   "homepage": "https://aabworld.com/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://aabworld.com/catalogsearch/result/?q={query}",
+   "categories": [
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=aabworld.com&sz=128"
+  },
+  {
+   "id": "gstore",
+   "nameEn": "G Store",
+   "nameAr": "جي ستور",
+   "homepage": "https://www.gstoreq8.com/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.gstoreq8.com/?dispatch=products.search&match=all&subcats=Y&pname=Y&search_performed=Y&q={query}",
+   "categories": [
+    "electronics",
+    "phones",
+    "gaming"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.gstoreq8.com&sz=128"
+  },
+  {
+   "id": "boutiqaat",
+   "nameEn": "Boutiqaat",
+   "nameAr": "بوتيكات",
+   "homepage": "https://www.boutiqaat.com/en-kw/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.boutiqaat.com/en-kw/women/catalogsearch/?q={query}",
+   "categories": [
+    "beauty",
+    "fashion"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.boutiqaat.com&sz=128"
+  },
+  {
+   "id": "furdtk",
+   "nameEn": "Furdtk",
+   "nameAr": "فرضتك",
+   "homepage": "https://furdtk.com/en",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://furdtk.com/en/shop?search={query}",
+   "categories": [
+    "groceries"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=furdtk.com&sz=128"
+  },
+  {
    "id": "ashya2",
    "nameEn": "Ashyaa",
    "nameAr": "أشياء",
@@ -2329,6 +2384,20 @@
     "home"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=jomla.ae&sz=128"
+  },
+  {
+   "id": "newegg",
+   "nameEn": "Newegg",
+   "nameAr": "نيوإيج",
+   "homepage": "https://www.newegg.com/global/kw-en/",
+   "group": "INTERNATIONAL",
+   "method": "LINK_ONLY",
+   "searchUrl": "https://www.newegg.com/p/pl?d={query}",
+   "categories": [
+    "electronics",
+    "gaming"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.newegg.com&sz=128"
   },
   {
    "id": "amazon",
