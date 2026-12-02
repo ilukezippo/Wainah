@@ -203,6 +203,12 @@ class AutoExtractorTest {
             card(2, """<span class="add-to-wishlist"><svg></svg></span>""")), "https://kw.sanamstore.net/", recipe)
         assertEquals(listOf(StockStatus.IN_STOCK, StockStatus.UNKNOWN), out.map { it.stock })
     }
+    @Test fun cityHyperRealCardIsInStock() {
+        val html = """<html><body><div class="grid"><div class="pbox" data-testid="product-box" data-pid="67321"><div class="relative w-full"><a class="block w-full h-max" href="/home-living/cable-1/"><div class="relative w-full block"><img alt="Earldom Cable 1" src="https://ed0f1e.cdn.akinoncloud.com/products/c1_size384x384.png"></div></a><div class="x"></div><div class="y"><button data-testid="product-item-add-to-cart" class="b"><i class="flex pz-icon-plus"></i></button></div><button type="button" class="f" data-testid="favourites-icon"><i class="flex pz-icon-heart"></i></button></div><div class="t"><div class="min-h-10 w-full"><a class="n" href="/home-living/cable-1/">Earldom Nylon Cable 1 iPhone 30W</a></div><div class="p"><div class="q"><span class="r" data-testid="price">1.251</span><span class="s"> KWD</span></div><div class="flex"></div></div></div></div><div class="pbox" data-testid="product-box" data-pid="67322"><div class="relative w-full"><a class="block w-full h-max" href="/home-living/cable-2/"><div class="relative w-full block"><img alt="Earldom Cable 2" src="https://ed0f1e.cdn.akinoncloud.com/products/c2_size384x384.png"></div></a><div class="x"></div><div class="y"><button data-testid="product-item-add-to-cart" class="b"><i class="flex pz-icon-plus"></i></button></div><button type="button" class="f" data-testid="favourites-icon"><i class="flex pz-icon-heart"></i></button></div><div class="t"><div class="min-h-10 w-full"><a class="n" href="/home-living/cable-2/">Earldom Nylon Cable 2 iPhone 30W</a></div><div class="p"><div class="q"><span class="r" data-testid="price">1.252</span><span class="s"> KWD</span></div><div class="flex"></div></div></div></div></div></body></html>"""
+        val out = AutoExtractor.extract(html, "https://www.cityhyper.com/product-search/?q=iphone", recipe)
+        assertEquals(2, out.size)
+        assertEquals(listOf(StockStatus.IN_STOCK, StockStatus.IN_STOCK), out.map { it.stock })
+    }
 }
 
 class JsonExtractorExtrasTest {
