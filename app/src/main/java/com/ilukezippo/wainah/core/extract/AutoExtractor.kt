@@ -90,6 +90,8 @@ object AutoExtractor {
     private val inClass = Regex("""(?i)^(instock|in-stock|in_stock)$""")
     private val addAttr = Regex("""(?i)add.?to.?(cart|bag|basket)|addtocart|cart/add|quick.?add|add-cart|buy.?now|\bbtn-cart\b|أضف|اضف""")
     private val addText = Regex("""(?i)^(add|\+|buy|add \+|إضافة|اضافة|أضف|اضف|شراء)$""")
+    private val addClass = Regex("""(?i)(^|[-_])(add|addtocart|add-to-cart|add_to_cart|cart-add|add-cart)([-_]|$)""")
+    private val notAdd = Regex("""(?i)wish|compare|fav|review|address""")
     private const val BUTTONS = "button, a, input[type=submit], input[type=button], [role=button], form"
 
     /** Card plus wrapping elements that hold no other product (the add button often sits beside the link). */
@@ -119,6 +121,7 @@ object AutoExtractor {
             outOfStock.containsMatchIn(text) || classes.any(outClass::matches) || avail.contains("OutOfStock") -> StockStatus.OUT_OF_STOCK
             addButtons.isNotEmpty() && addButtons.all { it.hasAttr("disabled") || it.attr("aria-disabled") == "true" } -> StockStatus.OUT_OF_STOCK
             inStock.containsMatchIn(text) || classes.any(inClass::matches) || avail.contains("InStock") || addButtons.isNotEmpty() ||
+                classes.any { addClass.containsMatchIn(it) && !notAdd.containsMatchIn(it) } ||
                 top.getAllElements().any { addText.matches(it.ownText().trim()) } -> StockStatus.IN_STOCK
             else -> StockStatus.UNKNOWN
         }

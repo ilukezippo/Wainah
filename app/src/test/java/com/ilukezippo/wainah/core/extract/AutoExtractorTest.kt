@@ -192,6 +192,17 @@ class AutoExtractorTest {
             card(2, """<div class="cta"><span>أضف للسلة</span></div>""")), "https://drops.me/", recipe)
         assertEquals(listOf(StockStatus.IN_STOCK, StockStatus.IN_STOCK), out.map { it.stock })
     }
+    @Test fun dropsRealCardIsInStock() {
+        val html = """<html><body><div class="grid"><div class="relative h-full"><a class="block h-full" href="/en-kw/p/KWP24941_EA"><div class="border flex flex-col bg-white rounded-lg"><span class="absolute top-1"><img alt="affiliate" src="https://cdn.drops.me/r?f=images/affiliates/levelup.png&amp;w=36&amp;h=36"></span><button class="inline-flex absolute"><img alt="favourite" src="https://cdn.drops.me/images/icons/favourite-prod.svg"></button><div class="p-1 flex-1 flex flex-col pb-0"><div class="relative w-full aspect-square"><img alt="Backbone One Controller 1" class="object-contain" src="https://cdn.drops.me/r?f=kwt/p/KWP24941_1.png&amp;w=300&amp;h=300"></div><div class=" sm:px-2 "><p class="text-xs">1 pc</p><h3 class="text-label-lg">Backbone One Controller 1 for iPhone</h3><div class="min-h-[28px]"></div><div class="flex justify-between"><span class="text-bg-blue font-semibold" dir="ltr">KWD<!-- --> <!-- -->24.901</span></div></div></div><div class="flex items-center p-0 bg-bg-blue"><button class="inline-flex shadow h-9 px-4 w-full">Add</button></div></div></a></div><div class="relative h-full"><a class="block h-full" href="/en-kw/p/KWP24942_EA"><div class="border flex flex-col bg-white rounded-lg"><span class="absolute top-1"><img alt="affiliate" src="https://cdn.drops.me/r?f=images/affiliates/levelup.png&amp;w=36&amp;h=36"></span><button class="inline-flex absolute"><img alt="favourite" src="https://cdn.drops.me/images/icons/favourite-prod.svg"></button><div class="p-1 flex-1 flex flex-col pb-0"><div class="relative w-full aspect-square"><img alt="Backbone One Controller 2" class="object-contain" src="https://cdn.drops.me/r?f=kwt/p/KWP24942_1.png&amp;w=300&amp;h=300"></div><div class=" sm:px-2 "><p class="text-xs">1 pc</p><h3 class="text-label-lg">Backbone One Controller 2 for iPhone</h3><div class="min-h-[28px]"></div><div class="flex justify-between"><span class="text-bg-blue font-semibold" dir="ltr">KWD<!-- --> <!-- -->24.902</span></div></div></div><div class="flex items-center p-0 bg-bg-blue"><button class="inline-flex shadow h-9 px-4 w-full">Add</button></div></div></a></div></div></body></html>"""
+        val out = AutoExtractor.extract(html, "https://drops.me/en-kw/s?q=iphone", recipe)
+        assertEquals(2, out.size)
+        assertEquals(listOf(StockStatus.IN_STOCK, StockStatus.IN_STOCK), out.map { it.stock })
+    }
+    @Test fun addIconClassIsInStockButWishlistIsNot() {
+        val out = AutoExtractor.extract(grid(card(1, """<span class="ap-add" aria-hidden="true"><svg></svg></span>"""),
+            card(2, """<span class="add-to-wishlist"><svg></svg></span>""")), "https://kw.sanamstore.net/", recipe)
+        assertEquals(listOf(StockStatus.IN_STOCK, StockStatus.UNKNOWN), out.map { it.stock })
+    }
 }
 
 class JsonExtractorExtrasTest {

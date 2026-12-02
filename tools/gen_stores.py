@@ -177,8 +177,17 @@ S = [
 for s in S: s.setdefault("logo", logo(s["homepage"]))
 # Pay-later services seen on each store's own pages (product page widget or checkout).
 PAY_LATER = {
-    "levelup": ["deema", "taly"],
-    "pckuwait": ["taly"],
+    # Checked 2026-12-02 in the browser: provider scripts/widgets or their logos on the store's pages.
+    "levelup": ["deema", "taly"], "pckuwait": ["deema", "taly"], "be3ah": ["deema", "taly"],
+    "zayoom": ["deema"], "gulfstore": ["deema", "taly"], "sanam": ["taly"], "chips": ["deema"],
+    "mobile2000": ["deema", "taly"], "nextstore": ["deema", "taly"], "blink": ["taly", "tabby"],
+    "emarket": ["taly"], "xcite": ["tamara"], "ourshopee": ["tamara"], "wibi": ["deema", "taly", "tabby"],
+    "webstore": ["deema"], "jarir": ["deema", "taly"], "geekay": ["tabby"], "techgoods": ["deema"],
+    "astore": ["deema"], "alphastore": ["deema", "taly"], "cavaraty": ["taly"],
+    "newtech": ["deema", "taly", "tabby"], "gait": ["deema", "taly"], "aawhome": ["deema"],
+    "pixelhub": ["taly"], "gamestore": ["taly"], "axstore": ["deema", "taly"],
+    "godukkan": ["tabby", "tamara"], "kash5a": ["deema"], "jysk": ["deema", "tabby", "tamara"],
+    "abyat": ["deema", "tamara"], "safathome": ["tamara"],
 }
 for st in S:
     if st["id"] in PAY_LATER: st["payLater"] = PAY_LATER[st["id"]]

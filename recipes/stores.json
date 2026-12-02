@@ -97,7 +97,10 @@
      "true"
     ]
    },
-   "logo": "https://www.google.com/s2/favicons?domain=www.xcite.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.xcite.com&sz=128",
+   "payLater": [
+    "tamara"
+   ]
   },
   {
    "id": "be3ah",
@@ -124,7 +127,11 @@
     ],
     "linkPrefix": "https://www.be3ah.com"
    },
-   "logo": "https://www.google.com/s2/favicons?domain=www.be3ah.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.be3ah.com&sz=128",
+   "payLater": [
+    "deema",
+    "taly"
+   ]
   },
   {
    "id": "yaboow",
@@ -195,7 +202,11 @@
     ],
     "linkPrefix": "https://www.blink.com.kw"
    },
-   "logo": "https://www.google.com/s2/favicons?domain=www.blink.com.kw&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.blink.com.kw&sz=128",
+   "payLater": [
+    "taly",
+    "tabby"
+   ]
   },
   {
    "id": "trikart",
@@ -236,7 +247,10 @@
     ],
     "linkPrefix": "https://zayoom.com"
    },
-   "logo": "https://www.google.com/s2/favicons?domain=zayoom.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=zayoom.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
   },
   {
    "id": "eureka",
@@ -265,7 +279,11 @@
     "electronics",
     "gaming"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.nextstore.com.kw&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.nextstore.com.kw&sz=128",
+   "payLater": [
+    "deema",
+    "taly"
+   ]
   },
   {
    "id": "gulfstore",
@@ -292,7 +310,11 @@
     ],
     "linkPrefix": "https://gulfstore.com"
    },
-   "logo": "https://www.google.com/s2/favicons?domain=gulfstore.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=gulfstore.com&sz=128",
+   "payLater": [
+    "deema",
+    "taly"
+   ]
   },
   {
    "id": "sanam",
@@ -307,7 +329,10 @@
     "home",
     "beauty"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=kw.sanamstore.net&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=kw.sanamstore.net&sz=128",
+   "payLater": [
+    "taly"
+   ]
   },
   {
    "id": "chips",
@@ -321,7 +346,10 @@
     "electronics",
     "phones"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=chipsorders.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=chipsorders.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
   },
   {
    "id": "emarket",
@@ -335,7 +363,10 @@
     "electronics",
     "phones"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.emarketkw.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.emarketkw.com&sz=128",
+   "payLater": [
+    "taly"
+   ]
   },
   {
    "id": "mobile2000",
@@ -362,7 +393,11 @@
     ],
     "linkPrefix": "https://mobile2000.com"
    },
-   "logo": "https://www.google.com/s2/favicons?domain=mobile2000.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=mobile2000.com&sz=128",
+   "payLater": [
+    "deema",
+    "taly"
+   ]
   },
   {
    "id": "ourshopee",
@@ -377,7 +412,10 @@
     "electronics",
     "phones"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=ourshopee.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=ourshopee.com&sz=128",
+   "payLater": [
+    "tamara"
+   ]
   },
   {
    "id": "muji",
@@ -524,7 +562,12 @@
     ],
     "linkPrefix": "https://wibi.com.kw"
    },
-   "logo": "https://www.google.com/s2/favicons?domain=wibi.com.kw&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=wibi.com.kw&sz=128",
+   "payLater": [
+    "deema",
+    "taly",
+    "tabby"
+   ]
   },
   {
    "id": "webstore",
@@ -551,7 +594,10 @@
     ],
     "linkPrefix": "https://webstoreshops.com"
    },
-   "logo": "https://www.google.com/s2/favicons?domain=webstoreshops.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=webstoreshops.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
   },
   {
    "id": "itcity",
@@ -595,7 +641,11 @@
     "phones",
     "gaming"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.jarir.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.jarir.com&sz=128",
+   "payLater": [
+    "deema",
+    "taly"
+   ]
   },
   {
    "id": "pinoyhyper",
@@ -650,7 +700,10 @@
     "gaming",
     "electronics"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.geekay.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.geekay.com&sz=128",
+   "payLater": [
+    "tabby"
+   ]
   },
   {
    "id": "souqkw",
@@ -1004,7 +1057,10 @@
     ],
     "linkPrefix": "https://techgoodskw.com"
    },
-   "logo": "https://www.google.com/s2/favicons?domain=techgoodskw.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=techgoodskw.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
   },
   {
    "id": "astore",
@@ -1033,7 +1089,10 @@
     ],
     "linkPrefix": "https://astorekw.com"
    },
-   "logo": "https://www.google.com/s2/favicons?domain=astorekw.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=astorekw.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
   },
   {
    "id": "quadra",
@@ -1074,7 +1133,11 @@
     "phones",
     "electronics"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.alphastore.com.kw&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.alphastore.com.kw&sz=128",
+   "payLater": [
+    "deema",
+    "taly"
+   ]
   },
   {
    "id": "cavaraty",
@@ -1088,7 +1151,10 @@
     "phones",
     "electronics"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.cavaraty.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.cavaraty.com&sz=128",
+   "payLater": [
+    "taly"
+   ]
   },
   {
    "id": "gentoo",
@@ -1295,7 +1361,12 @@
     ],
     "linkPrefix": "https://newtechq8.com"
    },
-   "logo": "https://www.google.com/s2/favicons?domain=newtechq8.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=newtechq8.com&sz=128",
+   "payLater": [
+    "deema",
+    "taly",
+    "tabby"
+   ]
   },
   {
    "id": "burhani",
@@ -1388,7 +1459,11 @@
     "phones",
     "electronics"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=gait.com.kw&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=gait.com.kw&sz=128",
+   "payLater": [
+    "deema",
+    "taly"
+   ]
   },
   {
    "id": "aawhome",
@@ -1402,7 +1477,10 @@
     "home",
     "electronics"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=aawhome.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=aawhome.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
   },
   {
    "id": "pixelhub",
@@ -1416,7 +1494,10 @@
     "gaming",
     "electronics"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=pixelhubkw.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=pixelhubkw.com&sz=128",
+   "payLater": [
+    "taly"
+   ]
   },
   {
    "id": "deerah",
@@ -1444,7 +1525,10 @@
    "categories": [
     "gaming"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.gamestore.com.kw&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.gamestore.com.kw&sz=128",
+   "payLater": [
+    "taly"
+   ]
   },
   {
    "id": "kokonano",
@@ -1875,6 +1959,7 @@
    ],
    "logo": "https://www.google.com/s2/favicons?domain=pckuwait.com&sz=128",
    "payLater": [
+    "deema",
     "taly"
    ]
   },
@@ -1944,7 +2029,11 @@
     "gaming",
     "electronics"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=ax.com.kw&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=ax.com.kw&sz=128",
+   "payLater": [
+    "deema",
+    "taly"
+   ]
   },
   {
    "id": "godukkan",
@@ -1959,7 +2048,11 @@
     "gaming",
     "phones"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.godukkan.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.godukkan.com&sz=128",
+   "payLater": [
+    "tabby",
+    "tamara"
+   ]
   },
   {
    "id": "gamewavez",
@@ -1999,7 +2092,10 @@
     "marketplaces",
     "home"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=kash5astore.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=kash5astore.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
   },
   {
    "id": "bazaar",
@@ -2181,7 +2277,11 @@
    "categories": [
     "home"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.abyat.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.abyat.com&sz=128",
+   "payLater": [
+    "deema",
+    "tamara"
+   ]
   },
   {
    "id": "jysk",
@@ -2194,7 +2294,12 @@
    "categories": [
     "home"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=jysk.com.kw&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=jysk.com.kw&sz=128",
+   "payLater": [
+    "deema",
+    "tabby",
+    "tamara"
+   ]
   },
   {
    "id": "safathome",
@@ -2207,7 +2312,10 @@
    "categories": [
     "home"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.safathome.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.safathome.com&sz=128",
+   "payLater": [
+    "tamara"
+   ]
   },
   {
    "id": "next",
