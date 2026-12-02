@@ -175,6 +175,13 @@ S = [
  page("shein","SHEIN","شي إن","https://ar.shein.com/","https://ar.shein.com/pdsearch/{query}/","LINK_ONLY",["fashion","beauty","home"],"INTERNATIONAL"),
 ]
 for s in S: s.setdefault("logo", logo(s["homepage"]))
+# Pay-later services seen on each store's own pages (product page widget or checkout).
+PAY_LATER = {
+    "levelup": ["deema", "taly"],
+}
+for st in S:
+    if st["id"] in PAY_LATER: st["payLater"] = PAY_LATER[st["id"]]
+
 out = dict(version=2, categories=[dict(id=a,nameEn=b,nameAr=c,icon=d) for a,b,c,d in CATS], stores=S)
 txt = json.dumps(out, ensure_ascii=False, indent=1)
 open("recipes/stores.json","w").write(txt)

@@ -19,6 +19,8 @@ data class ResultsQuery(
     val storeIds: Set<String>? = null,
     val group: Group? = null,
     val exactOnly: Boolean = false,
+    /** Keep stores offering any of these pay-later services; empty = no filter. */
+    val payLater: Set<String> = emptySet(),
 )
 
 data class RankedResult(val result: ProductResult, val kwd: Converted?, val relevance: Double)
@@ -60,6 +62,7 @@ fun List<RankedResult>.applyQuery(q: ResultsQuery, recipes: Map<String, StoreRec
             (q.storeIds == null || r.result.storeId in q.storeIds) &&
             (q.group == null || recipes[r.result.storeId]?.group == q.group) &&
             (!q.exactOnly || r.relevance >= 1.0) &&
+            (q.payLater.isEmpty() || recipes[r.result.storeId]?.payLater.orEmpty().any { it in q.payLater }) &&
             (q.minKwd == null || (r.kwd != null && r.kwd.kwd >= q.minKwd)) &&
             (q.maxKwd == null || (r.kwd != null && r.kwd.kwd <= q.maxKwd))
     }

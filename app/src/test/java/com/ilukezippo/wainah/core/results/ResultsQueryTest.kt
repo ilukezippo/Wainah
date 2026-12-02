@@ -111,4 +111,15 @@ class ResultsQueryTest {
             .applyQuery(ResultsQuery(sort = SortBy.STORE), recipes)
         assertEquals(listOf("noon", "xcite"), out.map { it.result.storeId })
     }
+
+    @Test fun payLaterKeepsOnlyStoresOfferingAnyPickedProvider() {
+        val r = recipes + mapOf(
+            "levelup" to StoreRecipe("levelup", "Level Up", "", "", "", Group.LOCAL, method = Method.API, payLater = listOf("deema", "taly")),
+            "wibi" to StoreRecipe("wibi", "WiBi", "", "", "", Group.LOCAL, method = Method.HTML, payLater = listOf("tabby")),
+        )
+        val all = ranked("ssd", pr("ssd a", "1", "levelup"), pr("ssd b", "2", "wibi"), pr("ssd c", "3", "xcite"))
+        assertEquals(listOf("ssd a"), all.applyQuery(ResultsQuery(payLater = setOf("taly")), r).map { it.result.name })
+        assertEquals(listOf("ssd a", "ssd b"), all.applyQuery(ResultsQuery(payLater = setOf("deema", "tabby")), r).map { it.result.name })
+        assertEquals(3, all.applyQuery(ResultsQuery(), r).size)
+    }
 }

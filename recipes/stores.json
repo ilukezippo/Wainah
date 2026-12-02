@@ -1800,7 +1800,11 @@
     ],
     "linkPrefix": "https://level-up.gg"
    },
-   "logo": "https://www.google.com/s2/favicons?domain=level-up.gg&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=level-up.gg&sz=128",
+   "payLater": [
+    "deema",
+    "taly"
+   ]
   },
   {
    "id": "starlight",

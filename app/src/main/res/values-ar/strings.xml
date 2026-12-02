@@ -26,6 +26,7 @@
     <string name="price_range">السعر</string>
     <string name="stores">المتاجر</string>
     <string name="exact_only">تطابق تام</string>
+    <string name="pay_later">ادفع لاحقاً</string>
     <string name="min_kwd">الأدنى (د.ك)</string>
     <string name="max_kwd">الأعلى (د.ك)</string>
     <string name="apply">تطبيق</string>

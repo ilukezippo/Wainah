@@ -216,6 +216,8 @@ private fun FilterRow(
     var sortOpen by remember { mutableStateOf(false) }
     var priceOpen by remember { mutableStateOf(false) }
     var storesOpen by remember { mutableStateOf(false) }
+    var payOpen by remember { mutableStateOf(false) }
+    val providers = remember(stores) { stores.flatMap { it.payLater }.distinct().sortedBy { payLaterName(it) } }
     Row(
         Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
@@ -240,6 +242,18 @@ private fun FilterRow(
         FilterChip(selected = q.minKwd != null || q.maxKwd != null, onClick = { priceOpen = true }, label = { Text(stringResource(R.string.price_range)) })
         FilterChip(selected = q.storeIds != null, onClick = { storesOpen = true }, label = { Text(stringResource(R.string.stores)) })
         FilterChip(selected = q.exactOnly, onClick = { onChange(q.copy(exactOnly = !q.exactOnly)) }, label = { Text(stringResource(R.string.exact_only)) })
+        if (providers.isNotEmpty()) Box {
+            FilterChip(selected = q.payLater.isNotEmpty(), onClick = { payOpen = true },
+                label = { Text(if (q.payLater.isEmpty()) stringResource(R.string.pay_later) else q.payLater.sortedBy { payLaterName(it) }.joinToString(" · ") { payLaterName(it) }) })
+            DropdownMenu(payOpen, { payOpen = false }) {
+                providers.forEach { id ->
+                    DropdownMenuItem(text = { Text(payLaterName(id)) },
+                        onClick = { onChange(q.copy(payLater = if (id in q.payLater) q.payLater - id else q.payLater + id)) },
+                        leadingIcon = { Checkbox(id in q.payLater, null) })
+                }
+                DropdownMenuItem(text = { Text(stringResource(R.string.clear)) }, onClick = { onChange(q.copy(payLater = emptySet())); payOpen = false })
+            }
+        }
     }
     if (priceOpen) {
         var min by remember { mutableStateOf(q.minKwd?.toPlainString().orEmpty()) }
@@ -310,6 +324,13 @@ private fun ResultCard(r: RankedResult, store: StoreRecipe?, onClick: () -> Unit
                 Spacer(Modifier.height(6.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     store?.let { StoreLogo(it, 18.dp); Spacer(Modifier.width(6.dp)); Text(it.displayName(), style = MaterialTheme.typography.labelMedium) }
+                    store?.payLater?.takeIf { it.isNotEmpty() }?.let { pl ->
+                        Spacer(Modifier.width(6.dp))
+                        Text(pl.joinToString(" · ") { payLaterName(it) }, style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer, maxLines = 1,
+                            modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.secondaryContainer)
+                                .padding(horizontal = 6.dp, vertical = 1.dp))
+                    }
                     Spacer(Modifier.weight(1f))
                     StockBadge(p.stock)
                 }
@@ -335,6 +356,12 @@ private fun StockBadge(s: StockStatus) {
     }
     Text(label, style = MaterialTheme.typography.labelSmall, color = fg,
         modifier = Modifier.clip(RoundedCornerShape(50)).background(bg).padding(horizontal = 8.dp, vertical = 2.dp))
+}
+
+/** Display name for a pay-later service id. */
+fun payLaterName(id: String): String = when (id.lowercase()) {
+    "deema" -> "deema"; "taly" -> "Taly"; "tabby" -> "Tabby"; "tamara" -> "Tamara"
+    else -> id.replaceFirstChar { it.uppercase() }
 }
 
 @Suppress("unused") private val ZERO = BigDecimal.ZERO

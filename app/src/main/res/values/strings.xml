@@ -26,6 +26,7 @@
     <string name="price_range">Price</string>
     <string name="stores">Stores</string>
     <string name="exact_only">Exact match</string>
+    <string name="pay_later">Pay later</string>
     <string name="min_kwd">Min (KWD)</string>
     <string name="max_kwd">Max (KWD)</string>
     <string name="apply">Apply</string>

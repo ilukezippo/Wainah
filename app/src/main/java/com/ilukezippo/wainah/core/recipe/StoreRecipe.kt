@@ -46,6 +46,8 @@ data class StoreRecipe(
     val fields: FieldMap? = null,
     val enabled: Boolean = true,
     val categories: List<String> = emptyList(),
+    /** Buy-now-pay-later services the store offers, by id: deema, taly, tabby, tamara… */
+    val payLater: List<String> = emptyList(),
 )
 
 @Serializable
