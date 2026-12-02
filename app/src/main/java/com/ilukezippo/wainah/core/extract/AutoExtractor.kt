@@ -118,7 +118,8 @@ object AutoExtractor {
         return when {
             outOfStock.containsMatchIn(text) || classes.any(outClass::matches) || avail.contains("OutOfStock") -> StockStatus.OUT_OF_STOCK
             addButtons.isNotEmpty() && addButtons.all { it.hasAttr("disabled") || it.attr("aria-disabled") == "true" } -> StockStatus.OUT_OF_STOCK
-            inStock.containsMatchIn(text) || classes.any(inClass::matches) || avail.contains("InStock") || addButtons.isNotEmpty() -> StockStatus.IN_STOCK
+            inStock.containsMatchIn(text) || classes.any(inClass::matches) || avail.contains("InStock") || addButtons.isNotEmpty() ||
+                top.getAllElements().any { addText.matches(it.ownText().trim()) } -> StockStatus.IN_STOCK
             else -> StockStatus.UNKNOWN
         }
     }

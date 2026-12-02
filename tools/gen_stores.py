@@ -178,6 +178,7 @@ for s in S: s.setdefault("logo", logo(s["homepage"]))
 # Pay-later services seen on each store's own pages (product page widget or checkout).
 PAY_LATER = {
     "levelup": ["deema", "taly"],
+    "pckuwait": ["taly"],
 }
 for st in S:
     if st["id"] in PAY_LATER: st["payLater"] = PAY_LATER[st["id"]]

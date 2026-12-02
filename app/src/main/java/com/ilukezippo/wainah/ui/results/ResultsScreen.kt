@@ -236,12 +236,6 @@ private fun FilterRow(
                 }
             }
         }
-        FilterChip(selected = q.inStockOnly, onClick = { onChange(q.copy(inStockOnly = !q.inStockOnly)) }, label = { Text(stringResource(R.string.in_stock_only)) })
-        FilterChip(selected = q.group == Group.LOCAL, onClick = { onChange(q.copy(group = if (q.group == Group.LOCAL) null else Group.LOCAL)) }, label = { Text(stringResource(R.string.local_only)) })
-        FilterChip(selected = q.group == Group.INTERNATIONAL, onClick = { onChange(q.copy(group = if (q.group == Group.INTERNATIONAL) null else Group.INTERNATIONAL)) }, label = { Text(stringResource(R.string.international_only)) })
-        FilterChip(selected = q.minKwd != null || q.maxKwd != null, onClick = { priceOpen = true }, label = { Text(stringResource(R.string.price_range)) })
-        FilterChip(selected = q.storeIds != null, onClick = { storesOpen = true }, label = { Text(stringResource(R.string.stores)) })
-        FilterChip(selected = q.exactOnly, onClick = { onChange(q.copy(exactOnly = !q.exactOnly)) }, label = { Text(stringResource(R.string.exact_only)) })
         if (providers.isNotEmpty()) Box {
             FilterChip(selected = q.payLater.isNotEmpty(), onClick = { payOpen = true },
                 label = { Text(if (q.payLater.isEmpty()) stringResource(R.string.pay_later) else q.payLater.sortedBy { payLaterName(it) }.joinToString(" · ") { payLaterName(it) }) })
@@ -254,6 +248,12 @@ private fun FilterRow(
                 DropdownMenuItem(text = { Text(stringResource(R.string.clear)) }, onClick = { onChange(q.copy(payLater = emptySet())); payOpen = false })
             }
         }
+        FilterChip(selected = q.inStockOnly, onClick = { onChange(q.copy(inStockOnly = !q.inStockOnly)) }, label = { Text(stringResource(R.string.in_stock_only)) })
+        FilterChip(selected = q.group == Group.LOCAL, onClick = { onChange(q.copy(group = if (q.group == Group.LOCAL) null else Group.LOCAL)) }, label = { Text(stringResource(R.string.local_only)) })
+        FilterChip(selected = q.group == Group.INTERNATIONAL, onClick = { onChange(q.copy(group = if (q.group == Group.INTERNATIONAL) null else Group.INTERNATIONAL)) }, label = { Text(stringResource(R.string.international_only)) })
+        FilterChip(selected = q.minKwd != null || q.maxKwd != null, onClick = { priceOpen = true }, label = { Text(stringResource(R.string.price_range)) })
+        FilterChip(selected = q.storeIds != null, onClick = { storesOpen = true }, label = { Text(stringResource(R.string.stores)) })
+        FilterChip(selected = q.exactOnly, onClick = { onChange(q.copy(exactOnly = !q.exactOnly)) }, label = { Text(stringResource(R.string.exact_only)) })
     }
     if (priceOpen) {
         var min by remember { mutableStateOf(q.minKwd?.toPlainString().orEmpty()) }

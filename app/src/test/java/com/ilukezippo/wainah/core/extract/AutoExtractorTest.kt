@@ -187,6 +187,11 @@ class AutoExtractorTest {
         assertEquals(listOf(StockStatus.UNKNOWN, StockStatus.IN_STOCK), out.map { it.stock })
     }
 
+    @Test fun addLabelOnPlainDivIsInStock() {
+        val out = AutoExtractor.extract(grid(card(1, """<div class="cta"><div class="x">Add</div></div>"""),
+            card(2, """<div class="cta"><span>أضف للسلة</span></div>""")), "https://drops.me/", recipe)
+        assertEquals(listOf(StockStatus.IN_STOCK, StockStatus.IN_STOCK), out.map { it.stock })
+    }
 }
 
 class JsonExtractorExtrasTest {
