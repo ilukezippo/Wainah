@@ -188,6 +188,8 @@ PAY_LATER = {
     "pixelhub": ["taly"], "gamestore": ["taly"], "axstore": ["deema", "taly"],
     "godukkan": ["tabby", "tamara"], "kash5a": ["deema"], "jysk": ["deema", "tabby", "tamara"],
     "abyat": ["deema", "tamara"], "safathome": ["tamara"],
+    "burhani": ["deema", "tabby"], "outdoor": ["taly", "tabby"], "boutiqaat": ["tamara"],
+    "ikea": ["deema"], "ubuy": ["deema"],
 }
 for st in S:
     if st["id"] in PAY_LATER: st["payLater"] = PAY_LATER[st["id"]]
