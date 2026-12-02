@@ -153,6 +153,40 @@ class AutoExtractorTest {
         val out = AutoExtractor.extract(noonLike, "https://www.noon.com/", recipe)
         assertNull(out[0].oldPrice)
     }
+
+    private fun card(i: Int, extra: String, cls: String = "item") = """
+      <div class="$cls"><a href="/p/$i"><img src="https://cdn.shop.com/products/$i.jpg"><span class="t">Phone Case Model $i</span>
+      <span class="pr">KWD 1.50$i</span></a>$extra</div>"""
+    private fun grid(vararg cards: String) = "<html><body><div class=\"grid\">${cards.joinToString("")}</div></body></html>"
+
+    @Test fun bareAddButtonIsInStock() {
+        val out = AutoExtractor.extract(grid(card(1, "<button>Add</button>"), card(2, "<button> + </button>")), "https://drops.me/", recipe)
+        assertEquals(listOf(StockStatus.IN_STOCK, StockStatus.IN_STOCK), out.map { it.stock })
+    }
+
+    @Test fun iconAddToCartButtonByAttributeIsInStock() {
+        val out = AutoExtractor.extract(grid(card(1, """<button class="btn" aria-label="Add to cart"><svg></svg></button>"""),
+            card(2, """<a class="product-add-to-cart" href="#"><i></i></a>""")), "https://shop.com/", recipe)
+        assertEquals(listOf(StockStatus.IN_STOCK, StockStatus.IN_STOCK), out.map { it.stock })
+    }
+
+    @Test fun wooCommerceOutOfStockClass() {
+        val out = AutoExtractor.extract(grid(card(1, "", "product type-product outofstock"), card(2, "", "product type-product instock")),
+            "https://shop.com/", recipe)
+        assertEquals(listOf(StockStatus.OUT_OF_STOCK, StockStatus.IN_STOCK), out.map { it.stock })
+    }
+
+    @Test fun disabledAddButtonIsOutOfStock() {
+        val out = AutoExtractor.extract(grid(card(1, """<button class="add-to-cart" disabled>Add to cart</button>"""),
+            card(2, """<button class="add-to-cart">Add to cart</button>""")), "https://shop.com/", recipe)
+        assertEquals(listOf(StockStatus.OUT_OF_STOCK, StockStatus.IN_STOCK), out.map { it.stock })
+    }
+
+    @Test fun cardWithoutSignalsStaysUnknownEvenIfNeighbourHasButton() {
+        val out = AutoExtractor.extract(grid(card(1, ""), card(2, "<button>Add</button>")), "https://shop.com/", recipe)
+        assertEquals(listOf(StockStatus.UNKNOWN, StockStatus.IN_STOCK), out.map { it.stock })
+    }
+
 }
 
 class JsonExtractorExtrasTest {
@@ -179,4 +213,5 @@ class JsonExtractorExtrasTest {
         assertNull(out[0].oldPrice)
         assertEquals(0, BigDecimal("60").compareTo(out[1].oldPrice))
     }
+
 }

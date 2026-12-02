@@ -82,15 +82,45 @@ object AutoExtractor {
             currency = recipe.currency,
             imageUrl = imageOf(card, name),
             url = link,
-            stock = stockOf(card.text()),
+            stock = stockOf(card),
         )
     }
 
-    /** Out-of-stock wording wins (so "Unavailable"/"غير متوفر" aren't read as "available"/"متوفر"). */
-    private fun stockOf(text: String): StockStatus = when {
-        outOfStock.containsMatchIn(text) -> StockStatus.OUT_OF_STOCK
-        inStock.containsMatchIn(text) -> StockStatus.IN_STOCK
-        else -> StockStatus.UNKNOWN
+    private val outClass = Regex("""(?i)^(outofstock|out-of-stock|out_of_stock|sold-?out|soldout)$""")
+    private val inClass = Regex("""(?i)^(instock|in-stock|in_stock)$""")
+    private val addAttr = Regex("""(?i)add.?to.?(cart|bag|basket)|addtocart|cart/add|quick.?add|add-cart|buy.?now|\bbtn-cart\b|أضف|اضف""")
+    private val addText = Regex("""(?i)^(add|\+|buy|add \+|إضافة|اضافة|أضف|اضف|شراء)$""")
+    private const val BUTTONS = "button, a, input[type=submit], input[type=button], [role=button], form"
+
+    /** Card plus wrapping elements that hold no other product (the add button often sits beside the link). */
+    private fun scopes(card: Element): List<Element> {
+        val out = mutableListOf(card)
+        var e = card
+        repeat(3) {
+            val p = e.parent() ?: return out
+            // A sibling shaped like us means p is the product list itself: stop before it.
+            if (p.tagName() == "body" || p.children().any { it !== e && it.tagName() == e.tagName() && (it.classNames() == e.classNames() || it.classNames().intersect(e.classNames()).isNotEmpty()) }) return out
+            out.add(p); e = p
+        }
+        return out
+    }
+
+    /** Out-of-stock signals win (so "Unavailable"/"غير متوفر" aren't read as "available"/"متوفر"). */
+    private fun stockOf(card: Element): StockStatus {
+        val scope = scopes(card)
+        val top = scope.last()
+        val text = top.text()
+        val classes = scope.flatMap { it.classNames() } + top.select("[class]").flatMap { it.classNames() }
+        val avail = top.select("[itemprop=availability]").joinToString(" ") { it.attr("href") + it.attr("content") }
+        val buttons = top.select(BUTTONS)
+        fun attrs(b: Element) = b.attributes().joinToString(" ") { it.key + "=" + it.value }
+        val addButtons = buttons.filter { b -> addAttr.containsMatchIn(attrs(b)) || addText.matches(b.ownText().trim()) || addText.matches(b.text().trim()) }
+        return when {
+            outOfStock.containsMatchIn(text) || classes.any(outClass::matches) || avail.contains("OutOfStock") -> StockStatus.OUT_OF_STOCK
+            addButtons.isNotEmpty() && addButtons.all { it.hasAttr("disabled") || it.attr("aria-disabled") == "true" } -> StockStatus.OUT_OF_STOCK
+            inStock.containsMatchIn(text) || classes.any(inClass::matches) || avail.contains("InStock") || addButtons.isNotEmpty() -> StockStatus.IN_STOCK
+            else -> StockStatus.UNKNOWN
+        }
     }
 
     private fun good(s: String?): String? = s?.trim()?.takeIf {
