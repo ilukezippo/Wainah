@@ -238,10 +238,13 @@ private fun FilterRow(
         }
         if (providers.isNotEmpty()) Box {
             FilterChip(selected = q.payLater.isNotEmpty(), onClick = { payOpen = true },
-                label = { Text(if (q.payLater.isEmpty()) stringResource(R.string.pay_later) else q.payLater.sortedBy { payLaterName(it) }.joinToString(" · ") { payLaterName(it) }) })
+                label = {
+                    if (q.payLater.isEmpty()) Text(stringResource(R.string.pay_later))
+                    else Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { q.payLater.sortedBy { payLaterName(it) }.forEach { PayLaterMark(it, 20.dp) } }
+                })
             DropdownMenu(payOpen, { payOpen = false }) {
                 providers.forEach { id ->
-                    DropdownMenuItem(text = { Text(payLaterName(id)) },
+                    DropdownMenuItem(text = { PayLaterMark(id, 24.dp) },
                         onClick = { onChange(q.copy(payLater = if (id in q.payLater) q.payLater - id else q.payLater + id)) },
                         leadingIcon = { Checkbox(id in q.payLater, null) })
                 }
@@ -325,11 +328,7 @@ private fun ResultCard(r: RankedResult, store: StoreRecipe?, onClick: () -> Unit
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     store?.let { StoreLogo(it, 18.dp); Spacer(Modifier.width(6.dp)); Text(it.displayName(), style = MaterialTheme.typography.labelMedium) }
                     store?.payLater?.takeIf { it.isNotEmpty() }?.let { pl ->
-                        Spacer(Modifier.width(6.dp))
-                        Text(pl.joinToString(" · ") { payLaterName(it) }, style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSecondaryContainer, maxLines = 1,
-                            modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.secondaryContainer)
-                                .padding(horizontal = 6.dp, vertical = 1.dp))
+                        pl.forEach { Spacer(Modifier.width(6.dp)); PayLaterMark(it, 18.dp) }
                     }
                     Spacer(Modifier.weight(1f))
                     StockBadge(p.stock)
@@ -356,6 +355,15 @@ private fun StockBadge(s: StockStatus) {
     }
     Text(label, style = MaterialTheme.typography.labelSmall, color = fg,
         modifier = Modifier.clip(RoundedCornerShape(50)).background(bg).padding(horizontal = 8.dp, vertical = 2.dp))
+}
+
+/** Logo of a pay-later service, or its name in a pill when there is no logo. */
+@Composable
+fun PayLaterMark(id: String, height: androidx.compose.ui.unit.Dp) {
+    val res = when (id.lowercase()) { "deema" -> R.drawable.paylater_deema; "taly" -> R.drawable.paylater_taly; else -> null }
+    if (res != null) androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(res), payLaterName(id), Modifier.height(height))
+    else Text(payLaterName(id), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSecondaryContainer,
+        modifier = Modifier.clip(RoundedCornerShape(50)).background(MaterialTheme.colorScheme.secondaryContainer).padding(horizontal = 6.dp, vertical = 1.dp))
 }
 
 /** Display name for a pay-later service id. */
