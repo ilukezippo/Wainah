@@ -507,7 +507,10 @@
     "electronics",
     "home"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.taw9eel.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.taw9eel.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
   },
   {
    "id": "future",
@@ -2379,7 +2382,10 @@
    "categories": [
     "electronics"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=aabworld.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=aabworld.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
   },
   {
    "id": "gstore",
