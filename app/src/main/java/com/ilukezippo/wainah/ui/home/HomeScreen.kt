@@ -1,6 +1,15 @@
 package com.ilukezippo.wainah.ui.home
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material3.InputChip
+import androidx.compose.material3.TextButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -65,6 +74,11 @@ fun HomeScreen(
     onSearch: (query: String, categoryId: String?) -> Unit,
     onOpenStore: (StoreRecipe) -> Unit,
     onSettings: () -> Unit,
+    history: List<String> = emptyList(),
+    savedCount: Int = 0,
+    onSaved: () -> Unit = {},
+    onRemoveHistory: (String) -> Unit = {},
+    onClearHistory: () -> Unit = {},
 ) {
     var query by rememberSaveable { mutableStateOf("") }
     var tab by rememberSaveable { mutableStateOf<String?>(null) }
@@ -80,7 +94,14 @@ fun HomeScreen(
     Scaffold(topBar = {
         TopAppBar(
             title = { Text(stringResource(R.string.app_name), fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary) },
-            actions = { IconButton(onClick = onSettings) { Icon(Icons.Outlined.Settings, stringResource(R.string.settings)) } },
+            actions = {
+                IconButton(onClick = onSaved) {
+                    androidx.compose.material3.BadgedBox(badge = { if (savedCount > 0) androidx.compose.material3.Badge { Text(savedCount.toString()) } }) {
+                        Icon(Icons.Outlined.FavoriteBorder, stringResource(R.string.saved))
+                    }
+                }
+                IconButton(onClick = onSettings) { Icon(Icons.Outlined.Settings, stringResource(R.string.settings)) }
+            },
         )
     }) { pad ->
         Column(Modifier.padding(pad).fillMaxSize()) {
@@ -106,6 +127,25 @@ fun HomeScreen(
                 colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
                     focusedContainerColor = MaterialTheme.colorScheme.surfaceContainer),
             )
+            // Recent searches (filtered by what is typed); tap to search again.
+            val recent = if (storeMode) emptyList() else history.filter { query.isBlank() || it.contains(query.trim(), ignoreCase = true) }.take(8)
+            if (recent.isNotEmpty()) {
+                Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.History, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.recent_searches), style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+                    if (query.isBlank()) TextButton(onClick = onClearHistory) { Text(stringResource(R.string.clear)) }
+                }
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    recent.forEach { h ->
+                        InputChip(selected = false, onClick = { query = h; keyboard?.hide(); onSearch(h, tab) }, label = { Text(h) },
+                            trailingIcon = { Icon(Icons.Filled.Close, stringResource(R.string.clear),
+                                Modifier.size(16.dp).clickable { onRemoveHistory(h) }) })
+                    }
+                }
+            }
             val all = listOf<Category?>(null) + categories
             ScrollableTabRow(
                 selectedTabIndex = all.indexOfFirst { it?.id == tab }.coerceAtLeast(0),

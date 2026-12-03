@@ -68,6 +68,14 @@ class SearchEngineTest {
         assertEquals(SearchEvent.Progress(1, 1), events.last())
     }
 
+    @Test fun freshSearchSkipsCache() = runTest {
+        val f = FakeFetcher { listOf(item(it.id)) }
+        val engine = SearchEngine(mapOf(Method.HTML to f), { 0L })
+        engine.search("q", listOf(store("a"))).toList()
+        engine.search("q", listOf(store("a")), fresh = true).toList()
+        assertEquals(2, f.calls)
+    }
+
     @Test fun cacheWithinTenMinutes() = runTest {
         var now = 0L
         val f = FakeFetcher { listOf(item(it.id)) }

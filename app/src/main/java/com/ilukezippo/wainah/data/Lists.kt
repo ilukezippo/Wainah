@@ -1,0 +1,33 @@
+package com.ilukezippo.wainah.data
+
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.Json
+
+/** Newest search first, no duplicates (case-insensitive), at most [max]. Blank queries are ignored. */
+fun pushHistory(list: List<String>, query: String, max: Int = 12): List<String> {
+    val q = query.trim()
+    if (q.isEmpty()) return list
+    return (listOf(q) + list.filterNot { it.equals(q, ignoreCase = true) }).take(max)
+}
+
+/** A product the user saved, as it was when saved. */
+@Serializable
+data class SavedItem(
+    val storeId: String,
+    val name: String,
+    val price: String?,
+    val currency: String,
+    val imageUrl: String?,
+    val url: String,
+    val savedAt: Long,
+)
+
+/** Adds [item], or removes it if one with the same link is already saved. Newest first. */
+fun toggleSaved(list: List<SavedItem>, item: SavedItem): List<SavedItem> =
+    if (list.any { it.url == item.url }) list.filterNot { it.url == item.url } else listOf(item) + list
+
+private val json = Json { ignoreUnknownKeys = true }
+fun encodeSaved(list: List<SavedItem>): String = json.encodeToString(ListSerializer(SavedItem.serializer()), list)
+fun decodeSaved(text: String?): List<SavedItem> =
+    runCatching { json.decodeFromString(ListSerializer(SavedItem.serializer()), text.orEmpty()) }.getOrDefault(emptyList())

@@ -37,7 +37,8 @@ class SearchEngine(
     private data class Entry(val at: Long, val items: List<ProductResult>)
     private val cache = ConcurrentHashMap<String, Entry>()
 
-    fun search(query: String, stores: List<StoreRecipe>): Flow<SearchEvent> = channelFlow {
+    /** [fresh] ignores cached answers (used when the user retries stores). */
+    fun search(query: String, stores: List<StoreRecipe>, fresh: Boolean = false): Flow<SearchEvent> = channelFlow {
         val active = stores.filter { it.enabled }
         val total = active.size
         var done = 0
@@ -53,7 +54,7 @@ class SearchEngine(
         for (store in active) launch {
             if (store.method == Method.LINK_ONLY) return@launch finish(store.id, StoreStatus.LinkOnly)
             val key = query.trim().lowercase() + "\u0000" + store.id
-            cache[key]?.takeIf { clock() - it.at < cacheMs }?.let {
+            cache[key]?.takeIf { !fresh && clock() - it.at < cacheMs }?.let {
                 return@launch finish(store.id, StoreStatus.Done(it.items.size), it.items)
             }
             val fetcher = fetchers[store.method] ?: return@launch finish(store.id, StoreStatus.Failed("unsupported"))

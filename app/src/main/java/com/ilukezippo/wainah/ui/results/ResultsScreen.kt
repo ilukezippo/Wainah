@@ -89,6 +89,19 @@ import com.ilukezippo.wainah.core.search.StoreStatus
 import com.ilukezippo.wainah.ui.StoreLogo
 import com.ilukezippo.wainah.ui.displayName
 import com.ilukezippo.wainah.ui.kwd
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.DoneAll
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.RemoveDone
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Share
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.OutlinedButton
+import com.ilukezippo.wainah.app
+import com.ilukezippo.wainah.core.results.storeRows
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
 
@@ -116,6 +129,9 @@ fun ResultsScreen(
     var showStatus by remember { mutableStateOf(false) }
     val byId = remember(vm.stores) { vm.stores.associateBy { it.id } }
     val q = s.query
+    val app = androidx.compose.ui.platform.LocalContext.current.app
+    val settings by app.settings.flow.collectAsState(initial = com.ilukezippo.wainah.data.Settings())
+    val savedUrls = remember(settings.saved) { settings.saved.map { it.url }.toSet() }
 
     Scaffold(topBar = {
         TopAppBar(
@@ -138,7 +154,7 @@ fun ResultsScreen(
                     modifier = Modifier.fillMaxWidth().padding(top = 6.dp).clip(RoundedCornerShape(4.dp)),
                 )
             }
-            FilterRow(q, categoryId, categories, vm.stores, onChange = vm::setQuery, onClearCategory = vm::clearCategory)
+            FilterRow(q, categoryId, categories, vm.stores, s.statuses, onChange = vm::setQuery, onClearCategory = vm::clearCategory)
             Box(Modifier.fillMaxSize()) {
                 when {
                     s.visible.isEmpty() && !s.finished -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
@@ -146,7 +162,8 @@ fun ResultsScreen(
                     s.visible.isEmpty() -> Empty(Icons.Filled.SearchOff, stringResource(R.string.no_results), stringResource(R.string.no_results_hint))
                     else -> LazyColumn(state = list, contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         items(s.visible, key = { it.result.storeId + "|" + it.result.url }) { r ->
-                            ResultCard(r, byId[r.result.storeId]) { onOpen(r.result.url, r.result.name) }
+                            ResultCard(r, byId[r.result.storeId], saved = r.result.url in savedUrls,
+                                onToggleSave = { scope.launch { app.settings.toggleSaved(r.result.toSaved()) } }) { onOpen(r.result.url, r.result.name) }
                         }
                     }
                 }
@@ -164,6 +181,11 @@ fun ResultsScreen(
     }
     if (showStatus) ModalBottomSheet(onDismissRequest = { showStatus = false }) {
         Text(stringResource(R.string.store_status), style = MaterialTheme.typography.titleMedium, modifier = Modifier.padding(16.dp))
+        val retry = remember(s.statuses) { vm.retryableCount() }
+        if (retry > 0 && s.finished) OutlinedButton(onClick = { vm.retryFailed() }, modifier = Modifier.padding(horizontal = 16.dp).fillMaxWidth()) {
+            Icon(Icons.Filled.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
+            Text(stringResource(R.string.retry_failed, retry))
+        }
         LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
             items(vm.stores, key = { it.id }) { store ->
                 val st = s.statuses[store.id] ?: StoreStatus.Searching
@@ -214,7 +236,7 @@ private fun Empty(icon: androidx.compose.ui.graphics.vector.ImageVector, title: 
 @Composable
 private fun FilterRow(
     q: ResultsQuery, categoryId: String?, categories: List<Category>, stores: List<StoreRecipe>,
-    onChange: (ResultsQuery) -> Unit, onClearCategory: () -> Unit,
+    statuses: Map<String, StoreStatus>, onChange: (ResultsQuery) -> Unit, onClearCategory: () -> Unit,
 ) {
     var sortOpen by remember { mutableStateOf(false) }
     var priceOpen by remember { mutableStateOf(false) }
@@ -277,19 +299,72 @@ private fun FilterRow(
             dismissButton = { TextButton(onClick = { onChange(q.copy(minKwd = null, maxKwd = null)); priceOpen = false }) { Text(stringResource(R.string.clear)) } },
         )
     }
-    if (storesOpen) ModalBottomSheet(onDismissRequest = { storesOpen = false }) {
-        var sel by remember { mutableStateOf(q.storeIds ?: stores.map { it.id }.toSet()) }
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.stores), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-            TextButton(onClick = { onChange(q.copy(storeIds = null)); storesOpen = false }) { Text(stringResource(R.string.clear)) }
-            Button(onClick = { onChange(q.copy(storeIds = if (sel.size == stores.size) null else sel)); storesOpen = false }) { Text(stringResource(R.string.apply)) }
+    if (storesOpen) StoresSheet(stores, statuses, q.storeIds, onDismiss = { storesOpen = false }) { ids ->
+        onChange(q.copy(storeIds = ids)); storesOpen = false
+    }
+}
+
+/** Pick which stores' results to show: search, all/none, result counts, stores with results first. */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun StoresSheet(
+    stores: List<StoreRecipe>, statuses: Map<String, StoreStatus>, current: Set<String>?,
+    onDismiss: () -> Unit, onApply: (Set<String>?) -> Unit,
+) {
+    val allIds = remember(stores) { stores.map { it.id }.toSet() }
+    var sel by remember { mutableStateOf(current ?: allIds) }
+    var search by remember { mutableStateOf("") }
+    var withResults by remember { mutableStateOf(false) }
+    val rows = storeRows(stores, statuses, search, withResults)
+    val shown = rows.map { it.store.id }
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f)) {
+                    Text(stringResource(R.string.stores), style = MaterialTheme.typography.titleMedium)
+                    Text("${sel.size} / ${stores.size}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                Button(enabled = sel.isNotEmpty(), onClick = { onApply(if (sel.containsAll(allIds)) null else sel) }) {
+                    Text(stringResource(R.string.apply_count, sel.size))
+                }
+            }
+            OutlinedTextField(search, { search = it }, Modifier.fillMaxWidth(), singleLine = true,
+                placeholder = { Text(stringResource(R.string.search_stores_hint)) },
+                leadingIcon = { Icon(Icons.Filled.Search, null) },
+                trailingIcon = { if (search.isNotEmpty()) IconButton(onClick = { search = "" }) { Icon(Icons.Filled.Close, stringResource(R.string.clear)) } },
+                shape = RoundedCornerShape(28.dp))
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                AssistChip(onClick = { sel = sel + shown }, label = { Text(stringResource(R.string.all)) },
+                    leadingIcon = { Icon(Icons.Filled.DoneAll, null, Modifier.size(18.dp)) })
+                AssistChip(onClick = { sel = sel - shown.toSet() }, label = { Text(stringResource(R.string.select_none)) },
+                    leadingIcon = { Icon(Icons.Filled.RemoveDone, null, Modifier.size(18.dp)) })
+                FilterChip(selected = withResults, onClick = { withResults = !withResults }, label = { Text(stringResource(R.string.with_results)) })
+            }
         }
-        LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
-            items(stores, key = { it.id }) { st ->
-                Row(Modifier.fillMaxWidth().clickable { sel = if (st.id in sel) sel - st.id else sel + st.id }.padding(horizontal = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically) {
-                    Checkbox(st.id in sel, { sel = if (it) sel + st.id else sel - st.id })
-                    StoreLogo(st, 28.dp); Spacer(Modifier.width(10.dp)); Text(st.displayName())
+        LazyColumn(contentPadding = PaddingValues(bottom = 24.dp, top = 4.dp)) {
+            if (rows.isEmpty()) item {
+                Text(stringResource(R.string.no_stores), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp))
+            }
+            for (g in listOf(Group.LOCAL, Group.INTERNATIONAL)) {
+                val part = rows.filter { it.store.group == g }
+                if (part.isEmpty()) continue
+                item(key = "h-" + g.name) {
+                    Text(stringResource(if (g == Group.LOCAL) R.string.local_stores else R.string.international_stores),
+                        style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 16.dp, top = 10.dp, bottom = 2.dp))
+                }
+                items(part, key = { it.store.id }) { row ->
+                    val st = row.store
+                    Row(Modifier.fillMaxWidth().clickable { sel = if (st.id in sel) sel - st.id else sel + st.id }.padding(horizontal = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Checkbox(st.id in sel, { sel = if (it) sel + st.id else sel - st.id })
+                        StoreLogo(st, 28.dp); Spacer(Modifier.width(10.dp))
+                        Text(st.displayName(), Modifier.weight(1f))
+                        val n = row.count
+                        if (n != null) Text(if (n > 0) n.toString() else "–", style = MaterialTheme.typography.labelLarge,
+                            color = if (n > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(end = 12.dp))
+                    }
                 }
             }
         }
@@ -304,18 +379,28 @@ private fun sortLabel(s: SortBy) = stringResource(when (s) {
     SortBy.STORE -> R.string.sort_store
 })
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
-private fun ResultCard(r: RankedResult, store: StoreRecipe?, onClick: () -> Unit) {
+private fun ResultCard(r: RankedResult, store: StoreRecipe?, saved: Boolean, onToggleSave: () -> Unit, onClick: () -> Unit) {
     val p = r.result
-    Card(onClick = onClick, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
-        shape = RoundedCornerShape(16.dp)) {
+    var menu by remember { mutableStateOf(false) }
+    Box {
+    Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        shape = RoundedCornerShape(16.dp),
+        modifier = Modifier.clip(RoundedCornerShape(16.dp)).combinedClickable(onClick = onClick, onLongClick = { menu = true })) {
         Row(Modifier.padding(10.dp)) {
             AsyncImage(model = coil.request.ImageRequest.Builder(androidx.compose.ui.platform.LocalContext.current).data(p.imageUrl)
                 .apply { store?.let { addHeader("Referer", it.homepage) } }.build(), contentDescription = null, contentScale = ContentScale.Fit,
                 modifier = Modifier.size(96.dp).clip(RoundedCornerShape(12.dp)).background(androidx.compose.ui.graphics.Color.White))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Text(p.name, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Row {
+                    Text(p.name, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                    Icon(if (saved) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
+                        stringResource(if (saved) R.string.unsave else R.string.save),
+                        tint = if (saved) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(start = 6.dp).size(22.dp).clip(RoundedCornerShape(50)).clickable(onClick = onToggleSave))
+                }
                 Spacer(Modifier.height(4.dp))
                 Row(verticalAlignment = Alignment.Bottom) {
                     Text(priceText(r), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
@@ -339,7 +424,42 @@ private fun ResultCard(r: RankedResult, store: StoreRecipe?, onClick: () -> Unit
             }
         }
     }
+    ResultMenu(menu, { menu = false }, p.name, p.url, saved, onToggleSave)
+    }
 }
+
+/** Long-press actions for a result: save, share, copy name, open in the phone's browser. */
+@Composable
+private fun ResultMenu(open: Boolean, onDismiss: () -> Unit, name: String, url: String, saved: Boolean, onToggleSave: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
+    val uri = androidx.compose.ui.platform.LocalUriHandler.current
+    val copied = stringResource(R.string.copied)
+    DropdownMenu(open, onDismiss) {
+        DropdownMenuItem(text = { Text(stringResource(if (saved) R.string.unsave else R.string.save)) },
+            leadingIcon = { Icon(if (saved) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder, null) },
+            onClick = { onToggleSave(); onDismiss() })
+        DropdownMenuItem(text = { Text(stringResource(R.string.share)) }, leadingIcon = { Icon(Icons.Filled.Share, null) },
+            onClick = { shareLink(context, name, url); onDismiss() })
+        DropdownMenuItem(text = { Text(stringResource(R.string.copy_name)) }, leadingIcon = { Icon(Icons.Filled.ContentCopy, null) },
+            onClick = {
+                clipboard.setText(androidx.compose.ui.text.AnnotatedString(name))
+                android.widget.Toast.makeText(context, copied, android.widget.Toast.LENGTH_SHORT).show(); onDismiss()
+            })
+        DropdownMenuItem(text = { Text(stringResource(R.string.open_in_browser)) }, leadingIcon = { Icon(Icons.AutoMirrored.Filled.OpenInNew, null) },
+            onClick = { runCatching { uri.openUri(url) }; onDismiss() })
+    }
+}
+
+/** Opens the share sheet with a product's name and link. */
+fun shareLink(context: android.content.Context, name: String, url: String) {
+    val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
+        .putExtra(android.content.Intent.EXTRA_TEXT, "$name\n$url")
+    context.startActivity(android.content.Intent.createChooser(send, null).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+}
+
+private fun com.ilukezippo.wainah.core.search.ProductResult.toSaved() = com.ilukezippo.wainah.data.SavedItem(
+    storeId, name, price?.toPlainString(), currency, imageUrl, url, System.currentTimeMillis())
 
 @Composable
 private fun priceText(r: RankedResult): String {

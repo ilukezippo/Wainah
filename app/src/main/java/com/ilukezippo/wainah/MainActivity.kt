@@ -33,6 +33,7 @@ import com.ilukezippo.wainah.ui.theme.WainahTheme
 import com.ilukezippo.wainah.update.UpdateChecker
 import com.ilukezippo.wainah.update.UpdateInfo
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -71,10 +72,19 @@ private fun AppNav(app: WainahApp) {
 
     NavHost(nav, startDestination = "home") {
         composable("home") {
+            val settings by app.settings.flow.collectAsState(initial = Settings())
+            val scope = androidx.compose.runtime.rememberCoroutineScope()
             HomeScreen(stores, categories,
-                onSearch = { q, cat -> nav.navigate("results?q=${Uri.encode(q)}&cat=${Uri.encode(cat ?: "")}") },
+                onSearch = { q, cat ->
+                    scope.launch { app.settings.addHistory(q) }
+                    nav.navigate("results?q=${Uri.encode(q)}&cat=${Uri.encode(cat ?: "")}")
+                },
                 onOpenStore = { s -> nav.navigate("browser?url=${Uri.encode(s.homepage)}&title=${Uri.encode(s.nameEn)}") },
-                onSettings = { nav.navigate("settings") })
+                onSettings = { nav.navigate("settings") },
+                history = settings.history, savedCount = settings.saved.size,
+                onSaved = { nav.navigate("saved") },
+                onRemoveHistory = { h -> scope.launch { app.settings.removeHistory(h) } },
+                onClearHistory = { scope.launch { app.settings.clearHistory() } })
         }
         composable("results?q={q}&cat={cat}", arguments = listOf(
             navArgument("q") { type = NavType.StringType; defaultValue = "" },
@@ -91,6 +101,10 @@ private fun AppNav(app: WainahApp) {
             navArgument("title") { type = NavType.StringType; defaultValue = "" },
         )) { e ->
             StoreBrowserScreen(e.arguments?.getString("url").orEmpty(), e.arguments?.getString("title").orEmpty()) { nav.popBackStack() }
+        }
+        composable("saved") {
+            com.ilukezippo.wainah.ui.saved.SavedScreen(stores, onBack = { nav.popBackStack() },
+                onOpen = { url, title -> nav.navigate("browser?url=${Uri.encode(url)}&title=${Uri.encode(title)}") })
         }
         composable("settings") { SettingsScreen(onBack = { nav.popBackStack() }, onUpdate = { update = it }) }
     }

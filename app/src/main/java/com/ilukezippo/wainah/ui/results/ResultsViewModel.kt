@@ -38,6 +38,18 @@ class ResultsViewModel(private val app: WainahApp, val text: String, categoryId:
         }
     }
 
+    /** Searches again (skipping the cache) in the stores that failed or were blocked. */
+    fun retryFailed() {
+        val m = model ?: return
+        val ids = m.retryable()
+        if (ids.isEmpty()) return
+        m.startRetry(ids); _state.value = m.state
+        viewModelScope.launch {
+            app.engine.search(text, stores.filter { it.id in ids }, fresh = true).collect { e -> m.onEvent(e); _state.value = m.state }
+        }
+    }
+    fun retryableCount(): Int = model?.retryable()?.size ?: 0
+
     fun clearCategory() { _category.value = null; start() }
     fun setAtTop(top: Boolean) = update { it.setAtTop(top) }
     fun showPending() = update { it.showPending() }

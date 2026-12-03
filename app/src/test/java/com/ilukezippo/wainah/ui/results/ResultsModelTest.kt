@@ -75,4 +75,21 @@ class ResultsModelTest {
         m.onEvent(SearchEvent.Progress(2, 2))
         assertTrue(m.state.allFailed)
     }
+    @Test fun retryReSearchesOnlyFailedStoresAndKeepsTheOverallCount() {
+        val m = model()
+        m.onEvent(res("a", "10"))
+        m.onEvent(SearchEvent.Status("a", StoreStatus.Done(1)))
+        m.onEvent(SearchEvent.Status("b", StoreStatus.Failed("timeout")))
+        m.onEvent(SearchEvent.Progress(2, 2))
+        assertEquals(setOf("b"), m.retryable())
+        m.startRetry(setOf("b"))
+        assertEquals(StoreStatus.Searching, m.state.statuses["b"])
+        assertEquals(1, m.state.done); assertEquals(2, m.state.total); assertEquals(false, m.state.finished)
+        m.onEvent(res("b", "7"))
+        m.onEvent(SearchEvent.Status("b", StoreStatus.Done(1)))
+        m.onEvent(SearchEvent.Progress(1, 1))
+        assertEquals(2, m.state.done); assertEquals(2, m.state.total); assertTrue(m.state.finished)
+        assertEquals(2, m.state.visible.size)
+        assertEquals(emptySet<String>(), m.retryable())
+    }
 }

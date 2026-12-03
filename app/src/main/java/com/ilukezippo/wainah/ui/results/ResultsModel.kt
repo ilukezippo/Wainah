@@ -29,6 +29,7 @@ class ResultsModel(private val text: String, stores: List<StoreRecipe>, private 
     private val all = mutableListOf<RankedResult>()
     private var shownCount = 0          // how many of `all` are reflected in `visible`
     private var atTop = true
+    private var retryBase: Int? = null  // while retrying: how many stores were already done
     var state = ResultsState(); private set
 
     fun onEvent(e: SearchEvent) {
@@ -38,7 +39,12 @@ class ResultsModel(private val text: String, stores: List<StoreRecipe>, private 
                 if (atTop) refresh() else state = state.copy(pending = countNew(), totalResults = all.size)
             }
             is SearchEvent.Status -> state = state.copy(statuses = state.statuses + (e.storeId to e.status))
-            is SearchEvent.Progress -> state = state.copy(done = e.done, total = e.total, finished = e.done >= e.total)
+            is SearchEvent.Progress -> {
+                val base = retryBase
+                state = if (base == null) state.copy(done = e.done, total = e.total, finished = e.done >= e.total)
+                else (base + e.done).let { d -> state.copy(done = d, finished = d >= state.total) }
+                if (state.finished) retryBase = null
+            }
         }
     }
 
@@ -51,6 +57,17 @@ class ResultsModel(private val text: String, stores: List<StoreRecipe>, private 
     }
 
     fun showPending() = refresh()
+
+    /** Stores that failed or were blocked and can be searched again. */
+    fun retryable(): Set<String> = state.statuses.filterValues { it is StoreStatus.Failed || it is StoreStatus.Blocked }.keys
+
+    /** Marks [ids] as searching again; following Progress events count from the stores already done. */
+    fun startRetry(ids: Set<String>) {
+        if (ids.isEmpty()) return
+        retryBase = state.total - ids.size
+        state = state.copy(statuses = state.statuses + ids.associateWith { StoreStatus.Searching },
+            done = state.total - ids.size, finished = false)
+    }
 
     fun setQuery(q: ResultsQuery) { state = state.copy(query = q); refresh() }
 

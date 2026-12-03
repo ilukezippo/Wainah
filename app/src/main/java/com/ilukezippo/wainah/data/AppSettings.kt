@@ -15,6 +15,8 @@ data class Settings(
     val theme: ThemeMode = ThemeMode.SYSTEM,
     val disabledStores: Set<String> = emptySet(),
     val lastUpdateCheck: Long = 0,
+    val history: List<String> = emptyList(),
+    val saved: List<SavedItem> = emptyList(),
 )
 
 private val Context.store by preferencesDataStore("settings")
@@ -23,12 +25,16 @@ class AppSettings(private val context: Context) {
     private val kTheme = stringPreferencesKey("theme")
     private val kDisabled = stringSetPreferencesKey("disabled_stores")
     private val kUpdate = longPreferencesKey("last_update_check")
+    private val kHistory = stringPreferencesKey("history")
+    private val kSaved = stringPreferencesKey("saved")
 
     val flow: Flow<Settings> = context.store.data.map { p ->
         Settings(
             theme = runCatching { ThemeMode.valueOf(p[kTheme] ?: "SYSTEM") }.getOrDefault(ThemeMode.SYSTEM),
             disabledStores = p[kDisabled].orEmpty(),
             lastUpdateCheck = p[kUpdate] ?: 0,
+            history = p[kHistory].orEmpty().split('\n').filter { it.isNotBlank() },
+            saved = decodeSaved(p[kSaved]),
         )
     }
 
@@ -37,5 +43,17 @@ class AppSettings(private val context: Context) {
         val cur = it[kDisabled].orEmpty()
         it[kDisabled] = if (enabled) cur - id else cur + id
     }
+    suspend fun setStoresEnabled(ids: Collection<String>, enabled: Boolean) = context.store.edit {
+        val cur = it[kDisabled].orEmpty()
+        it[kDisabled] = if (enabled) cur - ids.toSet() else cur + ids
+    }
+    suspend fun addHistory(query: String) = context.store.edit {
+        it[kHistory] = pushHistory(it[kHistory].orEmpty().split('\n').filter { q -> q.isNotBlank() }, query.replace('\n', ' ')).joinToString("\n")
+    }
+    suspend fun removeHistory(query: String) = context.store.edit {
+        it[kHistory] = it[kHistory].orEmpty().split('\n').filter { q -> q.isNotBlank() && q != query }.joinToString("\n")
+    }
+    suspend fun clearHistory() = context.store.edit { it.remove(kHistory) }
+    suspend fun toggleSaved(item: SavedItem) = context.store.edit { it[kSaved] = encodeSaved(com.ilukezippo.wainah.data.toggleSaved(decodeSaved(it[kSaved]), item)) }
     suspend fun setLastUpdateCheck(t: Long) = context.store.edit { it[kUpdate] = t }
 }

@@ -9,6 +9,15 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.DoneAll
+import androidx.compose.material.icons.filled.RemoveDone
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.OutlinedTextField
+import com.ilukezippo.wainah.core.recipe.matchingName
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
@@ -64,6 +73,8 @@ fun SettingsScreen(onBack: () -> Unit, onUpdate: (UpdateInfo) -> Unit) {
     val stores = remember(version) { app.recipes.current() }
     val scope = rememberCoroutineScope()
     var message by remember { mutableStateOf<String?>(null) }
+    var storeSearch by remember { mutableStateOf("") }
+    val shownStores = stores.matchingName(storeSearch)
     val uri = LocalUriHandler.current
     val updated = stringResource(R.string.store_list_updated)
     val current = stringResource(R.string.store_list_current)
@@ -115,12 +126,33 @@ fun SettingsScreen(onBack: () -> Unit, onUpdate: (UpdateInfo) -> Unit) {
             message?.let { m -> item { Text(m, color = MaterialTheme.colorScheme.primary) } }
             item { HorizontalDivider() }
             item { Header(R.string.enabled_stores) }
+            item {
+                Text(stringResource(R.string.enabled_count, stores.count { it.id !in settings.disabledStores }, stores.size),
+                    style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            item {
+                OutlinedTextField(storeSearch, { storeSearch = it }, Modifier.fillMaxWidth(), singleLine = true,
+                    placeholder = { Text(stringResource(R.string.search_stores_hint)) },
+                    leadingIcon = { Icon(Icons.Filled.Search, null) },
+                    trailingIcon = { if (storeSearch.isNotEmpty()) IconButton(onClick = { storeSearch = "" }) { Icon(Icons.Filled.Close, stringResource(R.string.clear)) } },
+                    shape = RoundedCornerShape(28.dp))
+            }
+            item {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    AssistChip(onClick = { scope.launch { app.settings.setStoresEnabled(shownStores.map { it.id }, true) } },
+                        label = { Text(stringResource(R.string.all)) }, leadingIcon = { Icon(Icons.Filled.DoneAll, null, Modifier.size(18.dp)) })
+                    AssistChip(onClick = { scope.launch { app.settings.setStoresEnabled(shownStores.map { it.id }, false) } },
+                        label = { Text(stringResource(R.string.select_none)) }, leadingIcon = { Icon(Icons.Filled.RemoveDone, null, Modifier.size(18.dp)) })
+                }
+            }
             for (g in listOf(Group.LOCAL, Group.INTERNATIONAL)) {
+                val part = shownStores.filter { it.group == g }
+                if (part.isEmpty()) continue
                 item {
                     Text(stringResource(if (g == Group.LOCAL) R.string.local_stores else R.string.international_stores),
                         style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                items(stores.filter { it.group == g }, key = { it.id }) { s ->
+                items(part, key = { it.id }) { s ->
                     val on = s.id !in settings.disabledStores
                     Row(Modifier.fillMaxWidth().clickable { scope.launch { app.settings.setStoreEnabled(s.id, !on) } },
                         verticalAlignment = Alignment.CenterVertically) {
