@@ -43,10 +43,15 @@ private fun sameScript(query: String, name: String): Boolean {
 private val tashkeel = Regex("[\\u064B-\\u0652\\u0640]")
 private val splitter = Regex("[^\\p{L}\\p{N}]+")
 
-fun normalize(text: String): String = text.lowercase()
+fun normalize(text: String): String = westernDigits(text).lowercase()
     .replace(tashkeel, "")
     .replace('أ', 'ا').replace('إ', 'ا').replace('آ', 'ا')
     .replace('ة', 'ه').replace('ى', 'ي')
+
+/** ٠١٢… and ۰۱۲… become 012… */
+fun westernDigits(text: String): String = buildString(text.length) {
+    for (c in text) append(when (c) { in '\u0660'..'\u0669' -> '0' + (c - '\u0660'); in '\u06F0'..'\u06F9' -> '0' + (c - '\u06F0'); else -> c })
+}
 
 fun tokens(text: String): List<String> = normalize(text).split(splitter).filter { it.isNotEmpty() }
 

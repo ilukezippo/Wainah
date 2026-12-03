@@ -120,6 +120,11 @@ class ResultsQueryTest {
         assertEquals(listOf("Samsung Fridge 500L", "ثلاجة ال جي"), out.map { it.result.name })
     }
 
+    @Test fun arabicDigitsMatchWesternDigits() {
+        assertEquals("ايفون 17", normalize("ايفون ١٧"))
+        assertEquals(listOf("ايفون", "17"), tokens("ايفون ۱۷"))
+    }
+
     @Test fun storeSortByName() {
         val out = ranked("tv", pr("tv a", "1"), pr("tv b", "1", store = "noon"))
             .applyQuery(ResultsQuery(sort = SortBy.STORE), recipes)

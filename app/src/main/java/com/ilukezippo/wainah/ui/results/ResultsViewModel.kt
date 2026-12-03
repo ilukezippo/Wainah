@@ -25,17 +25,19 @@ class ResultsViewModel(private val app: WainahApp) : ViewModel() {
     var stores: List<StoreRecipe> = emptyList(); private set
     private var model: ResultsModel? = null
     private var job: Job? = null
+    private var retryJob: Job? = null
 
     /** Runs a new search; filters the user set are kept. */
     fun search(text: String, categoryId: String?) {
         if (text.isBlank()) return
-        _text.value = text.trim(); _category.value = categoryId
+        _text.value = com.ilukezippo.wainah.core.results.westernDigits(text.trim()); _category.value = categoryId
         start()
     }
 
     /** Leaves the results (filters are kept for the next search). */
     fun clear() {
         job?.cancel(); job = null
+        retryJob?.cancel(); retryJob = null
         _text.value = ""
         _state.value = ResultsState(query = model?.state?.query ?: _state.value.query)
         model = null
@@ -43,6 +45,7 @@ class ResultsViewModel(private val app: WainahApp) : ViewModel() {
 
     private fun start() {
         job?.cancel()
+        retryJob?.cancel(); retryJob = null
         val text = _text.value
         job = viewModelScope.launch {
             val disabled = app.settings.flow.first().disabledStores
@@ -62,7 +65,8 @@ class ResultsViewModel(private val app: WainahApp) : ViewModel() {
         val ids = m.retryable()
         if (ids.isEmpty()) return
         m.startRetry(ids); _state.value = m.state
-        viewModelScope.launch {
+        retryJob?.cancel()
+        retryJob = viewModelScope.launch {
             app.engine.search(text, stores.filter { it.id in ids }, fresh = true).collect { e -> m.onEvent(e); _state.value = m.state }
         }
     }

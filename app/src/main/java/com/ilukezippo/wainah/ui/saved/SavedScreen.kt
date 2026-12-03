@@ -92,7 +92,8 @@ private fun SavedCard(item: SavedItem, store: StoreRecipe?, onClick: () -> Unit,
     Card(onClick = onClick, colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
         shape = RoundedCornerShape(16.dp)) {
         Row(Modifier.padding(10.dp)) {
-            AsyncImage(item.imageUrl, null, contentScale = ContentScale.Fit,
+            AsyncImage(coil.request.ImageRequest.Builder(LocalContext.current).data(item.imageUrl)
+                .apply { store?.let { addHeader("Referer", it.homepage) } }.build(), null, contentScale = ContentScale.Fit,
                 modifier = Modifier.size(84.dp).clip(RoundedCornerShape(12.dp)).background(Color.White))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {

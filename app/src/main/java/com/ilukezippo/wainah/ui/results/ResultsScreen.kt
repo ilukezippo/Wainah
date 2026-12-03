@@ -135,7 +135,7 @@ fun ProductResults(vm: ResultsViewModel, onOpen: (url: String, title: String) ->
     val settings by app.settings.flow.collectAsState(initial = com.ilukezippo.wainah.data.Settings())
     val savedUrls = remember(settings.saved) { settings.saved.map { it.url }.toSet() }
     val allIds = remember(vm.stores) { vm.stores.map { it.id }.toSet() }
-    val selected = q.storeIds ?: allIds
+    val selected = q.storeIds?.intersect(allIds) ?: allIds   // ids from another category don't count
     fun setStores(ids: Set<String>) = vm.setQuery(q.copy(storeIds = if (ids.containsAll(allIds)) null else ids))
 
     Box(modifier.fillMaxSize()) {
@@ -270,8 +270,8 @@ private fun FilterPanel(q: ResultsQuery, stores: List<StoreRecipe>, onChange: (R
     var min by remember { mutableStateOf(q.minKwd?.toPlainString().orEmpty()) }
     var max by remember { mutableStateOf(q.maxKwd?.toPlainString().orEmpty()) }
     LaunchedEffect(q.minKwd, q.maxKwd) {
-        if (min.toBigDecimalOrNull() != q.minKwd) min = q.minKwd?.toPlainString().orEmpty()
-        if (max.toBigDecimalOrNull() != q.maxKwd) max = q.maxKwd?.toPlainString().orEmpty()
+        if (com.ilukezippo.wainah.data.parseAmount(min) != q.minKwd) min = q.minKwd?.toPlainString().orEmpty()
+        if (com.ilukezippo.wainah.data.parseAmount(max) != q.maxKwd) max = q.maxKwd?.toPlainString().orEmpty()
     }
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         PanelLabel(R.string.sort)
@@ -296,10 +296,10 @@ private fun FilterPanel(q: ResultsQuery, stores: List<StoreRecipe>, onChange: (R
         }
         PanelLabel(R.string.price_range)
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedTextField(min, { min = it; onChange(q.copy(minKwd = it.toBigDecimalOrNull())) }, Modifier.weight(1f),
+            OutlinedTextField(min, { min = it; onChange(q.copy(minKwd = com.ilukezippo.wainah.data.parseAmount(it))) }, Modifier.weight(1f),
                 label = { Text(stringResource(R.string.min_kwd)) }, singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
-            OutlinedTextField(max, { max = it; onChange(q.copy(maxKwd = it.toBigDecimalOrNull())) }, Modifier.weight(1f),
+            OutlinedTextField(max, { max = it; onChange(q.copy(maxKwd = com.ilukezippo.wainah.data.parseAmount(it))) }, Modifier.weight(1f),
                 label = { Text(stringResource(R.string.max_kwd)) }, singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
         }
@@ -370,7 +370,7 @@ private fun ResultCard(r: RankedResult, store: StoreRecipe?, saved: Boolean, onT
                     Icon(if (saved) Icons.Filled.Favorite else Icons.Outlined.FavoriteBorder,
                         stringResource(if (saved) R.string.unsave else R.string.save),
                         tint = if (saved) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(start = 6.dp).size(22.dp).clip(RoundedCornerShape(50)).clickable(onClick = onToggleSave))
+                        modifier = Modifier.padding(start = 2.dp).clip(RoundedCornerShape(50)).clickable(onClick = onToggleSave).padding(5.dp).size(22.dp))
                 }
                 Spacer(Modifier.height(4.dp))
                 Row(verticalAlignment = Alignment.Bottom) {

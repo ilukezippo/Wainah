@@ -50,4 +50,12 @@ class ListsTest {
         // اكسايت < الفهود < بلينك
         assertEquals(listOf("x", "a", "b"), sortStores(stores, StoreSort.NAME_AZ, arabic = true).map { it.id })
     }
+
+    @Test fun amountAcceptsArabicDigitsAndSeparators() {
+        assertEquals(java.math.BigDecimal("12.5"), parseAmount("١٢٫٥"))
+        assertEquals(java.math.BigDecimal("12.5"), parseAmount(" 12,5 "))
+        assertEquals(java.math.BigDecimal("300"), parseAmount("۳۰۰"))
+        assertEquals(null, parseAmount("abc"))
+        assertEquals(null, parseAmount(""))
+    }
 }

@@ -39,3 +39,16 @@ fun sortStores(stores: List<com.ilukezippo.wainah.core.recipe.StoreRecipe>, sort
     val byName = stores.sortedWith { a, b -> collator.compare(if (arabic) a.nameAr else a.nameEn, if (arabic) b.nameAr else b.nameEn) }
     return if (sort == StoreSort.NAME_ZA) byName.reversed() else byName
 }
+
+/** A typed amount: accepts Arabic-Indic / Persian digits and "," or "٫" as the decimal point. Null if not a number. */
+fun parseAmount(text: String): java.math.BigDecimal? {
+    val t = text.trim().map { c ->
+        when (c) {
+            in '\u0660'..'\u0669' -> '0' + (c - '\u0660')
+            in '\u06F0'..'\u06F9' -> '0' + (c - '\u06F0')
+            '\u066B', ',' -> '.'
+            else -> c
+        }
+    }.joinToString("")
+    return t.toBigDecimalOrNull()
+}

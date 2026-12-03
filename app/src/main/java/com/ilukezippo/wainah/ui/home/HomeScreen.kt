@@ -170,7 +170,7 @@ fun HomeScreen(
                     focusedContainerColor = MaterialTheme.colorScheme.surfaceContainer),
             )
             // Recent searches (filtered by what is typed); tap to search again.
-            val recent = if (storeMode || (showingResults && query == searched)) emptyList()
+            val recent = if (storeMode || (showingResults && query.trim() == searched)) emptyList()
                 else history.filter { query.isBlank() || it.contains(query.trim(), ignoreCase = true) }.take(8)
             if (recent.isNotEmpty()) {
                 Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -198,7 +198,7 @@ fun HomeScreen(
                 all.forEach { c ->
                     Tab(selected = c?.id == tab, onClick = {
                         tab = c?.id
-                        if (showingResults) vm.search(searched, tab)   // same words, new category
+                        if (searched.isNotEmpty()) vm.search(searched, tab)   // same words, new category
                     }, text = { Text(c?.displayName() ?: stringResource(R.string.all)) })
                 }
             }
