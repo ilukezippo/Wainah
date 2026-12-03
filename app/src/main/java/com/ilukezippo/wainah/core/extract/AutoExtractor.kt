@@ -131,7 +131,18 @@ object AutoExtractor {
         it.length >= 3 && !price.containsMatchIn(it) && it.any(Char::isLetter) && !Regex("(?i)placeholder|image \\d").matches(it)
     }
 
-    private fun nameOf(card: Element): String? {
+    private fun nameOf(card: Element): String? = rawName(card)?.let(::undouble)
+
+    /** "NameName" or "Name Name" (a title repeated in a child span) becomes "Name". */
+    private fun undouble(s: String): String {
+        val t = s.trim()
+        val half = t.length / 2
+        if (t.length >= 6 && t.length % 2 == 0 && t.substring(0, half) == t.substring(half)) return t.substring(0, half).trim()
+        if (t.length % 2 == 1 && t[half] == ' ' && t.substring(0, half) == t.substring(half + 1)) return t.substring(0, half).trim()
+        return t
+    }
+
+    private fun rawName(card: Element): String? {
         card.select("h1[title],h2[title],h3[title],h4[title],[data-qa*=name][title]").firstNotNullOfOrNull { good(it.attr("title")) }?.let { return it }
         card.select("h1,h2,h3,h4,h5,h6").firstNotNullOfOrNull { good(it.text()) }?.let { return it }
         card.select("[class*=title],[class*=name],[itemprop=name]").firstNotNullOfOrNull { good(it.text()) }?.let { return it }

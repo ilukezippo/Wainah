@@ -12,10 +12,10 @@ CATS = [
 
 def logo(home): return f"https://www.google.com/s2/favicons?domain={urlparse(home).netloc}&sz=128"
 
-def shopify(id, en, ar, home, cats):
+def shopify(id, en, ar, home, cats, locale=""):
     root = f"{urlparse(home).scheme}://{urlparse(home).netloc}"
     return dict(id=id, nameEn=en, nameAr=ar, homepage=home, group="LOCAL", method="API", categories=cats,
-        searchUrl=root + "/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+        searchUrl=root + locale + "/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
         fields=dict(items="resources.results.products", name="title", price="price", oldPrice="compare_at_price_max",
                     image="image", link="url", inStock="available", inStockTrue=["true"], linkPrefix=root))
 
@@ -160,9 +160,9 @@ S = [
  page("gstore","G Store","جي ستور","https://www.gstoreq8.com/","https://www.gstoreq8.com/?dispatch=products.search&match=all&subcats=Y&pname=Y&search_performed=Y&q={query}","WEBVIEW",["electronics","phones","gaming"]),
  page("boutiqaat","Boutiqaat","بوتيكات","https://www.boutiqaat.com/en-kw/","https://www.boutiqaat.com/en-kw/women/catalogsearch/?q={query}","WEBVIEW",["beauty","fashion"]),
  page("furdtk","Furdtk","فرضتك","https://furdtk.com/en","https://furdtk.com/en/shop?search={query}","HTML",["groceries"]),
- shopify("gtex","GTEX","جي تكس","https://gtex-kw.com/",["home","electronics"]),
+ shopify("gtex","GTEX","جي تكس","https://gtex-kw.com/",["home","electronics"],locale="/en"),
  page("dealatcity","Deal at City","ديل أت سيتي","https://dealatcity.com/en","https://dealatcity.com/en/products?keyword={query}","WEBVIEW",["marketplaces","electronics","home"]),
- page("goldenyarmouk","Golden Yarmouk","اليرموك الذهبي","https://goldenyarmouk.com/","https://goldenyarmouk.com/search?q={query}","WEBVIEW",["phones","electronics"]),
+ dict(page("goldenyarmouk","Golden Yarmouk","اليرموك الذهبي","https://goldenyarmouk.com/","https://goldenyarmouk.com/search?q={query}","WEBVIEW",["phones","electronics"]), scroll=True),
  shopify("ashya2","Ashyaa","أشياء","https://www.ashya2stores.com/en",["marketplaces","home"]),
  page("noon","noon","نون","https://www.noon.com/kuwait-en/","https://www.noon.com/kuwait-en/search/?q={query}","WEBVIEW",["marketplaces","electronics","phones","fashion","beauty","home"],"INTERNATIONAL"),
  page("ubuy","Ubuy","يوباي","https://www.a.ubuy.com.kw/en/","https://www.a.ubuy.com.kw/en/search/?q={query}","WEBVIEW",["marketplaces","electronics"],"INTERNATIONAL"),

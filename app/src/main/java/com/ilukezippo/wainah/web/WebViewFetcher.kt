@@ -28,14 +28,14 @@ class WebViewFetcher(private val context: Context, private val settleMs: Long = 
 
     override suspend fun fetch(recipe: StoreRecipe, query: String): List<ProductResult> = gate.withPermit {
         val url = recipe.buildSearchUrl(query)
-        val html = withContext(Dispatchers.Main) { render(url) }
+        val html = withContext(Dispatchers.Main) { render(url, recipe.scroll) }
         val items = withContext(Dispatchers.Default) { HtmlExtractor.extract(html, url, recipe) }
         if (items.isEmpty() && looksBlocked(html)) throw BlockedException("bot check")
         items
     }
 
     @SuppressLint("SetJavaScriptEnabled")
-    private suspend fun render(url: String): String = suspendCancellableCoroutine { cont ->
+    private suspend fun render(url: String, scroll: Boolean = false): String = suspendCancellableCoroutine { cont ->
         val web = WebView(context.applicationContext)
         val handler = Handler(Looper.getMainLooper())
         var finished = false
@@ -62,15 +62,23 @@ class WebViewFetcher(private val context: Context, private val settleMs: Long = 
         web.webViewClient = object : WebViewClient() {
             override fun onPageFinished(view: WebView, u: String) {
                 handler.removeCallbacksAndMessages(null)
+                if (scroll) view.evaluateJavascript(SCROLL_JS, null)
                 handler.postDelayed({
                     view.evaluateJavascript("document.documentElement.outerHTML") { raw ->
                         val html = runCatching { JSONTokener(raw).nextValue() as String }.getOrDefault("")
                         done(html)
                     }
-                }, settleMs)
+                }, if (scroll) settleMs + SCROLL_MS else settleMs)
             }
         }
         cont.invokeOnCancellation { handler.post { if (!finished) { finished = true; web.stopLoading(); web.destroy() } } }
         web.loadUrl(url)
+    }
+
+    private companion object {
+        const val SCROLL_MS = 4_000L
+        // Steps down the page so lazily drawn product cards render, then returns to the top.
+        const val SCROLL_JS = "(function(){var y=0,t=setInterval(function(){y+=500;window.scrollTo(0,y);" +
+            "window.dispatchEvent(new Event('scroll'));if(y>document.documentElement.scrollHeight){clearInterval(t);window.scrollTo(0,0);}},150);})()"
     }
 }

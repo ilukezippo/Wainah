@@ -48,6 +48,8 @@ data class StoreRecipe(
     val categories: List<String> = emptyList(),
     /** Buy-now-pay-later services the store offers, by id: deema, taly, tabby, tamara… */
     val payLater: List<String> = emptyList(),
+    /** WEBVIEW only: scroll through the page before reading it, for sites that draw cards only as they come into view. */
+    val scroll: Boolean = false,
 )
 
 @Serializable

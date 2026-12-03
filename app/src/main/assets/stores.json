@@ -2443,7 +2443,7 @@
     "home",
     "electronics"
    ],
-   "searchUrl": "https://gtex-kw.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "searchUrl": "https://gtex-kw.com/en/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
     "items": "resources.results.products",
     "name": "title",
@@ -2486,6 +2486,7 @@
     "phones",
     "electronics"
    ],
+   "scroll": true,
    "logo": "https://www.google.com/s2/favicons?domain=goldenyarmouk.com&sz=128"
   },
   {

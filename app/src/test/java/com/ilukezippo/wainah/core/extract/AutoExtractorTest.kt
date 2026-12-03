@@ -209,6 +209,12 @@ class AutoExtractorTest {
         assertEquals(2, out.size)
         assertEquals(listOf(StockStatus.IN_STOCK, StockStatus.IN_STOCK), out.map { it.stock })
     }
+    @Test fun headingRepeatingTitleInSpanIsNotDoubled() {
+        // Deal at City: <h2>Name<span>Name</span></h2>
+        val c = { i: Int -> """<div class="c"><a href="/en/products/v$i"><img src="/i$i.png"><h2 class="t">Xiaomi Diffuser Refill $i<span class="s">Xiaomi Diffuser Refill $i</span></h2><p>3.90$i KD</p></a></div>""" }
+        val out = AutoExtractor.extract("<html><body><div class=\"g\">${c(1)}${c(2)}</div></body></html>", "https://dealatcity.com/en/products", recipe)
+        assertEquals(listOf("Xiaomi Diffuser Refill 1", "Xiaomi Diffuser Refill 2"), out.map { it.name })
+    }
 }
 
 class JsonExtractorExtrasTest {
