@@ -31,3 +31,11 @@ private val json = Json { ignoreUnknownKeys = true }
 fun encodeSaved(list: List<SavedItem>): String = json.encodeToString(ListSerializer(SavedItem.serializer()), list)
 fun decodeSaved(text: String?): List<SavedItem> =
     runCatching { json.decodeFromString(ListSerializer(SavedItem.serializer()), text.orEmpty()) }.getOrDefault(emptyList())
+
+/** Stores in the user's chosen order; names compare in the app's language. */
+fun sortStores(stores: List<com.ilukezippo.wainah.core.recipe.StoreRecipe>, sort: StoreSort, arabic: Boolean): List<com.ilukezippo.wainah.core.recipe.StoreRecipe> {
+    if (sort == StoreSort.DEFAULT) return stores
+    val collator = java.text.Collator.getInstance(java.util.Locale(if (arabic) "ar" else "en")).apply { strength = java.text.Collator.PRIMARY }
+    val byName = stores.sortedWith { a, b -> collator.compare(if (arabic) a.nameAr else a.nameEn, if (arabic) b.nameAr else b.nameEn) }
+    return if (sort == StoreSort.NAME_ZA) byName.reversed() else byName
+}

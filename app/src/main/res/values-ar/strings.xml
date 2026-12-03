@@ -28,7 +28,6 @@
     <string name="pay_later">ادفع لاحقاً</string>
     <string name="min_kwd">الأدنى (د.ك)</string>
     <string name="max_kwd">الأعلى (د.ك)</string>
-    <string name="apply">تطبيق</string>
     <string name="clear">مسح</string>
     <string name="in_stock">متوفر</string>
     <string name="out_of_stock">غير متوفر</string>
@@ -38,7 +37,6 @@
     <string name="no_results_hint">جرّب كلمات أقل أو مختلفة، أو أزل الفلاتر.</string>
     <string name="all_failed">تعذّر الوصول إلى المتاجر. تحقق من اتصال الإنترنت.</string>
     <string name="store_status">حالة المتاجر</string>
-    <string name="status_searching">جارٍ البحث…</string>
     <string name="status_none">لا نتائج</string>
     <string name="status_failed">فشل</string>
     <string name="status_blocked">محظور — افتح في المتجر</string>
@@ -69,7 +67,6 @@
     <string name="no_stores">لا توجد متاجر مطابقة</string>
     <string name="select_none">لا شيء</string>
     <string name="with_results">فيها نتائج</string>
-    <string name="apply_count">تطبيق (%1$d)</string>
     <string name="recent_searches">عمليات البحث الأخيرة</string>
     <string name="saved">المحفوظات</string>
     <string name="save">حفظ</string>
@@ -81,6 +78,14 @@
     <string name="retry_failed">إعادة محاولة المتاجر المتعثرة (%1$d)</string>
     <string name="saved_price">السعر عند الحفظ</string>
     <string name="enabled_count">%1$d من %2$d مفعّل</string>
+    <string name="filters">الفلاتر</string>
+    <string name="reset">إعادة ضبط</string>
+    <string name="show">إظهار</string>
+    <string name="view_grid">شبكة</string>
+    <string name="view_list">قائمة</string>
+    <string name="sort_default">الافتراضي</string>
+    <string name="sort_az">الاسم أ–ي</string>
+    <string name="sort_za">الاسم ي–أ</string>
     <plurals name="results_count">
         <item quantity="zero">لا نتائج</item>
         <item quantity="one">نتيجة واحدة</item>

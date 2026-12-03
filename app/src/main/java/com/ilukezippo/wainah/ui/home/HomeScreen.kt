@@ -1,6 +1,27 @@
 package com.ilukezippo.wainah.ui.home
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.Sort
+import androidx.compose.material.icons.automirrored.filled.ViewList
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.res.pluralStringResource
+import com.ilukezippo.wainah.data.StoreSort
+import com.ilukezippo.wainah.data.StoreView
+import com.ilukezippo.wainah.data.sortStores
+import com.ilukezippo.wainah.ui.isArabic
+import com.ilukezippo.wainah.ui.results.PayLaterMark
+import com.ilukezippo.wainah.ui.results.ProductResults
+import com.ilukezippo.wainah.ui.results.ResultsViewModel
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
@@ -71,25 +92,42 @@ import com.ilukezippo.wainah.ui.displayName
 fun HomeScreen(
     stores: List<StoreRecipe>,
     categories: List<Category>,
-    onSearch: (query: String, categoryId: String?) -> Unit,
+    vm: ResultsViewModel,
+    onSearched: (query: String) -> Unit,
     onOpenStore: (StoreRecipe) -> Unit,
+    onOpen: (url: String, title: String) -> Unit,
     onSettings: () -> Unit,
     history: List<String> = emptyList(),
     savedCount: Int = 0,
     onSaved: () -> Unit = {},
     onRemoveHistory: (String) -> Unit = {},
     onClearHistory: () -> Unit = {},
+    view: StoreView = StoreView.GRID,
+    sort: StoreSort = StoreSort.DEFAULT,
+    onView: (StoreView) -> Unit = {},
+    onSort: (StoreSort) -> Unit = {},
 ) {
-    var query by rememberSaveable { mutableStateOf("") }
+    var productQuery by rememberSaveable { mutableStateOf("") }
+    var storeQuery by rememberSaveable { mutableStateOf("") }
     var tab by rememberSaveable { mutableStateOf<String?>(null) }
     var storeMode by rememberSaveable { mutableStateOf(false) }
+    // Products and Stores keep their own text in the shared search box.
+    val query = if (storeMode) storeQuery else productQuery
+    fun setQuery(v: String) { if (storeMode) storeQuery = v else productQuery = v }
+    val searched by vm.textFlow.collectAsState()
+    val showingResults = !storeMode && searched.isNotEmpty()
     val keyboard = LocalSoftwareKeyboardController.current
-    val shown = stores.inCategory(tab).let { if (storeMode) it.matchingName(query) else it }
+    val arabic = isArabic()
+    val shown = sortStores(stores.inCategory(tab).let { if (storeMode) it.matchingName(query) else it }, sort, arabic)
     val tabName = categories.firstOrNull { it.id == tab }?.displayName()
-    fun submit() {
+    fun runSearch(text: String) {
         keyboard?.hide()
-        if (!storeMode && query.isNotBlank()) onSearch(query.trim(), tab)
+        if (text.isBlank()) return
+        productQuery = text
+        vm.search(text.trim(), tab)
+        onSearched(text.trim())
     }
+    BackHandler(enabled = showingResults) { vm.clear() }
 
     Scaffold(topBar = {
         TopAppBar(
@@ -112,7 +150,7 @@ fun HomeScreen(
                 }
             }
             OutlinedTextField(
-                value = query, onValueChange = { query = it },
+                value = query, onValueChange = { setQuery(it) },
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
                 placeholder = { Text(when {
                     storeMode -> stringResource(R.string.search_stores_hint)
@@ -120,15 +158,20 @@ fun HomeScreen(
                     else -> stringResource(R.string.search_hint)
                 }) },
                 leadingIcon = { Icon(Icons.Filled.Search, null) },
-                trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { query = "" }) { Icon(Icons.Filled.Close, stringResource(R.string.clear)) } },
+                trailingIcon = {
+                    if (query.isNotEmpty() || showingResults) IconButton(onClick = { setQuery(""); if (!storeMode) vm.clear() }) {
+                        Icon(Icons.Filled.Close, stringResource(R.string.clear))
+                    }
+                },
                 singleLine = true, shape = RoundedCornerShape(28.dp),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { submit() }),
+                keyboardActions = KeyboardActions(onSearch = { if (storeMode) keyboard?.hide() else runSearch(query) }),
                 colors = OutlinedTextFieldDefaults.colors(unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainer,
                     focusedContainerColor = MaterialTheme.colorScheme.surfaceContainer),
             )
             // Recent searches (filtered by what is typed); tap to search again.
-            val recent = if (storeMode) emptyList() else history.filter { query.isBlank() || it.contains(query.trim(), ignoreCase = true) }.take(8)
+            val recent = if (storeMode || (showingResults && query == searched)) emptyList()
+                else history.filter { query.isBlank() || it.contains(query.trim(), ignoreCase = true) }.take(8)
             if (recent.isNotEmpty()) {
                 Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Filled.History, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -140,7 +183,7 @@ fun HomeScreen(
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     recent.forEach { h ->
-                        InputChip(selected = false, onClick = { query = h; keyboard?.hide(); onSearch(h, tab) }, label = { Text(h) },
+                        InputChip(selected = false, onClick = { runSearch(h) }, label = { Text(h) },
                             trailingIcon = { Icon(Icons.Filled.Close, stringResource(R.string.clear),
                                 Modifier.size(16.dp).clickable { onRemoveHistory(h) }) })
                     }
@@ -153,24 +196,91 @@ fun HomeScreen(
                 modifier = Modifier.padding(top = 8.dp),
             ) {
                 all.forEach { c ->
-                    Tab(selected = c?.id == tab, onClick = { tab = c?.id },
-                        text = { Text(c?.displayName() ?: stringResource(R.string.all)) })
+                    Tab(selected = c?.id == tab, onClick = {
+                        tab = c?.id
+                        if (showingResults) vm.search(searched, tab)   // same words, new category
+                    }, text = { Text(c?.displayName() ?: stringResource(R.string.all)) })
                 }
             }
-            LazyVerticalGrid(
+            if (showingResults) {
+                ProductResults(vm, onOpen)
+                return@Column
+            }
+            if (storeMode) StoreTools(shown.size, view, sort, onView, onSort)
+            if (view == StoreView.LIST) LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 8.dp)) {
+                if (shown.isEmpty()) item { NoStores() }
+                listSection(R.string.local_stores, shown.filter { it.group == Group.LOCAL }, onOpenStore)
+                listSection(R.string.international_stores, shown.filter { it.group == Group.INTERNATIONAL }, onOpenStore)
+            } else LazyVerticalGrid(
                 columns = GridCells.Adaptive(92.dp),
                 contentPadding = PaddingValues(16.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
                 modifier = Modifier.fillMaxSize(),
             ) {
-                if (shown.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) {
-                    Text(stringResource(R.string.no_stores), color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 24.dp), textAlign = TextAlign.Center)
-                }
+                if (shown.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) { NoStores() }
                 section(R.string.local_stores, shown.filter { it.group == Group.LOCAL }, onOpenStore)
                 section(R.string.international_stores, shown.filter { it.group == Group.INTERNATIONAL }, onOpenStore)
             }
+        }
+    }
+}
+
+@Composable
+private fun NoStores() = Text(stringResource(R.string.no_stores), color = MaterialTheme.colorScheme.onSurfaceVariant,
+    modifier = Modifier.fillMaxWidth().padding(top = 24.dp), textAlign = TextAlign.Center)
+
+/** Store count, sort menu and grid/list switch for the Stores tab. */
+@Composable
+private fun StoreTools(count: Int, view: StoreView, sort: StoreSort, onView: (StoreView) -> Unit, onSort: (StoreSort) -> Unit) {
+    var sortOpen by remember { mutableStateOf(false) }
+    Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+        Text(pluralStringResource(R.plurals.stores_count, count, count), style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
+        Box {
+            TextButton(onClick = { sortOpen = true }) {
+                Icon(Icons.AutoMirrored.Filled.Sort, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp)); Text(storeSortLabel(sort))
+            }
+            DropdownMenu(sortOpen, { sortOpen = false }) {
+                StoreSort.entries.forEach { o ->
+                    DropdownMenuItem(text = { Text(storeSortLabel(o)) }, onClick = { onSort(o); sortOpen = false },
+                        trailingIcon = { if (o == sort) Icon(Icons.Filled.Check, null) })
+                }
+            }
+        }
+        IconButton(onClick = { onView(if (view == StoreView.GRID) StoreView.LIST else StoreView.GRID) }) {
+            Icon(if (view == StoreView.GRID) Icons.AutoMirrored.Filled.ViewList else Icons.Filled.GridView,
+                stringResource(if (view == StoreView.GRID) R.string.view_list else R.string.view_grid))
+        }
+    }
+}
+
+@Composable
+private fun storeSortLabel(s: StoreSort) = stringResource(when (s) {
+    StoreSort.DEFAULT -> R.string.sort_default
+    StoreSort.NAME_AZ -> R.string.sort_az
+    StoreSort.NAME_ZA -> R.string.sort_za
+})
+
+private fun androidx.compose.foundation.lazy.LazyListScope.listSection(
+    title: Int, stores: List<StoreRecipe>, onOpen: (StoreRecipe) -> Unit,
+) {
+    if (stores.isEmpty()) return
+    item {
+        Text(stringResource(title), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
+    }
+    items(stores, key = { it.id }) { s ->
+        Row(Modifier.fillMaxWidth().clickable { onOpen(s) }.padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            StoreLogo(s, 44.dp); Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(s.displayName(), style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(s.homepage.substringAfter("://").removePrefix("www.").substringBefore('/'), style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            s.payLater.forEach { Spacer(Modifier.width(4.dp)); PayLaterMark(it, 16.dp) }
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
 }

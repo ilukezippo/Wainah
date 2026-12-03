@@ -102,80 +102,139 @@ import androidx.compose.material3.AssistChip
 import androidx.compose.material3.OutlinedButton
 import com.ilukezippo.wainah.app
 import com.ilukezippo.wainah.core.results.storeRows
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
+import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.runtime.saveable.rememberSaveable
 import kotlinx.coroutines.launch
 import java.math.BigDecimal
 
+/** Product results shown on the home screen under the search box, with the filters inline above them. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ResultsScreen(
-    vm: ResultsViewModel,
-    categories: List<Category>,
-    onBack: () -> Unit,
-    onOpen: (url: String, title: String) -> Unit,
-) {
+fun ProductResults(vm: ResultsViewModel, onOpen: (url: String, title: String) -> Unit, modifier: Modifier = Modifier) {
     val s by vm.state.collectAsState()
-    val categoryId by vm.category.collectAsState()
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
-    // "Pinned" follows the user's own scrolling only. LazyColumn keeps the first visible item in view when new
-    // results are inserted above it, which would otherwise look like the user scrolled away from the top.
+    // "Pinned" follows the user's own scrolling only: new results merge in while the user is at the top.
     var pinned by remember { mutableStateOf(true) }
     LaunchedEffect(list) {
         snapshotFlow { list.isScrollInProgress to (list.firstVisibleItemIndex == 0 && list.firstVisibleItemScrollOffset < 40) }
             .collect { (scrolling, top) -> if (scrolling) pinned = top }
     }
     LaunchedEffect(pinned) { vm.setAtTop(pinned) }
-    LaunchedEffect(s.visible) { if (pinned && s.visible.isNotEmpty()) list.requestScrollToItem(0) }
     var showStatus by remember { mutableStateOf(false) }
+    var filtersOpen by rememberSaveable { mutableStateOf(false) }
+    var storesOpen by rememberSaveable { mutableStateOf(false) }
+    var storeSearch by rememberSaveable { mutableStateOf("") }
+    var withResults by rememberSaveable { mutableStateOf(false) }
     val byId = remember(vm.stores) { vm.stores.associateBy { it.id } }
     val q = s.query
     val app = androidx.compose.ui.platform.LocalContext.current.app
     val settings by app.settings.flow.collectAsState(initial = com.ilukezippo.wainah.data.Settings())
     val savedUrls = remember(settings.saved) { settings.saved.map { it.url }.toSet() }
+    val allIds = remember(vm.stores) { vm.stores.map { it.id }.toSet() }
+    val selected = q.storeIds ?: allIds
+    fun setStores(ids: Set<String>) = vm.setQuery(q.copy(storeIds = if (ids.containsAll(allIds)) null else ids))
 
-    Scaffold(topBar = {
-        TopAppBar(
-            navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } },
-            title = { Text(vm.text, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-        )
-    }) { pad ->
-        Column(Modifier.padding(pad).fillMaxSize()) {
-            // progress
-            Column(Modifier.fillMaxWidth().clickable { showStatus = true }.padding(horizontal = 16.dp, vertical = 6.dp)) {
-                Text(
-                    if (s.finished) stringResource(R.string.search_done,
-                        pluralStringResource(R.plurals.results_count, s.visible.size, s.visible.size),
-                        pluralStringResource(R.plurals.stores_count, s.total, s.total))
-                    else stringResource(R.string.searching_progress, s.done, pluralStringResource(R.plurals.stores_count, s.total, s.total)),
-                    style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                if (!s.finished) LinearProgressIndicator(
-                    progress = { if (s.total == 0) 0f else s.done / s.total.toFloat() },
-                    modifier = Modifier.fillMaxWidth().padding(top = 6.dp).clip(RoundedCornerShape(4.dp)),
-                )
+    Box(modifier.fillMaxSize()) {
+        LazyColumn(state = list, contentPadding = PaddingValues(bottom = 16.dp)) {
+            item(key = "status") {
+                Column(Modifier.fillMaxWidth().clickable { showStatus = true }.padding(horizontal = 16.dp, vertical = 8.dp)) {
+                    Text(
+                        if (s.finished) stringResource(R.string.search_done,
+                            pluralStringResource(R.plurals.results_count, s.visible.size, s.visible.size),
+                            pluralStringResource(R.plurals.stores_count, s.total, s.total))
+                        else stringResource(R.string.searching_progress, s.done, pluralStringResource(R.plurals.stores_count, s.total, s.total)),
+                        style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    if (!s.finished) LinearProgressIndicator(
+                        progress = { if (s.total == 0) 0f else s.done / s.total.toFloat() },
+                        modifier = Modifier.fillMaxWidth().padding(top = 6.dp).clip(RoundedCornerShape(4.dp)),
+                    )
+                }
             }
-            FilterRow(q, categoryId, categories, vm.stores, s.statuses, onChange = vm::setQuery, onClearCategory = vm::clearCategory)
-            Box(Modifier.fillMaxSize()) {
-                when {
-                    s.visible.isEmpty() && !s.finished -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-                    s.visible.isEmpty() && s.allFailed -> Empty(Icons.Filled.ErrorOutline, stringResource(R.string.all_failed), null)
-                    s.visible.isEmpty() -> Empty(Icons.Filled.SearchOff, stringResource(R.string.no_results), stringResource(R.string.no_results_hint))
-                    else -> LazyColumn(state = list, contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                        items(s.visible, key = { it.result.storeId + "|" + it.result.url }) { r ->
-                            ResultCard(r, byId[r.result.storeId], saved = r.result.url in savedUrls,
-                                onToggleSave = { scope.launch { app.settings.toggleSaved(r.result.toSaved()) } }) { onOpen(r.result.url, r.result.name) }
+            item(key = "filters-bar") {
+                Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    val active = q.activeFilterCount()
+                    FilterChip(selected = filtersOpen || active > 0, onClick = { filtersOpen = !filtersOpen },
+                        leadingIcon = { Icon(Icons.Filled.Tune, null, Modifier.size(18.dp)) },
+                        label = { Text(stringResource(R.string.filters) + if (active > 0) " ($active)" else "") },
+                        trailingIcon = { Icon(if (filtersOpen) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, Modifier.size(18.dp)) })
+                    Spacer(Modifier.width(8.dp))
+                    Text(sortLabel(q.sort), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    if (active > 0) TextButton(onClick = { vm.setQuery(ResultsQuery(sort = q.sort)) }) { Text(stringResource(R.string.reset)) }
+                }
+            }
+            if (filtersOpen) {
+                item(key = "filters-panel") {
+                    FilterPanel(q, vm.stores, onChange = vm::setQuery)
+                }
+                item(key = "stores-head") {
+                    Row(Modifier.fillMaxWidth().clickable { storesOpen = !storesOpen }.padding(horizontal = 16.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(R.string.stores), style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                        Text("${selected.size} / ${allIds.size}", style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+                        Icon(if (storesOpen) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null)
+                    }
+                }
+                if (storesOpen) {
+                    item(key = "stores-tools") {
+                        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            OutlinedTextField(storeSearch, { storeSearch = it }, Modifier.fillMaxWidth(), singleLine = true,
+                                placeholder = { Text(stringResource(R.string.search_stores_hint)) },
+                                leadingIcon = { Icon(Icons.Filled.Search, null) },
+                                trailingIcon = { if (storeSearch.isNotEmpty()) IconButton(onClick = { storeSearch = "" }) { Icon(Icons.Filled.Close, stringResource(R.string.clear)) } },
+                                shape = RoundedCornerShape(28.dp))
+                            val shown = storeRows(vm.stores, s.statuses, storeSearch, withResults).map { it.store.id }
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                AssistChip(onClick = { setStores(selected + shown) }, label = { Text(stringResource(R.string.all)) },
+                                    leadingIcon = { Icon(Icons.Filled.DoneAll, null, Modifier.size(18.dp)) })
+                                AssistChip(onClick = { setStores(selected - shown.toSet()) }, label = { Text(stringResource(R.string.select_none)) },
+                                    leadingIcon = { Icon(Icons.Filled.RemoveDone, null, Modifier.size(18.dp)) })
+                                FilterChip(selected = withResults, onClick = { withResults = !withResults }, label = { Text(stringResource(R.string.with_results)) })
+                            }
+                        }
+                    }
+                    items(storeRows(vm.stores, s.statuses, storeSearch, withResults), key = { "st-" + it.store.id }) { row ->
+                        val st = row.store
+                        Row(Modifier.fillMaxWidth().clickable { setStores(if (st.id in selected) selected - st.id else selected + st.id) }.padding(horizontal = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically) {
+                            Checkbox(st.id in selected, { setStores(if (it) selected + st.id else selected - st.id) })
+                            StoreLogo(st, 28.dp); Spacer(Modifier.width(10.dp))
+                            Text(st.displayName(), Modifier.weight(1f))
+                            val n = row.count
+                            if (n != null) Text(if (n > 0) n.toString() else "–", style = MaterialTheme.typography.labelLarge,
+                                color = if (n > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.padding(end = 12.dp))
                         }
                     }
                 }
-                androidx.compose.animation.AnimatedVisibility(
-                    visible = s.pending > 0, modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp),
-                    enter = slideInVertically() + fadeIn(), exit = slideOutVertically() + fadeOut(),
-                ) {
-                    Button(onClick = { vm.showPending(); scope.launch { list.animateScrollToItem(0) } }, shape = RoundedCornerShape(50)) {
-                        Icon(Icons.Filled.ArrowUpward, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-                        Text(pluralStringResource(R.plurals.new_results, s.pending, s.pending))
+                item(key = "filters-end") { HorizontalDivider(Modifier.padding(vertical = 8.dp)) }
+            }
+            when {
+                s.visible.isEmpty() && !s.finished -> item(key = "loading") {
+                    Box(Modifier.fillMaxWidth().padding(48.dp), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
+                }
+                s.visible.isEmpty() && s.allFailed -> item(key = "failed") { Empty(Icons.Filled.ErrorOutline, stringResource(R.string.all_failed), null) }
+                s.visible.isEmpty() -> item(key = "none") { Empty(Icons.Filled.SearchOff, stringResource(R.string.no_results), stringResource(R.string.no_results_hint)) }
+                else -> items(s.visible, key = { it.result.storeId + "|" + it.result.url }) { r ->
+                    Box(Modifier.padding(horizontal = 12.dp, vertical = 5.dp)) {
+                        ResultCard(r, byId[r.result.storeId], saved = r.result.url in savedUrls,
+                            onToggleSave = { scope.launch { app.settings.toggleSaved(r.result.toSaved()) } }) { onOpen(r.result.url, r.result.name) }
                     }
                 }
+            }
+        }
+        androidx.compose.animation.AnimatedVisibility(
+            visible = s.pending > 0, modifier = Modifier.align(Alignment.TopCenter).padding(top = 8.dp),
+            enter = slideInVertically() + fadeIn(), exit = slideOutVertically() + fadeOut(),
+        ) {
+            Button(onClick = { vm.showPending(); scope.launch { list.animateScrollToItem(0) } }, shape = RoundedCornerShape(50)) {
+                Icon(Icons.Filled.ArrowUpward, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
+                Text(pluralStringResource(R.plurals.new_results, s.pending, s.pending))
             }
         }
     }
@@ -204,6 +263,57 @@ fun ResultsScreen(
     }
 }
 
+/** Filters other than stores, laid out inline: sort, show, pay later, price. */
+@Composable
+private fun FilterPanel(q: ResultsQuery, stores: List<StoreRecipe>, onChange: (ResultsQuery) -> Unit) {
+    val providers = remember(stores) { stores.flatMap { it.payLater }.distinct().sortedBy { payLaterName(it) } }
+    var min by remember { mutableStateOf(q.minKwd?.toPlainString().orEmpty()) }
+    var max by remember { mutableStateOf(q.maxKwd?.toPlainString().orEmpty()) }
+    LaunchedEffect(q.minKwd, q.maxKwd) {
+        if (min.toBigDecimalOrNull() != q.minKwd) min = q.minKwd?.toPlainString().orEmpty()
+        if (max.toBigDecimalOrNull() != q.maxKwd) max = q.maxKwd?.toPlainString().orEmpty()
+    }
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        PanelLabel(R.string.sort)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SortBy.entries.forEach { sb -> FilterChip(selected = q.sort == sb, onClick = { onChange(q.copy(sort = sb)) }, label = { Text(sortLabel(sb)) }) }
+        }
+        PanelLabel(R.string.show)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FilterChip(selected = q.inStockOnly, onClick = { onChange(q.copy(inStockOnly = !q.inStockOnly)) }, label = { Text(stringResource(R.string.in_stock_only)) })
+            FilterChip(selected = q.exactOnly, onClick = { onChange(q.copy(exactOnly = !q.exactOnly)) }, label = { Text(stringResource(R.string.exact_only)) })
+            FilterChip(selected = q.group == Group.LOCAL, onClick = { onChange(q.copy(group = if (q.group == Group.LOCAL) null else Group.LOCAL)) }, label = { Text(stringResource(R.string.local_only)) })
+            FilterChip(selected = q.group == Group.INTERNATIONAL, onClick = { onChange(q.copy(group = if (q.group == Group.INTERNATIONAL) null else Group.INTERNATIONAL)) }, label = { Text(stringResource(R.string.international_only)) })
+        }
+        if (providers.isNotEmpty()) {
+            PanelLabel(R.string.pay_later)
+            Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                providers.forEach { id ->
+                    FilterChip(selected = id in q.payLater, onClick = { onChange(q.copy(payLater = if (id in q.payLater) q.payLater - id else q.payLater + id)) },
+                        label = { PayLaterMark(id, 20.dp) })
+                }
+            }
+        }
+        PanelLabel(R.string.price_range)
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(min, { min = it; onChange(q.copy(minKwd = it.toBigDecimalOrNull())) }, Modifier.weight(1f),
+                label = { Text(stringResource(R.string.min_kwd)) }, singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+            OutlinedTextField(max, { max = it; onChange(q.copy(maxKwd = it.toBigDecimalOrNull())) }, Modifier.weight(1f),
+                label = { Text(stringResource(R.string.max_kwd)) }, singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+        }
+    }
+}
+
+@Composable
+private fun PanelLabel(res: Int) = Text(stringResource(res), style = MaterialTheme.typography.labelLarge,
+    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(top = 6.dp))
+
+/** Filters that differ from the defaults (sort is shown separately). */
+private fun ResultsQuery.activeFilterCount(): Int = listOf(inStockOnly, exactOnly, group != null, payLater.isNotEmpty(),
+    minKwd != null || maxKwd != null, storeIds != null).count { it }
+
 @Composable
 private fun StatusLabel(st: StoreStatus) {
     val c = MaterialTheme.colorScheme
@@ -224,150 +334,11 @@ private fun StatusLabel(st: StoreStatus) {
 
 @Composable
 private fun Empty(icon: androidx.compose.ui.graphics.vector.ImageVector, title: String, hint: String?) {
-    Column(Modifier.fillMaxSize().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 48.dp), horizontalAlignment = Alignment.CenterHorizontally) {
         Icon(icon, null, Modifier.size(56.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.height(12.dp))
         Text(title, style = MaterialTheme.typography.titleMedium)
         hint?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant) }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun FilterRow(
-    q: ResultsQuery, categoryId: String?, categories: List<Category>, stores: List<StoreRecipe>,
-    statuses: Map<String, StoreStatus>, onChange: (ResultsQuery) -> Unit, onClearCategory: () -> Unit,
-) {
-    var sortOpen by remember { mutableStateOf(false) }
-    var priceOpen by remember { mutableStateOf(false) }
-    var storesOpen by remember { mutableStateOf(false) }
-    var payOpen by remember { mutableStateOf(false) }
-    val providers = remember(stores) { stores.flatMap { it.payLater }.distinct().sortedBy { payLaterName(it) } }
-    Row(
-        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
-    ) {
-        categories.firstOrNull { it.id == categoryId }?.let { c ->
-            InputChip(selected = true, onClick = onClearCategory, label = { Text(c.displayName()) },
-                trailingIcon = { Icon(Icons.Filled.Close, stringResource(R.string.clear), Modifier.size(16.dp)) })
-        }
-        Box {
-            FilterChip(selected = q.sort != SortBy.RELEVANCE, onClick = { sortOpen = true },
-                label = { Text(sortLabel(q.sort)) }, leadingIcon = { Icon(Icons.Filled.Sort, null, Modifier.size(18.dp)) })
-            DropdownMenu(sortOpen, { sortOpen = false }) {
-                SortBy.entries.forEach { sb ->
-                    DropdownMenuItem(text = { Text(sortLabel(sb)) }, onClick = { onChange(q.copy(sort = sb)); sortOpen = false },
-                        trailingIcon = { if (sb == q.sort) Icon(Icons.Filled.Check, null) })
-                }
-            }
-        }
-        if (providers.isNotEmpty()) Box {
-            FilterChip(selected = q.payLater.isNotEmpty(), onClick = { payOpen = true },
-                label = {
-                    if (q.payLater.isEmpty()) Text(stringResource(R.string.pay_later))
-                    else Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) { q.payLater.sortedBy { payLaterName(it) }.forEach { PayLaterMark(it, 20.dp) } }
-                })
-            DropdownMenu(payOpen, { payOpen = false }) {
-                providers.forEach { id ->
-                    DropdownMenuItem(text = { PayLaterMark(id, 24.dp) },
-                        onClick = { onChange(q.copy(payLater = if (id in q.payLater) q.payLater - id else q.payLater + id)) },
-                        leadingIcon = { Checkbox(id in q.payLater, null) })
-                }
-                DropdownMenuItem(text = { Text(stringResource(R.string.clear)) }, onClick = { onChange(q.copy(payLater = emptySet())); payOpen = false })
-            }
-        }
-        FilterChip(selected = q.inStockOnly, onClick = { onChange(q.copy(inStockOnly = !q.inStockOnly)) }, label = { Text(stringResource(R.string.in_stock_only)) })
-        FilterChip(selected = q.group == Group.LOCAL, onClick = { onChange(q.copy(group = if (q.group == Group.LOCAL) null else Group.LOCAL)) }, label = { Text(stringResource(R.string.local_only)) })
-        FilterChip(selected = q.group == Group.INTERNATIONAL, onClick = { onChange(q.copy(group = if (q.group == Group.INTERNATIONAL) null else Group.INTERNATIONAL)) }, label = { Text(stringResource(R.string.international_only)) })
-        FilterChip(selected = q.minKwd != null || q.maxKwd != null, onClick = { priceOpen = true }, label = { Text(stringResource(R.string.price_range)) })
-        FilterChip(selected = q.storeIds != null, onClick = { storesOpen = true }, label = { Text(stringResource(R.string.stores)) })
-        FilterChip(selected = q.exactOnly, onClick = { onChange(q.copy(exactOnly = !q.exactOnly)) }, label = { Text(stringResource(R.string.exact_only)) })
-    }
-    if (priceOpen) {
-        var min by remember { mutableStateOf(q.minKwd?.toPlainString().orEmpty()) }
-        var max by remember { mutableStateOf(q.maxKwd?.toPlainString().orEmpty()) }
-        AlertDialog(onDismissRequest = { priceOpen = false }, title = { Text(stringResource(R.string.price_range)) },
-            text = { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                OutlinedTextField(min, { min = it }, label = { Text(stringResource(R.string.min_kwd)) }, singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
-                OutlinedTextField(max, { max = it }, label = { Text(stringResource(R.string.max_kwd)) }, singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
-            } },
-            confirmButton = { TextButton(onClick = {
-                onChange(q.copy(minKwd = min.toBigDecimalOrNull(), maxKwd = max.toBigDecimalOrNull())); priceOpen = false
-            }) { Text(stringResource(R.string.apply)) } },
-            dismissButton = { TextButton(onClick = { onChange(q.copy(minKwd = null, maxKwd = null)); priceOpen = false }) { Text(stringResource(R.string.clear)) } },
-        )
-    }
-    if (storesOpen) StoresSheet(stores, statuses, q.storeIds, onDismiss = { storesOpen = false }) { ids ->
-        onChange(q.copy(storeIds = ids)); storesOpen = false
-    }
-}
-
-/** Pick which stores' results to show: search, all/none, result counts, stores with results first. */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun StoresSheet(
-    stores: List<StoreRecipe>, statuses: Map<String, StoreStatus>, current: Set<String>?,
-    onDismiss: () -> Unit, onApply: (Set<String>?) -> Unit,
-) {
-    val allIds = remember(stores) { stores.map { it.id }.toSet() }
-    var sel by remember { mutableStateOf(current ?: allIds) }
-    var search by remember { mutableStateOf("") }
-    var withResults by remember { mutableStateOf(false) }
-    val rows = storeRows(stores, statuses, search, withResults)
-    val shown = rows.map { it.store.id }
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = androidx.compose.material3.rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-        Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.stores), style = MaterialTheme.typography.titleMedium)
-                    Text("${sel.size} / ${stores.size}", style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                Button(enabled = sel.isNotEmpty(), onClick = { onApply(if (sel.containsAll(allIds)) null else sel) }) {
-                    Text(stringResource(R.string.apply_count, sel.size))
-                }
-            }
-            OutlinedTextField(search, { search = it }, Modifier.fillMaxWidth(), singleLine = true,
-                placeholder = { Text(stringResource(R.string.search_stores_hint)) },
-                leadingIcon = { Icon(Icons.Filled.Search, null) },
-                trailingIcon = { if (search.isNotEmpty()) IconButton(onClick = { search = "" }) { Icon(Icons.Filled.Close, stringResource(R.string.clear)) } },
-                shape = RoundedCornerShape(28.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                AssistChip(onClick = { sel = sel + shown }, label = { Text(stringResource(R.string.all)) },
-                    leadingIcon = { Icon(Icons.Filled.DoneAll, null, Modifier.size(18.dp)) })
-                AssistChip(onClick = { sel = sel - shown.toSet() }, label = { Text(stringResource(R.string.select_none)) },
-                    leadingIcon = { Icon(Icons.Filled.RemoveDone, null, Modifier.size(18.dp)) })
-                FilterChip(selected = withResults, onClick = { withResults = !withResults }, label = { Text(stringResource(R.string.with_results)) })
-            }
-        }
-        LazyColumn(contentPadding = PaddingValues(bottom = 24.dp, top = 4.dp)) {
-            if (rows.isEmpty()) item {
-                Text(stringResource(R.string.no_stores), color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(16.dp))
-            }
-            for (g in listOf(Group.LOCAL, Group.INTERNATIONAL)) {
-                val part = rows.filter { it.store.group == g }
-                if (part.isEmpty()) continue
-                item(key = "h-" + g.name) {
-                    Text(stringResource(if (g == Group.LOCAL) R.string.local_stores else R.string.international_stores),
-                        style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(start = 16.dp, top = 10.dp, bottom = 2.dp))
-                }
-                items(part, key = { it.store.id }) { row ->
-                    val st = row.store
-                    Row(Modifier.fillMaxWidth().clickable { sel = if (st.id in sel) sel - st.id else sel + st.id }.padding(horizontal = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically) {
-                        Checkbox(st.id in sel, { sel = if (it) sel + st.id else sel - st.id })
-                        StoreLogo(st, 28.dp); Spacer(Modifier.width(10.dp))
-                        Text(st.displayName(), Modifier.weight(1f))
-                        val n = row.count
-                        if (n != null) Text(if (n > 0) n.toString() else "–", style = MaterialTheme.typography.labelLarge,
-                            color = if (n > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(end = 12.dp))
-                    }
-                }
-            }
-        }
     }
 }
 

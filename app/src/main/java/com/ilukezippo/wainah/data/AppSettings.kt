@@ -10,6 +10,8 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
 enum class ThemeMode { SYSTEM, DARK, LIGHT }
+enum class StoreView { GRID, LIST }
+enum class StoreSort { DEFAULT, NAME_AZ, NAME_ZA }
 
 data class Settings(
     val theme: ThemeMode = ThemeMode.SYSTEM,
@@ -17,6 +19,8 @@ data class Settings(
     val lastUpdateCheck: Long = 0,
     val history: List<String> = emptyList(),
     val saved: List<SavedItem> = emptyList(),
+    val storeView: StoreView = StoreView.GRID,
+    val storeSort: StoreSort = StoreSort.DEFAULT,
 )
 
 private val Context.store by preferencesDataStore("settings")
@@ -27,6 +31,8 @@ class AppSettings(private val context: Context) {
     private val kUpdate = longPreferencesKey("last_update_check")
     private val kHistory = stringPreferencesKey("history")
     private val kSaved = stringPreferencesKey("saved")
+    private val kView = stringPreferencesKey("store_view")
+    private val kSort = stringPreferencesKey("store_sort")
 
     val flow: Flow<Settings> = context.store.data.map { p ->
         Settings(
@@ -35,6 +41,8 @@ class AppSettings(private val context: Context) {
             lastUpdateCheck = p[kUpdate] ?: 0,
             history = p[kHistory].orEmpty().split('\n').filter { it.isNotBlank() },
             saved = decodeSaved(p[kSaved]),
+            storeView = runCatching { StoreView.valueOf(p[kView] ?: "GRID") }.getOrDefault(StoreView.GRID),
+            storeSort = runCatching { StoreSort.valueOf(p[kSort] ?: "DEFAULT") }.getOrDefault(StoreSort.DEFAULT),
         )
     }
 
@@ -55,5 +63,7 @@ class AppSettings(private val context: Context) {
     }
     suspend fun clearHistory() = context.store.edit { it.remove(kHistory) }
     suspend fun toggleSaved(item: SavedItem) = context.store.edit { it[kSaved] = encodeSaved(com.ilukezippo.wainah.data.toggleSaved(decodeSaved(it[kSaved]), item)) }
+    suspend fun setStoreView(v: StoreView) = context.store.edit { it[kView] = v.name }
+    suspend fun setStoreSort(v: StoreSort) = context.store.edit { it[kSort] = v.name }
     suspend fun setLastUpdateCheck(t: Long) = context.store.edit { it[kUpdate] = t }
 }

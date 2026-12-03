@@ -28,7 +28,6 @@
     <string name="pay_later">Pay later</string>
     <string name="min_kwd">Min (KWD)</string>
     <string name="max_kwd">Max (KWD)</string>
-    <string name="apply">Apply</string>
     <string name="clear">Clear</string>
     <string name="in_stock">In stock</string>
     <string name="out_of_stock">Out of stock</string>
@@ -38,7 +37,6 @@
     <string name="no_results_hint">Try fewer or different words, or remove filters.</string>
     <string name="all_failed">Couldn\'t reach the stores. Check your internet connection.</string>
     <string name="store_status">Store status</string>
-    <string name="status_searching">Searching…</string>
     <string name="status_none">No results</string>
     <string name="status_failed">Failed</string>
     <string name="status_blocked">Blocked — open in store</string>
@@ -69,7 +67,6 @@
     <string name="no_stores">No stores match</string>
     <string name="select_none">None</string>
     <string name="with_results">With results</string>
-    <string name="apply_count">Apply (%1$d)</string>
     <string name="recent_searches">Recent searches</string>
     <string name="saved">Saved</string>
     <string name="save">Save</string>
@@ -81,6 +78,14 @@
     <string name="retry_failed">Try failed stores again (%1$d)</string>
     <string name="saved_price">Price when saved</string>
     <string name="enabled_count">%1$d of %2$d on</string>
+    <string name="filters">Filters</string>
+    <string name="reset">Reset</string>
+    <string name="show">Show</string>
+    <string name="view_grid">Grid</string>
+    <string name="view_list">List</string>
+    <string name="sort_default">Default</string>
+    <string name="sort_az">Name A–Z</string>
+    <string name="sort_za">Name Z–A</string>
     <plurals name="results_count">
         <item quantity="one">%d result</item>
         <item quantity="other">%d results</item>

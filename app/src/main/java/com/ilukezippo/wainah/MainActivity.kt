@@ -26,7 +26,6 @@ import androidx.navigation.navArgument
 import com.ilukezippo.wainah.data.Settings
 import com.ilukezippo.wainah.ui.browser.StoreBrowserScreen
 import com.ilukezippo.wainah.ui.home.HomeScreen
-import com.ilukezippo.wainah.ui.results.ResultsScreen
 import com.ilukezippo.wainah.ui.results.ResultsViewModel
 import com.ilukezippo.wainah.ui.settings.SettingsScreen
 import com.ilukezippo.wainah.ui.theme.WainahTheme
@@ -74,27 +73,19 @@ private fun AppNav(app: WainahApp) {
         composable("home") {
             val settings by app.settings.flow.collectAsState(initial = Settings())
             val scope = androidx.compose.runtime.rememberCoroutineScope()
-            HomeScreen(stores, categories,
-                onSearch = { q, cat ->
-                    scope.launch { app.settings.addHistory(q) }
-                    nav.navigate("results?q=${Uri.encode(q)}&cat=${Uri.encode(cat ?: "")}")
-                },
+            val vm: ResultsViewModel = viewModel(factory = ResultsViewModel.Factory(app))
+            HomeScreen(stores, categories, vm,
+                onSearched = { q -> scope.launch { app.settings.addHistory(q) } },
                 onOpenStore = { s -> nav.navigate("browser?url=${Uri.encode(s.homepage)}&title=${Uri.encode(s.nameEn)}") },
+                onOpen = { url, title -> nav.navigate("browser?url=${Uri.encode(url)}&title=${Uri.encode(title)}") },
                 onSettings = { nav.navigate("settings") },
                 history = settings.history, savedCount = settings.saved.size,
                 onSaved = { nav.navigate("saved") },
                 onRemoveHistory = { h -> scope.launch { app.settings.removeHistory(h) } },
-                onClearHistory = { scope.launch { app.settings.clearHistory() } })
-        }
-        composable("results?q={q}&cat={cat}", arguments = listOf(
-            navArgument("q") { type = NavType.StringType; defaultValue = "" },
-            navArgument("cat") { type = NavType.StringType; defaultValue = "" },
-        )) { e ->
-            val q = e.arguments?.getString("q").orEmpty()
-            val cat = e.arguments?.getString("cat").orEmpty().ifBlank { null }
-            val vm: ResultsViewModel = viewModel(factory = ResultsViewModel.Factory(app, q, cat))
-            ResultsScreen(vm, categories, onBack = { nav.popBackStack() },
-                onOpen = { url, title -> nav.navigate("browser?url=${Uri.encode(url)}&title=${Uri.encode(title)}") })
+                onClearHistory = { scope.launch { app.settings.clearHistory() } },
+                view = settings.storeView, sort = settings.storeSort,
+                onView = { v -> scope.launch { app.settings.setStoreView(v) } },
+                onSort = { o -> scope.launch { app.settings.setStoreSort(o) } })
         }
         composable("browser?url={url}&title={title}", arguments = listOf(
             navArgument("url") { type = NavType.StringType; defaultValue = "" },
