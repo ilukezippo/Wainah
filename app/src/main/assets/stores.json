@@ -507,7 +507,10 @@
     "electronics",
     "home"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.taw9eel.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.taw9eel.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
   },
   {
    "id": "future",
@@ -905,7 +908,10 @@
    "categories": [
     "home"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.ikea.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.ikea.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
   },
   {
    "id": "homecentre",
@@ -1392,7 +1398,11 @@
     ],
     "linkPrefix": "https://burhanicaracc.com"
    },
-   "logo": "https://www.google.com/s2/favicons?domain=burhanicaracc.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=burhanicaracc.com&sz=128",
+   "payLater": [
+    "deema",
+    "tabby"
+   ]
   },
   {
    "id": "blando",
@@ -2199,7 +2209,11 @@
     ],
     "linkPrefix": "https://www.outdoor.com.kw"
    },
-   "logo": "https://www.google.com/s2/favicons?domain=www.outdoor.com.kw&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.outdoor.com.kw&sz=128",
+   "payLater": [
+    "taly",
+    "tabby"
+   ]
   },
   {
    "id": "gamespot",
@@ -2368,7 +2382,10 @@
    "categories": [
     "electronics"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=aabworld.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=aabworld.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
   },
   {
    "id": "gstore",
@@ -2397,7 +2414,10 @@
     "beauty",
     "fashion"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.boutiqaat.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.boutiqaat.com&sz=128",
+   "payLater": [
+    "tamara"
+   ]
   },
   {
    "id": "furdtk",
@@ -2411,6 +2431,62 @@
     "groceries"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=furdtk.com&sz=128"
+  },
+  {
+   "id": "gtex",
+   "nameEn": "GTEX",
+   "nameAr": "جي تكس",
+   "homepage": "https://gtex-kw.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "home",
+    "electronics"
+   ],
+   "searchUrl": "https://gtex-kw.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://gtex-kw.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=gtex-kw.com&sz=128"
+  },
+  {
+   "id": "dealatcity",
+   "nameEn": "Deal at City",
+   "nameAr": "ديل أت سيتي",
+   "homepage": "https://dealatcity.com/en",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://dealatcity.com/en/products?keyword={query}",
+   "categories": [
+    "marketplaces",
+    "electronics",
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=dealatcity.com&sz=128"
+  },
+  {
+   "id": "goldenyarmouk",
+   "nameEn": "Golden Yarmouk",
+   "nameAr": "اليرموك الذهبي",
+   "homepage": "https://goldenyarmouk.com/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://goldenyarmouk.com/search?q={query}",
+   "categories": [
+    "phones",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=goldenyarmouk.com&sz=128"
   },
   {
    "id": "ashya2",
@@ -2469,7 +2545,10 @@
     "marketplaces",
     "electronics"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.a.ubuy.com.kw&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=www.a.ubuy.com.kw&sz=128",
+   "payLater": [
+    "deema"
+   ]
   },
   {
    "id": "gccgamers",
