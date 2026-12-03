@@ -40,18 +40,12 @@ fun looksBlocked(body: String): Boolean {
 class HttpStoreFetcher(private val client: OkHttpClient) : StoreFetcher {
     override suspend fun fetch(recipe: StoreRecipe, query: String): List<ProductResult> = withContext(Dispatchers.IO) {
         val url = recipe.buildSearchUrl(query)
-        val builder = Request.Builder().url(url)
-            .header("User-Agent", MOBILE_UA)
-            .header("Accept-Language", "en-US,en;q=0.9,ar;q=0.8")
-            .header("Accept", if (recipe.method == Method.API) "application/json, */*" else "text/html,*/*")
-        recipe.headers.forEach { (k, v) -> builder.header(k, v) }
-        recipe.buildPostBody(query)?.let { body ->
-            val type = recipe.headers.entries.firstOrNull { it.key.equals("Content-Type", true) }?.value ?: "application/json"
-            builder.post(body.toRequestBody(type.toMediaType()))
-        }
-        val (finalUrl, code, body) = client.newCall(builder.build()).await().use { r ->
-            Triple(r.request.url.toString(), r.code, r.body?.string().orEmpty())
-        }
+        val first = call(recipe, query, url)
+        // Shopify stores whose main language is Arabic reject predictive search ("Unsupported buyer locale");
+        // the English storefront path works.
+        val (finalUrl, code, body) = if (first.second == 417 && "Unsupported buyer locale" in first.third &&
+            SHOPIFY_SUGGEST in url && "/en$SHOPIFY_SUGGEST" !in url
+        ) call(recipe, query, url.replaceFirst(SHOPIFY_SUGGEST, "/en$SHOPIFY_SUGGEST")) else first
         if (code == 403 || code == 429 || code == 503) throw BlockedException("HTTP $code")
         if (code !in 200..299) throw IOException("HTTP $code")
         val items = when (recipe.method) {
@@ -61,6 +55,23 @@ class HttpStoreFetcher(private val client: OkHttpClient) : StoreFetcher {
         if (items.isEmpty() && looksBlocked(body)) throw BlockedException("bot check")
         items
     }
+
+    private suspend fun call(recipe: StoreRecipe, query: String, url: String): Triple<String, Int, String> {
+        val builder = Request.Builder().url(url)
+            .header("User-Agent", MOBILE_UA)
+            .header("Accept-Language", "en-US,en;q=0.9,ar;q=0.8")
+            .header("Accept", if (recipe.method == Method.API) "application/json, */*" else "text/html,*/*")
+        recipe.headers.forEach { (k, v) -> builder.header(k, v) }
+        recipe.buildPostBody(query)?.let { body ->
+            val type = recipe.headers.entries.firstOrNull { it.key.equals("Content-Type", true) }?.value ?: "application/json"
+            builder.post(body.toRequestBody(type.toMediaType()))
+        }
+        return client.newCall(builder.build()).await().use { r ->
+            Triple(r.request.url.toString(), r.code, r.body?.string().orEmpty())
+        }
+    }
+
+    private companion object { const val SHOPIFY_SUGGEST = "/search/suggest.json" }
 }
 
 suspend fun Call.await(): Response = suspendCancellableCoroutine { cont ->
@@ -71,10 +82,11 @@ suspend fun Call.await(): Response = suspendCancellableCoroutine { cont ->
     })
 }
 
-/** Tries [primary] (fast HTTP); if it finds nothing or is blocked, tries [secondary] (hidden browser). */
+/** Tries [primary] (fast HTTP); if it finds nothing, is blocked or errors, tries [secondary] (hidden browser). */
 class FallbackFetcher(private val primary: StoreFetcher, private val secondary: StoreFetcher) : StoreFetcher {
     override suspend fun fetch(recipe: StoreRecipe, query: String): List<ProductResult> {
-        val first = try { primary.fetch(recipe, query) } catch (e: BlockedException) { emptyList() }
+        // Blocked, HTTP errors and dropped connections all get a second chance in the hidden browser.
+        val first = try { primary.fetch(recipe, query) } catch (e: IOException) { emptyList() }
         return first.ifEmpty { secondary.fetch(recipe, query) }
     }
 }

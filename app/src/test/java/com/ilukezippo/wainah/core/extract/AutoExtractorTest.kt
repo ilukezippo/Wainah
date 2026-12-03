@@ -218,6 +218,17 @@ class AutoExtractorTest {
 }
 
 class JsonExtractorExtrasTest {
+    @Test fun quantityAboveZeroMeansInStock() {
+        // And More: {"quantity": 15} / {"quantity": 0}
+        val r = StoreRecipe("am", "A", "A", "", "https://andmoree.com/", Group.LOCAL, method = Method.API,
+            fields = com.ilukezippo.wainah.core.recipe.FieldMap(items = "results", name = "name", price = "regular_price",
+                link = "url", inStock = "quantity", inStockTrue = listOf(">0")))
+        val body = """{"results":[{"name":"Oud A","regular_price":12,"url":"https://andmoree.com/a","quantity":15},
+            {"name":"Oud B","regular_price":9,"url":"https://andmoree.com/b","quantity":0},
+            {"name":"Oud C","regular_price":9,"url":"https://andmoree.com/c","quantity":-2}]}"""
+        assertEquals(listOf(StockStatus.IN_STOCK, StockStatus.OUT_OF_STOCK, StockStatus.OUT_OF_STOCK),
+            JsonExtractor.extract(body, r).map { it.stock })
+    }
     @Test fun wooCommerceMinorUnits() {
         // Shape from souq-kw.com /wp-json/wc/store/v1/products (prices in thousandths of a KD).
         val r = StoreRecipe("souq", "S", "S", "", "https://souq-kw.com/", Group.LOCAL, method = Method.API,

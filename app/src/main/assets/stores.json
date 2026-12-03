@@ -215,7 +215,7 @@
    "homepage": "https://www.trikart.com/kwt_en/",
    "group": "LOCAL",
    "method": "WEBVIEW",
-   "searchUrl": "https://www.trikart.com/kwt_en/catalogsearch/result/?q={query}",
+   "searchUrl": "https://www.trikart.com/kwt_en/search-page?query={query}",
    "categories": [
     "electronics",
     "phones"
@@ -615,6 +615,7 @@
     "phones",
     "gaming"
    ],
+   "warmUp": true,
    "logo": "https://www.google.com/s2/favicons?domain=itcityonlinestore.com&sz=128"
   },
   {
@@ -1353,7 +1354,7 @@
     "electronics",
     "phones"
    ],
-   "searchUrl": "https://newtechq8.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "searchUrl": "https://newtechq8.com/en/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
     "items": "resources.results.products",
     "name": "title",
@@ -1436,25 +1437,12 @@
    "nameAr": "متجر تبارك",
    "homepage": "https://tbarkstore.com/",
    "group": "LOCAL",
-   "method": "API",
+   "method": "HTML",
+   "searchUrl": "https://tbarkstore.com/search?q={query}&type=product",
    "categories": [
     "home",
     "beauty"
    ],
-   "searchUrl": "https://tbarkstore.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
-   "fields": {
-    "items": "resources.results.products",
-    "name": "title",
-    "price": "price",
-    "oldPrice": "compare_at_price_max",
-    "image": "image",
-    "link": "url",
-    "inStock": "available",
-    "inStockTrue": [
-     "true"
-    ],
-    "linkPrefix": "https://tbarkstore.com"
-   },
    "logo": "https://www.google.com/s2/favicons?domain=tbarkstore.com&sz=128"
   },
   {
@@ -1592,7 +1580,7 @@
    "categories": [
     "beauty"
    ],
-   "searchUrl": "https://tripleoud.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "searchUrl": "https://tripleoud.com/en/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
     "items": "resources.results.products",
     "name": "title",
@@ -1774,7 +1762,7 @@
    "categories": [
     "home"
    ],
-   "searchUrl": "https://alfouzshop.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "searchUrl": "https://alfouzshop.com/en/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
     "items": "resources.results.products",
     "name": "title",
@@ -2180,6 +2168,10 @@
     "price": "regular_price",
     "image": "img",
     "link": "url",
+    "inStock": "quantity",
+    "inStockTrue": [
+     ">0"
+    ],
     "imagePrefix": "https://andmoree.com/assets/images/products/min/small_"
    },
    "logo": "https://www.google.com/s2/favicons?domain=andmoree.com&sz=128"
@@ -2500,7 +2492,7 @@
     "marketplaces",
     "home"
    ],
-   "searchUrl": "https://www.ashya2stores.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "searchUrl": "https://www.ashya2stores.com/en/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
     "items": "resources.results.products",
     "name": "title",

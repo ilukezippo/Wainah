@@ -28,14 +28,14 @@ class WebViewFetcher(private val context: Context, private val settleMs: Long = 
 
     override suspend fun fetch(recipe: StoreRecipe, query: String): List<ProductResult> = gate.withPermit {
         val url = recipe.buildSearchUrl(query)
-        val html = withContext(Dispatchers.Main) { render(url, recipe.scroll) }
+        val html = withContext(Dispatchers.Main) { render(url, recipe.scroll, recipe.homepage.takeIf { recipe.warmUp }) }
         val items = withContext(Dispatchers.Default) { HtmlExtractor.extract(html, url, recipe) }
         if (items.isEmpty() && looksBlocked(html)) throw BlockedException("bot check")
         items
     }
 
     @SuppressLint("SetJavaScriptEnabled")
-    private suspend fun render(url: String, scroll: Boolean = false): String = suspendCancellableCoroutine { cont ->
+    private suspend fun render(url: String, scroll: Boolean = false, warmUrl: String? = null): String = suspendCancellableCoroutine { cont ->
         val web = WebView(context.applicationContext)
         val handler = Handler(Looper.getMainLooper())
         var finished = false
@@ -60,7 +60,9 @@ class WebViewFetcher(private val context: Context, private val settleMs: Long = 
             blockNetworkImage = true
         }
         web.webViewClient = object : WebViewClient() {
+            var warming = warmUrl != null
             override fun onPageFinished(view: WebView, u: String) {
+                if (warming) { warming = false; view.loadUrl(url); return }
                 handler.removeCallbacksAndMessages(null)
                 if (scroll) view.evaluateJavascript(SCROLL_JS, null)
                 handler.postDelayed({
@@ -72,7 +74,7 @@ class WebViewFetcher(private val context: Context, private val settleMs: Long = 
             }
         }
         cont.invokeOnCancellation { handler.post { if (!finished) { finished = true; web.stopLoading(); web.destroy() } } }
-        web.loadUrl(url)
+        web.loadUrl(warmUrl ?: url)
     }
 
     private companion object {

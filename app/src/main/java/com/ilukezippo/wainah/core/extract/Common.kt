@@ -18,6 +18,8 @@ internal fun stockOf(value: String?, inStockField: String?, trueValues: List<Str
     if (inStockField == null) return StockStatus.UNKNOWN
     val v = value?.trim()?.lowercase() ?: return StockStatus.UNKNOWN
     if (v.isEmpty()) return StockStatus.UNKNOWN
+    // ">0": the field is a stock quantity.
+    if (">0" in trueValues) v.toBigDecimalOrNull()?.let { return if (it.signum() > 0) StockStatus.IN_STOCK else StockStatus.OUT_OF_STOCK }
     val match = trueValues.any { t -> val tl = t.lowercase(); v == tl || v.startsWith(tl) }
     return if (match) StockStatus.IN_STOCK else StockStatus.OUT_OF_STOCK
 }

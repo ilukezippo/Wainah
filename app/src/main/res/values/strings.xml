@@ -12,9 +12,8 @@
     <string name="reload">Reload</string>
     <string name="share">Share</string>
     <string name="open_in_browser">Open in Chrome</string>
-    <string name="searching_progress">Searching… %1$d of %2$d stores</string>
-    <string name="search_done">%1$d results from %2$d stores</string>
-    <string name="new_results">+%1$d new results</string>
+    <string name="searching_progress">Searching… %1$d of %2$s</string>
+    <string name="search_done">%1$s from %2$s</string>
     <string name="sort">Sort</string>
     <string name="sort_relevance">Best match</string>
     <string name="sort_price_asc">Price: low to high</string>
@@ -40,7 +39,6 @@
     <string name="all_failed">Couldn\'t reach the stores. Check your internet connection.</string>
     <string name="store_status">Store status</string>
     <string name="status_searching">Searching…</string>
-    <string name="status_done">%1$d results</string>
     <string name="status_none">No results</string>
     <string name="status_failed">Failed</string>
     <string name="status_blocked">Blocked — open in store</string>
@@ -69,4 +67,16 @@
     <string name="mode_stores">Stores</string>
     <string name="search_stores_hint">Find a store…</string>
     <string name="no_stores">No stores match</string>
+    <plurals name="results_count">
+        <item quantity="one">%d result</item>
+        <item quantity="other">%d results</item>
+    </plurals>
+    <plurals name="stores_count">
+        <item quantity="one">%d store</item>
+        <item quantity="other">%d stores</item>
+    </plurals>
+    <plurals name="new_results">
+        <item quantity="one">+%d new result</item>
+        <item quantity="other">+%d new results</item>
+    </plurals>
 </resources>

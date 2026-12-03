@@ -50,6 +50,8 @@ data class StoreRecipe(
     val payLater: List<String> = emptyList(),
     /** WEBVIEW only: scroll through the page before reading it, for sites that draw cards only as they come into view. */
     val scroll: Boolean = false,
+    /** WEBVIEW only: open the homepage first (sites whose search page errors without the session the homepage sets). */
+    val warmUp: Boolean = false,
 )
 
 @Serializable

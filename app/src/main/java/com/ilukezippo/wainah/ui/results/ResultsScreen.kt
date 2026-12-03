@@ -68,6 +68,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
@@ -126,8 +127,10 @@ fun ResultsScreen(
             // progress
             Column(Modifier.fillMaxWidth().clickable { showStatus = true }.padding(horizontal = 16.dp, vertical = 6.dp)) {
                 Text(
-                    if (s.finished) stringResource(R.string.search_done, s.totalResults, s.total)
-                    else stringResource(R.string.searching_progress, s.done, s.total),
+                    if (s.finished) stringResource(R.string.search_done,
+                        pluralStringResource(R.plurals.results_count, s.visible.size, s.visible.size),
+                        pluralStringResource(R.plurals.stores_count, s.total, s.total))
+                    else stringResource(R.string.searching_progress, s.done, pluralStringResource(R.plurals.stores_count, s.total, s.total)),
                     style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 if (!s.finished) LinearProgressIndicator(
@@ -153,7 +156,7 @@ fun ResultsScreen(
                 ) {
                     Button(onClick = { vm.showPending(); scope.launch { list.animateScrollToItem(0) } }, shape = RoundedCornerShape(50)) {
                         Icon(Icons.Filled.ArrowUpward, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
-                        Text(stringResource(R.string.new_results, s.pending))
+                        Text(pluralStringResource(R.plurals.new_results, s.pending, s.pending))
                     }
                 }
             }
@@ -186,7 +189,7 @@ private fun StatusLabel(st: StoreStatus) {
         StoreStatus.Searching -> CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp)
         is StoreStatus.Done -> if (st.count > 0) Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(Icons.Filled.Check, null, tint = c.primary, modifier = Modifier.size(18.dp)); Spacer(Modifier.width(4.dp))
-            Text(stringResource(R.string.status_done, st.count), color = c.primary)
+            Text(pluralStringResource(R.plurals.results_count, st.count, st.count), color = c.primary)
         } else Text(stringResource(R.string.status_none), color = c.onSurfaceVariant)
         is StoreStatus.Failed -> Text("⚠ " + stringResource(R.string.status_failed), color = c.tertiary)
         StoreStatus.Blocked -> Text(stringResource(R.string.status_blocked) + " ↗", color = c.tertiary)

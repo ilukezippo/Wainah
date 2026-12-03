@@ -23,7 +23,22 @@ data class ResultsQuery(
     val payLater: Set<String> = emptySet(),
 )
 
-data class RankedResult(val result: ProductResult, val kwd: Converted?, val relevance: Double)
+/** [comparable] is false when the name is written in a different script from the query (e.g. Arabic query,
+ *  English-only name): its relevance can't be judged, so the weak-match cut must not drop it. */
+data class RankedResult(val result: ProductResult, val kwd: Converted?, val relevance: Double, val comparable: Boolean = true)
+
+private fun hasArabic(s: String) = s.any { it in '\u0600'..'\u06FF' }
+private fun hasLatin(s: String) = s.any { it in 'a'..'z' || it in 'A'..'Z' }
+
+/** True unless the query uses only one script and the name contains none of it. */
+private fun sameScript(query: String, name: String): Boolean {
+    val ar = hasArabic(query); val la = hasLatin(query)
+    return when {
+        ar && !la -> hasArabic(name)
+        la && !ar -> hasLatin(name)
+        else -> true
+    }
+}
 
 private val tashkeel = Regex("[\\u064B-\\u0652\\u0640]")
 private val splitter = Regex("[^\\p{L}\\p{N}]+")
@@ -42,7 +57,7 @@ fun rank(query: String, r: ProductResult, conv: CurrencyConverter): RankedResult
     val hits = q.count { t -> t in nameTokens || (t.length >= 3 && joined.contains(t)) }
     val relevance = if (q.isEmpty()) 1.0 else hits.toDouble() / q.size
     val kwd = r.price?.let { conv.toKwd(it, r.currency) }
-    return RankedResult(r, kwd, relevance)
+    return RankedResult(r, kwd, relevance, sameScript(query, r.name))
 }
 
 private val priceAsc = Comparator<RankedResult> { a, b ->
@@ -68,8 +83,9 @@ fun List<RankedResult>.applyQuery(q: ResultsQuery, recipes: Map<String, StoreRec
     }
     // Stores often return "popular" or loosely related items for unmatched searches; keep only decent matches
     // in every sort. If nothing matches well (e.g. English query vs Arabic-only names), keep everything.
-    val best = filtered.maxOfOrNull { it.relevance } ?: 0.0
-    val relevant = if (best == 0.0) filtered else filtered.filter { it.relevance >= minOf(0.6, best) }
+    // Names in another script than the query can't be judged, so they are kept (and sort after real matches).
+    val best = filtered.filter { it.comparable }.maxOfOrNull { it.relevance } ?: 0.0
+    val relevant = if (best == 0.0) filtered else filtered.filter { !it.comparable || it.relevance >= minOf(0.6, best) }
     val cmp: Comparator<RankedResult> = when (q.sort) {
         SortBy.RELEVANCE -> compareByDescending<RankedResult> { it.relevance }.then(priceAsc)
         SortBy.PRICE_ASC -> priceAsc

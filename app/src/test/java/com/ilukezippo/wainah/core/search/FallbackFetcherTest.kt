@@ -22,4 +22,8 @@ class FallbackFetcherTest {
     @Test fun fallsBackWhenBlocked() = runTest {
         assertEquals(hit, FallbackFetcher(FakeFetcher { throw BlockedException("403") }, FakeFetcher { hit }).fetch(r, "q"))
     }
+    @Test fun fallsBackWhenFastFetchErrors() = runTest {
+        // e.g. HTTP 404/500 or a connection reset on the raw page: the hidden browser may still get it.
+        assertEquals(hit, FallbackFetcher(FakeFetcher { throw java.io.IOException("HTTP 500") }, FakeFetcher { hit }).fetch(r, "q"))
+    }
 }

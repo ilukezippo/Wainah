@@ -106,6 +106,20 @@ class ResultsQueryTest {
         assertEquals(listOf("Z Fold 8 Screen Protector"), out.map { it.result.name })
     }
 
+    @Test fun arabicQueryKeepsEnglishNamedResults() {
+        // ايفون matches Arabic names; Xcite/Blink name everything in English and must not disappear.
+        val out = ranked("ايفون", pr("ايفون 17 برو", "300"), pr("Apple iPhone 17 Pro", "290", store = "noon"),
+            pr("كفر ايفون", "2"), pr("حليب نيدو", "3"))
+            .applyQuery(ResultsQuery(sort = SortBy.PRICE_ASC), recipes)
+        assertEquals(listOf("كفر ايفون", "Apple iPhone 17 Pro", "ايفون 17 برو"), out.map { it.result.name })
+    }
+
+    @Test fun englishQueryKeepsArabicNamedResultsButBestMatchesFirst() {
+        val out = ranked("fridge", pr("Samsung Fridge 500L", "200"), pr("ثلاجة ال جي", "90"), pr("Burger Buns", "1"))
+            .applyQuery(ResultsQuery(sort = SortBy.RELEVANCE), recipes)
+        assertEquals(listOf("Samsung Fridge 500L", "ثلاجة ال جي"), out.map { it.result.name })
+    }
+
     @Test fun storeSortByName() {
         val out = ranked("tv", pr("tv a", "1"), pr("tv b", "1", store = "noon"))
             .applyQuery(ResultsQuery(sort = SortBy.STORE), recipes)

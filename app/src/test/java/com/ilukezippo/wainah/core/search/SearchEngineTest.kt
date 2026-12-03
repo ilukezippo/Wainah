@@ -121,6 +121,21 @@ class HttpStoreFetcherTest {
         s.shutdown()
     }
 
+    @Test fun shopifyUnsupportedLocaleRetriesUnderEn() = runTest {
+        // Shopify stores whose main language is Arabic answer 417 "Unsupported buyer locale"; /en/ works.
+        val s = MockWebServer()
+        s.enqueue(MockResponse().setResponseCode(417).setBody("""{"status":417,"message":"Expectation Failed","description":"Unsupported buyer locale"}"""))
+        s.enqueue(MockResponse().setBody("""{"resources":{"results":{"products":[{"title":"Oud","price":"9.000","url":"/en/products/oud","available":true}]}}}"""))
+        val r = StoreRecipe("sh", "sh", "sh", "", s.url("/").toString(), Group.LOCAL, method = Method.API,
+            searchUrl = s.url("/").toString() + "search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+            fields = FieldMap("resources.results.products", "title", "price", link = "url", linkPrefix = s.url("/").toString().trimEnd('/')))
+        val out = HttpStoreFetcher(OkHttpClient()).fetch(r, "oud")
+        assertEquals("Oud", out.single().name)
+        s.takeRequest()
+        assertTrue(s.takeRequest().path!!.startsWith("/en/search/suggest.json?q=oud"))
+        s.shutdown()
+    }
+
     @Test fun bigPageExtractsQuickly() {
         val cards = (1..400).joinToString("") { """<div class="c"><a href="/p/$it"><img src="/i/$it.jpg"></a><h3>Item $it</h3><div><div><span>KWD</span><b>$it.500</b></div></div></div>""" }
         val filler = (1..3000).joinToString("") { "<div><div><div><span>text $it</span></div></div></div>" }
