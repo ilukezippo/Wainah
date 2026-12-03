@@ -125,6 +125,22 @@ class ResultsQueryTest {
         assertEquals(listOf("ايفون", "17"), tokens("ايفون ۱۷"))
     }
 
+    @Test fun hideAccessoriesDropsCasesCablesAndProtectors() {
+        val out = ranked("iphone 17", pr("Apple iPhone 17 256GB", "300"), pr("iPhone 17 Silicone Case", "9"),
+            pr("كفر ايفون 17", "3"), pr("USB-C to Lightning Cable for iPhone", "4"), pr("iPhone 17 Screen Protector Glass", "2"),
+            pr("لاصقة حماية ايفون 17", "1"))
+            .applyQuery(ResultsQuery(sort = SortBy.PRICE_ASC, hideAccessories = true), recipes)
+        assertEquals(listOf("Apple iPhone 17 256GB"), out.map { it.result.name })
+    }
+
+    @Test fun hideAccessoriesKeepsThemWhenYouSearchForOne() {
+        val out = ranked("iphone 17 case", pr("iPhone 17 Silicone Case", "9"), pr("Apple iPhone 17 256GB", "300"))
+            .applyQuery(ResultsQuery(sort = SortBy.PRICE_ASC, hideAccessories = true), recipes)
+        assertEquals(listOf("iPhone 17 Silicone Case", "Apple iPhone 17 256GB"), out.map { it.result.name })
+        val ar = ranked("شاحن", pr("شاحن انكر 20 واط", "4")).applyQuery(ResultsQuery(hideAccessories = true), recipes)
+        assertEquals(1, ar.size)
+    }
+
     @Test fun storeSortByName() {
         val out = ranked("tv", pr("tv a", "1"), pr("tv b", "1", store = "noon"))
             .applyQuery(ResultsQuery(sort = SortBy.STORE), recipes)

@@ -39,9 +39,14 @@ class WainahApp : Application(), coil.ImageLoaderFactory {
     private val _recipesVersion = MutableStateFlow(0)
     /** Bumps whenever the store list changes, so screens re-read it. */
     val recipesVersion: StateFlow<Int> = _recipesVersion
+    /** Text or a link shared to the app, waiting to be searched. */
+    val sharedText = MutableStateFlow<String?>(null)
+    /** A product page to open (from a price-alert notification): url to title. */
+    val openRequest = MutableStateFlow<Pair<String, String>?>(null)
 
     override fun onCreate() {
         super.onCreate()
+        com.ilukezippo.wainah.alerts.PriceWatchWorker.schedule(this)
         http = OkHttpClient.Builder()
             .connectTimeout(10, TimeUnit.SECONDS).readTimeout(15, TimeUnit.SECONDS)
             .followRedirects(true).build()

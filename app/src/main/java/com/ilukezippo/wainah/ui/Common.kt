@@ -52,3 +52,16 @@ private fun Letter(store: StoreRecipe, size: Dp) {
             color = MaterialTheme.colorScheme.primary)
     }
 }
+
+
+/** Returns a function that asks for the notification permission (Android 13+) if it isn't granted yet. */
+@androidx.compose.runtime.Composable
+fun rememberNotificationPermission(): () -> Unit {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val launcher = androidx.activity.compose.rememberLauncherForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { }
+    return {
+        if (!com.ilukezippo.wainah.alerts.PriceWatchWorker.canNotify(context) && android.os.Build.VERSION.SDK_INT >= 33)
+            launcher.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+    }
+}

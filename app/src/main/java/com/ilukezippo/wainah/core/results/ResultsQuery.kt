@@ -21,11 +21,28 @@ data class ResultsQuery(
     val exactOnly: Boolean = false,
     /** Keep stores offering any of these pay-later services; empty = no filter. */
     val payLater: Set<String> = emptySet(),
+    /** Hide cases, cables, chargers, screen protectors… unless the search itself is for one. */
+    val hideAccessories: Boolean = false,
+    /** Show one card per product sold by several stores. */
+    val groupSame: Boolean = false,
 )
 
 /** [comparable] is false when the name is written in a different script from the query (e.g. Arabic query,
  *  English-only name): its relevance can't be judged, so the weak-match cut must not drop it. */
-data class RankedResult(val result: ProductResult, val kwd: Converted?, val relevance: Double, val comparable: Boolean = true)
+data class RankedResult(val result: ProductResult, val kwd: Converted?, val relevance: Double, val comparable: Boolean = true,
+                        /** An accessory (case, cable…) while the search was not for accessories. */
+                        val accessory: Boolean = false)
+
+private val ACCESSORY_WORDS by lazy { listOf(
+    "case", "cases", "cover", "covers", "cable", "cables", "charger", "chargers", "adapter", "adaptor", "protector",
+    "protectors", "tempered", "glass", "strap", "straps", "band", "bands", "holder", "mount", "skin", "skins", "pouch",
+    "sleeve", "film", "sticker", "keychain", "lanyard", "stylus", "dock", "cradle",
+    "كفر", "كفرات", "جراب", "جرابات", "غطاء", "شاحن", "شواحن", "كيبل", "كابل", "سلك", "حمايه", "لاصقه", "لاصق",
+    "حامل", "سوار", "حزام", "محول", "قلم",
+).map { normalize(it) }.toSet() }
+
+private fun isAccessoryName(query: List<String>, name: List<String>): Boolean =
+    query.none { it in ACCESSORY_WORDS } && name.any { it in ACCESSORY_WORDS }
 
 private fun hasArabic(s: String) = s.any { it in '\u0600'..'\u06FF' }
 private fun hasLatin(s: String) = s.any { it in 'a'..'z' || it in 'A'..'Z' }
@@ -62,7 +79,7 @@ fun rank(query: String, r: ProductResult, conv: CurrencyConverter): RankedResult
     val hits = q.count { t -> t in nameTokens || (t.length >= 3 && joined.contains(t)) }
     val relevance = if (q.isEmpty()) 1.0 else hits.toDouble() / q.size
     val kwd = r.price?.let { conv.toKwd(it, r.currency) }
-    return RankedResult(r, kwd, relevance, sameScript(query, r.name))
+    return RankedResult(r, kwd, relevance, sameScript(query, r.name), isAccessoryName(q, nameTokens.toList()))
 }
 
 private val priceAsc = Comparator<RankedResult> { a, b ->
@@ -84,7 +101,8 @@ fun List<RankedResult>.applyQuery(q: ResultsQuery, recipes: Map<String, StoreRec
             (!q.exactOnly || r.relevance >= 1.0) &&
             (q.payLater.isEmpty() || recipes[r.result.storeId]?.payLater.orEmpty().any { it in q.payLater }) &&
             (q.minKwd == null || (r.kwd != null && r.kwd.kwd >= q.minKwd)) &&
-            (q.maxKwd == null || (r.kwd != null && r.kwd.kwd <= q.maxKwd))
+            (q.maxKwd == null || (r.kwd != null && r.kwd.kwd <= q.maxKwd)) &&
+            (!q.hideAccessories || !r.accessory)
     }
     // Stores often return "popular" or loosely related items for unmatched searches; keep only decent matches
     // in every sort. If nothing matches well (e.g. English query vs Arabic-only names), keep everything.

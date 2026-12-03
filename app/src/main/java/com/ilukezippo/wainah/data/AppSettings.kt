@@ -21,6 +21,8 @@ data class Settings(
     val saved: List<SavedItem> = emptyList(),
     val storeView: StoreView = StoreView.GRID,
     val storeSort: StoreSort = StoreSort.DEFAULT,
+    val pinnedStores: Set<String> = emptySet(),
+    val priceAlerts: Boolean = true,
 )
 
 private val Context.store by preferencesDataStore("settings")
@@ -33,6 +35,8 @@ class AppSettings(private val context: Context) {
     private val kSaved = stringPreferencesKey("saved")
     private val kView = stringPreferencesKey("store_view")
     private val kSort = stringPreferencesKey("store_sort")
+    private val kPinned = stringSetPreferencesKey("pinned_stores")
+    private val kAlerts = androidx.datastore.preferences.core.booleanPreferencesKey("price_alerts")
 
     val flow: Flow<Settings> = context.store.data.map { p ->
         Settings(
@@ -43,6 +47,8 @@ class AppSettings(private val context: Context) {
             saved = decodeSaved(p[kSaved]),
             storeView = runCatching { StoreView.valueOf(p[kView] ?: "GRID") }.getOrDefault(StoreView.GRID),
             storeSort = runCatching { StoreSort.valueOf(p[kSort] ?: "DEFAULT") }.getOrDefault(StoreSort.DEFAULT),
+            pinnedStores = p[kPinned].orEmpty(),
+            priceAlerts = p[kAlerts] ?: true,
         )
     }
 
@@ -65,5 +71,11 @@ class AppSettings(private val context: Context) {
     suspend fun toggleSaved(item: SavedItem) = context.store.edit { it[kSaved] = encodeSaved(com.ilukezippo.wainah.data.toggleSaved(decodeSaved(it[kSaved]), item)) }
     suspend fun setStoreView(v: StoreView) = context.store.edit { it[kView] = v.name }
     suspend fun setStoreSort(v: StoreSort) = context.store.edit { it[kSort] = v.name }
+    suspend fun togglePinned(id: String) = context.store.edit {
+        val cur = it[kPinned].orEmpty(); it[kPinned] = if (id in cur) cur - id else cur + id
+    }
+    suspend fun setPriceAlerts(on: Boolean) = context.store.edit { it[kAlerts] = on }
+    /** Changes the saved list in one step (the daily check writes back what it found). */
+    suspend fun updateSaved(f: (List<SavedItem>) -> List<SavedItem>) = context.store.edit { it[kSaved] = encodeSaved(f(decodeSaved(it[kSaved]))) }
     suspend fun setLastUpdateCheck(t: Long) = context.store.edit { it[kUpdate] = t }
 }

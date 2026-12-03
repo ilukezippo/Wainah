@@ -134,8 +134,14 @@ fun ProductResults(vm: ResultsViewModel, onOpen: (url: String, title: String) ->
     val app = androidx.compose.ui.platform.LocalContext.current.app
     val settings by app.settings.flow.collectAsState(initial = com.ilukezippo.wainah.data.Settings())
     val savedUrls = remember(settings.saved) { settings.saved.map { it.url }.toSet() }
+    val askNotify = com.ilukezippo.wainah.ui.rememberNotificationPermission()
+    fun toggleSave(r: RankedResult) {
+        if (r.result.url !in savedUrls && settings.priceAlerts) askNotify()
+        scope.launch { app.settings.toggleSaved(r.result.toSaved()) }
+    }
     val allIds = remember(vm.stores) { vm.stores.map { it.id }.toSet() }
     val selected = q.storeIds?.intersect(allIds) ?: allIds   // ids from another category don't count
+    val groups = remember(s.visible, q.groupSame) { if (q.groupSame) com.ilukezippo.wainah.core.results.groupResults(s.visible) else emptyList() }
     fun setStores(ids: Set<String>) = vm.setQuery(q.copy(storeIds = if (ids.containsAll(allIds)) null else ids))
 
     Box(modifier.fillMaxSize()) {
@@ -220,10 +226,15 @@ fun ProductResults(vm: ResultsViewModel, onOpen: (url: String, title: String) ->
                 }
                 s.visible.isEmpty() && s.allFailed -> item(key = "failed") { Empty(Icons.Filled.ErrorOutline, stringResource(R.string.all_failed), null) }
                 s.visible.isEmpty() -> item(key = "none") { Empty(Icons.Filled.SearchOff, stringResource(R.string.no_results), stringResource(R.string.no_results_hint)) }
+                q.groupSame -> items(groups, key = { "g|" + it.best.result.storeId + "|" + it.best.result.url }) { g ->
+                    Box(Modifier.padding(horizontal = 12.dp, vertical = 5.dp)) {
+                        GroupCard(g, byId, savedUrls, onToggleSave = { r -> toggleSave(r) }, onOpen = onOpen)
+                    }
+                }
                 else -> items(s.visible, key = { it.result.storeId + "|" + it.result.url }) { r ->
                     Box(Modifier.padding(horizontal = 12.dp, vertical = 5.dp)) {
                         ResultCard(r, byId[r.result.storeId], saved = r.result.url in savedUrls,
-                            onToggleSave = { scope.launch { app.settings.toggleSaved(r.result.toSaved()) } }) { onOpen(r.result.url, r.result.name) }
+                            onToggleSave = { toggleSave(r) }) { onOpen(r.result.url, r.result.name) }
                     }
                 }
             }
@@ -282,6 +293,8 @@ private fun FilterPanel(q: ResultsQuery, stores: List<StoreRecipe>, onChange: (R
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             FilterChip(selected = q.inStockOnly, onClick = { onChange(q.copy(inStockOnly = !q.inStockOnly)) }, label = { Text(stringResource(R.string.in_stock_only)) })
             FilterChip(selected = q.exactOnly, onClick = { onChange(q.copy(exactOnly = !q.exactOnly)) }, label = { Text(stringResource(R.string.exact_only)) })
+            FilterChip(selected = q.groupSame, onClick = { onChange(q.copy(groupSame = !q.groupSame)) }, label = { Text(stringResource(R.string.group_same)) })
+            FilterChip(selected = q.hideAccessories, onClick = { onChange(q.copy(hideAccessories = !q.hideAccessories)) }, label = { Text(stringResource(R.string.hide_accessories)) })
             FilterChip(selected = q.group == Group.LOCAL, onClick = { onChange(q.copy(group = if (q.group == Group.LOCAL) null else Group.LOCAL)) }, label = { Text(stringResource(R.string.local_only)) })
             FilterChip(selected = q.group == Group.INTERNATIONAL, onClick = { onChange(q.copy(group = if (q.group == Group.INTERNATIONAL) null else Group.INTERNATIONAL)) }, label = { Text(stringResource(R.string.international_only)) })
         }
@@ -312,7 +325,7 @@ private fun PanelLabel(res: Int) = Text(stringResource(res), style = MaterialThe
 
 /** Filters that differ from the defaults (sort is shown separately). */
 private fun ResultsQuery.activeFilterCount(): Int = listOf(inStockOnly, exactOnly, group != null, payLater.isNotEmpty(),
-    minKwd != null || maxKwd != null, storeIds != null).count { it }
+    minKwd != null || maxKwd != null, storeIds != null, hideAccessories, groupSame).count { it }
 
 @Composable
 private fun StatusLabel(st: StoreStatus) {
@@ -396,6 +409,39 @@ private fun ResultCard(r: RankedResult, store: StoreRecipe?, saved: Boolean, onT
         }
     }
     ResultMenu(menu, { menu = false }, p.name, p.url, saved, onToggleSave)
+    }
+}
+
+/** One product sold by several stores: the cheapest offer, then the other stores' prices (tap to expand). */
+@Composable
+private fun GroupCard(
+    g: com.ilukezippo.wainah.core.results.ProductGroup, byId: Map<String, StoreRecipe>, savedUrls: Set<String>,
+    onToggleSave: (RankedResult) -> Unit, onOpen: (String, String) -> Unit,
+) {
+    val best = g.best
+    var open by rememberSaveable(best.result.url) { mutableStateOf(false) }
+    Column {
+        ResultCard(best, byId[best.result.storeId], saved = best.result.url in savedUrls, onToggleSave = { onToggleSave(best) }) {
+            onOpen(best.result.url, best.result.name)
+        }
+        if (g.items.size > 1) {
+            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).clickable { open = !open }.padding(horizontal = 12.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically) {
+                Text(stringResource(R.string.in_stores_from, pluralStringResource(R.plurals.stores_count, g.storeCount, g.storeCount), priceText(best)),
+                    style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.weight(1f))
+                Icon(if (open) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, tint = MaterialTheme.colorScheme.primary)
+            }
+            if (open) g.items.drop(1).forEach { r ->
+                val st = byId[r.result.storeId]
+                Row(Modifier.fillMaxWidth().clickable { onOpen(r.result.url, r.result.name) }.padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically) {
+                    st?.let { StoreLogo(it, 22.dp); Spacer(Modifier.width(8.dp)) }
+                    Text(st?.displayName() ?: r.result.storeId, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+                    StockBadge(r.result.stock); Spacer(Modifier.width(8.dp))
+                    Text(priceText(r), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                }
+            }
+        }
     }
 }
 

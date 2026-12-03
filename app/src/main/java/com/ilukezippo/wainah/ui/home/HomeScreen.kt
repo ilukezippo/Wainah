@@ -2,6 +2,9 @@ package com.ilukezippo.wainah.ui.home
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.outlined.StarBorder
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -12,9 +15,11 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.res.pluralStringResource
+import com.ilukezippo.wainah.core.share.firstUrl
 import com.ilukezippo.wainah.data.StoreSort
 import com.ilukezippo.wainah.data.StoreView
 import com.ilukezippo.wainah.data.sortStores
@@ -106,6 +111,11 @@ fun HomeScreen(
     sort: StoreSort = StoreSort.DEFAULT,
     onView: (StoreView) -> Unit = {},
     onSort: (StoreSort) -> Unit = {},
+    pinned: Set<String> = emptySet(),
+    onTogglePin: (String) -> Unit = {},
+    sharedText: String? = null,
+    resolveShared: suspend (String) -> String? = { null },
+    onSharedHandled: () -> Unit = {},
 ) {
     var productQuery by rememberSaveable { mutableStateOf("") }
     var storeQuery by rememberSaveable { mutableStateOf("") }
@@ -128,6 +138,15 @@ fun HomeScreen(
         onSearched(text.trim())
     }
     BackHandler(enabled = showingResults) { vm.clear() }
+    // Something was shared to the app: search for it.
+    LaunchedEffect(sharedText) {
+        val t = sharedText ?: return@LaunchedEffect
+        storeMode = false
+        productQuery = firstUrl(t)?.substringAfter("://")?.substringBefore('/') ?: t   // shown while the link is read
+        val q = resolveShared(t)
+        if (q != null) runSearch(q) else productQuery = ""
+        onSharedHandled()
+    }
 
     Scaffold(topBar = {
         TopAppBar(
@@ -221,8 +240,9 @@ fun HomeScreen(
             StoreTools(shown.size, view, sort, onView, onSort)
             if (view == StoreView.LIST) LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 8.dp)) {
                 if (shown.isEmpty()) item { NoStores() }
-                listSection(R.string.local_stores, shown.filter { it.group == Group.LOCAL }, onOpenStore)
-                listSection(R.string.international_stores, shown.filter { it.group == Group.INTERNATIONAL }, onOpenStore)
+                listSection(R.string.pinned, shown.filter { it.id in pinned }, pinned, onOpenStore, onTogglePin)
+                listSection(R.string.local_stores, shown.filter { it.group == Group.LOCAL && it.id !in pinned }, pinned, onOpenStore, onTogglePin)
+                listSection(R.string.international_stores, shown.filter { it.group == Group.INTERNATIONAL && it.id !in pinned }, pinned, onOpenStore, onTogglePin)
             } else LazyVerticalGrid(
                 columns = GridCells.Adaptive(92.dp),
                 contentPadding = PaddingValues(16.dp),
@@ -231,8 +251,9 @@ fun HomeScreen(
                 modifier = Modifier.fillMaxSize(),
             ) {
                 if (shown.isEmpty()) item(span = { GridItemSpan(maxLineSpan) }) { NoStores() }
-                section(R.string.local_stores, shown.filter { it.group == Group.LOCAL }, onOpenStore)
-                section(R.string.international_stores, shown.filter { it.group == Group.INTERNATIONAL }, onOpenStore)
+                section(R.string.pinned, shown.filter { it.id in pinned }, pinned, onOpenStore, onTogglePin)
+                section(R.string.local_stores, shown.filter { it.group == Group.LOCAL && it.id !in pinned }, pinned, onOpenStore, onTogglePin)
+                section(R.string.international_stores, shown.filter { it.group == Group.INTERNATIONAL && it.id !in pinned }, pinned, onOpenStore, onTogglePin)
             }
         }
     }
@@ -275,7 +296,7 @@ private fun storeSortLabel(s: StoreSort) = stringResource(when (s) {
 })
 
 private fun androidx.compose.foundation.lazy.LazyListScope.listSection(
-    title: Int, stores: List<StoreRecipe>, onOpen: (StoreRecipe) -> Unit,
+    title: Int, stores: List<StoreRecipe>, pinned: Set<String>, onOpen: (StoreRecipe) -> Unit, onPin: (String) -> Unit,
 ) {
     if (stores.isEmpty()) return
     item {
@@ -292,13 +313,18 @@ private fun androidx.compose.foundation.lazy.LazyListScope.listSection(
                     color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             s.payLater.forEach { Spacer(Modifier.width(4.dp)); PayLaterMark(it, 16.dp) }
-            Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            val on = s.id in pinned
+            IconButton(onClick = { onPin(s.id) }) {
+                Icon(if (on) Icons.Filled.Star else Icons.Outlined.StarBorder, stringResource(if (on) R.string.unpin else R.string.pin),
+                    tint = if (on) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
     }
 }
 
+@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 private fun androidx.compose.foundation.lazy.grid.LazyGridScope.section(
-    title: Int, stores: List<StoreRecipe>, onOpen: (StoreRecipe) -> Unit,
+    title: Int, stores: List<StoreRecipe>, pinned: Set<String>, onOpen: (StoreRecipe) -> Unit, onPin: (String) -> Unit,
 ) {
     if (stores.isEmpty()) return
     item(span = { GridItemSpan(maxLineSpan) }) {
@@ -306,11 +332,16 @@ private fun androidx.compose.foundation.lazy.grid.LazyGridScope.section(
             modifier = Modifier.padding(top = 4.dp))
     }
     items(stores, key = { it.id }) { s ->
+        // Long-press pins / unpins the store.
         Column(
-            Modifier.clickable { onOpen(s) }.padding(4.dp),
+            Modifier.combinedClickable(onClick = { onOpen(s) }, onLongClick = { onPin(s.id) }).padding(4.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            StoreLogo(s, 60.dp)
+            Box {
+                StoreLogo(s, 60.dp)
+                if (s.id in pinned) Icon(Icons.Filled.Star, stringResource(R.string.pinned), tint = MaterialTheme.colorScheme.secondary,
+                    modifier = Modifier.align(Alignment.TopEnd).size(18.dp))
+            }
             Spacer(Modifier.height(6.dp))
             Text(s.displayName(), style = MaterialTheme.typography.labelMedium, maxLines = 2,
                 overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)

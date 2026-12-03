@@ -58,6 +58,7 @@ import com.ilukezippo.wainah.core.recipe.Group
 import com.ilukezippo.wainah.data.Settings
 import com.ilukezippo.wainah.data.ThemeMode
 import com.ilukezippo.wainah.ui.StoreLogo
+import com.ilukezippo.wainah.ui.rememberNotificationPermission
 import com.ilukezippo.wainah.ui.displayName
 import com.ilukezippo.wainah.update.UpdateChecker
 import com.ilukezippo.wainah.update.UpdateInfo
@@ -124,6 +125,19 @@ fun SettingsScreen(onBack: () -> Unit, onUpdate: (UpdateInfo) -> Unit) {
                 }
             }
             message?.let { m -> item { Text(m, color = MaterialTheme.colorScheme.primary) } }
+            item { HorizontalDivider() }
+            item {
+                val askNotify = rememberNotificationPermission()
+                Row(Modifier.fillMaxWidth().clickable { scope.launch { app.settings.setPriceAlerts(!settings.priceAlerts) } },
+                    verticalAlignment = Alignment.CenterVertically) {
+                    androidx.compose.foundation.layout.Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.price_alerts), style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(R.string.price_alerts_hint), style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(settings.priceAlerts, { on -> scope.launch { app.settings.setPriceAlerts(on) }; if (on) askNotify() })
+                }
+            }
             item { HorizontalDivider() }
             item { Header(R.string.enabled_stores) }
             item {

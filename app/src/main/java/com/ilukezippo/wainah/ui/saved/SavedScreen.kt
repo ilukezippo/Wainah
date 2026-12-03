@@ -42,6 +42,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
@@ -98,11 +99,25 @@ private fun SavedCard(item: SavedItem, store: StoreRecipe?, onClick: () -> Unit,
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(item.name, style = MaterialTheme.typography.bodyMedium, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                val price = item.price?.toBigDecimalOrNull()
-                if (price != null) Text(
-                    (if (item.currency.equals("KWD", true)) price.kwd() + " " + stringResource(R.string.kwd) else "${price.toPlainString()} ${item.currency}"),
-                    style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.primary)
-                Text(stringResource(R.string.saved_price) + " · " + DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(item.savedAt)),
+                val savedPrice = item.price?.toBigDecimalOrNull()
+                val nowPrice = item.lastPrice?.toBigDecimalOrNull()
+                val kwd = stringResource(R.string.kwd)
+                fun fmt(v: java.math.BigDecimal) = if (item.currency.equals("KWD", true)) v.kwd() + " " + kwd else "${v.toPlainString()} ${item.currency}"
+                val shown = nowPrice ?: savedPrice
+                if (shown != null) Row(verticalAlignment = Alignment.Bottom) {
+                    Text(fmt(shown), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                        color = if (nowPrice != null && savedPrice != null && nowPrice > savedPrice) MaterialTheme.colorScheme.tertiary else MaterialTheme.colorScheme.primary)
+                    if (nowPrice != null && savedPrice != null && nowPrice.compareTo(savedPrice) != 0) {
+                        Spacer(Modifier.width(6.dp))
+                        Text(fmt(savedPrice), style = MaterialTheme.typography.bodySmall, textDecoration = TextDecoration.LineThrough,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+                if (item.lastStock == "OUT_OF_STOCK") Text(stringResource(R.string.out_of_stock), style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.tertiary)
+                val df = DateFormat.getDateInstance(DateFormat.MEDIUM)
+                Text(stringResource(R.string.saved_price) + " · " + df.format(Date(item.savedAt)) +
+                    (if (item.checkedAt > 0) " · " + stringResource(R.string.checked, df.format(Date(item.checkedAt))) else ""),
                     style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     store?.let { StoreLogo(it, 18.dp); Spacer(Modifier.width(6.dp)); Text(it.displayName(), style = MaterialTheme.typography.labelMedium) }

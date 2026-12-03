@@ -39,6 +39,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val app = app
+        if (savedInstanceState == null) takeShared(intent)
         setContent {
             val settings by app.settings.flow.collectAsState(initial = Settings())
             var splash by remember { mutableStateOf(savedInstanceState == null) }
@@ -50,6 +51,20 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        takeShared(intent)
+    }
+
+    private fun takeShared(intent: android.content.Intent?) {
+        intent?.getStringExtra(com.ilukezippo.wainah.alerts.PriceWatchWorker.EXTRA_URL)?.let { url ->
+            app.openRequest.value = url to intent.getStringExtra(com.ilukezippo.wainah.alerts.PriceWatchWorker.EXTRA_TITLE).orEmpty()
+            intent.removeExtra(com.ilukezippo.wainah.alerts.PriceWatchWorker.EXTRA_URL)
+        }
+        if (intent?.action == android.content.Intent.ACTION_SEND)
+            intent.getStringExtra(android.content.Intent.EXTRA_TEXT)?.takeIf { it.isNotBlank() }?.let { app.sharedText.value = it }
     }
 }
 
@@ -69,6 +84,13 @@ private fun AppNav(app: WainahApp) {
         }
     }
 
+    val shared by app.sharedText.collectAsState()
+    LaunchedEffect(shared) { if (shared != null) nav.popBackStack("home", inclusive = false) }
+    val openReq by app.openRequest.collectAsState()
+    LaunchedEffect(openReq) {
+        openReq?.let { (url, title) -> app.openRequest.value = null; nav.navigate("browser?url=${Uri.encode(url)}&title=${Uri.encode(title)}") }
+    }
+
     NavHost(nav, startDestination = "home") {
         composable("home") {
             val settings by app.settings.flow.collectAsState(initial = Settings())
@@ -85,7 +107,12 @@ private fun AppNav(app: WainahApp) {
                 onClearHistory = { scope.launch { app.settings.clearHistory() } },
                 view = settings.storeView, sort = settings.storeSort,
                 onView = { v -> scope.launch { app.settings.setStoreView(v) } },
-                onSort = { o -> scope.launch { app.settings.setStoreSort(o) } })
+                onSort = { o -> scope.launch { app.settings.setStoreSort(o) } },
+                pinned = settings.pinnedStores,
+                sharedText = app.sharedText.collectAsState().value,
+                resolveShared = { t -> com.ilukezippo.wainah.core.share.resolveSharedQuery(t, app.http) },
+                onSharedHandled = { app.sharedText.value = null },
+                onTogglePin = { id -> scope.launch { app.settings.togglePinned(id) } })
         }
         composable("browser?url={url}&title={title}", arguments = listOf(
             navArgument("url") { type = NavType.StringType; defaultValue = "" },

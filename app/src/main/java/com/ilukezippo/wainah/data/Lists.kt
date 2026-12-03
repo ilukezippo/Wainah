@@ -21,6 +21,10 @@ data class SavedItem(
     val imageUrl: String?,
     val url: String,
     val savedAt: Long,
+    /** Latest price / stock seen by the daily check (null = not checked yet). */
+    val lastPrice: String? = null,
+    val lastStock: String? = null,
+    val checkedAt: Long = 0,
 )
 
 /** Adds [item], or removes it if one with the same link is already saved. Newest first. */
