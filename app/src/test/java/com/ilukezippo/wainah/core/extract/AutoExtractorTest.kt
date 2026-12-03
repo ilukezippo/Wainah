@@ -215,6 +215,23 @@ class AutoExtractorTest {
         val out = AutoExtractor.extract("<html><body><div class=\"g\">${c(1)}${c(2)}</div></body></html>", "https://dealatcity.com/en/products", recipe)
         assertEquals(listOf("Xiaomi Diffuser Refill 1", "Xiaomi Diffuser Refill 2"), out.map { it.name })
     }
+    @Test fun shopifyCollectionProductLinksStillCount() {
+        val c = { i: Int -> """<div class="card"><a href="/collections/all/products/fan-$i"><img src="/f$i.jpg"><h3>Desk Fan $i</h3></a><span>KD 5.00$i</span></div>""" }
+        val out = AutoExtractor.extract("<html><body><div class=\"grid\">${c(1)}${c(2)}</div></body></html>", "https://tbarkstore.com/search?q=fan", recipe)
+        assertEquals(listOf("https://tbarkstore.com/collections/all/products/fan-1", "https://tbarkstore.com/collections/all/products/fan-2"), out.map { it.url })
+    }
+
+    @Test fun categoryLinksBeforeTheProductLinkAreSkipped() {
+        // PC Kuwait (WooCommerce/Electro): each card starts with "View All, Accessories…" category tags.
+        val c = { i: Int -> """<li class="product type-product instock"><div class="product-outer"><span class="loop-product-categories">
+            <a href="https://pckuwait.com/product-category/view-all/" rel="tag">View All</a>, <a href="https://pckuwait.com/product-category/deema/" rel="tag">Deema</a></span>
+            <a href="https://pckuwait.com/product/thermaltake-n00$i/" class="woocommerce-LoopProduct-link"><h2 class="woocommerce-loop-product__title">Thermaltake N00$i Laptop Cooler</h2>
+            <img src="https://pckuwait.com/wp-content/uploads/n00$i.webp"></a>
+            <span class="price"><bdi><span class="woocommerce-Price-currencySymbol">KD</span>&nbsp;1$i.000</bdi></span>
+            <a href="/?s=laptop+fan&add-to-cart=64091$i" class="button add_to_cart_button">Add to cart</a></div></li>""" }
+        val out = AutoExtractor.extract("<html><body><ul class=\"products\">${c(1)}${c(2)}</ul></body></html>", "https://pckuwait.com/?s=laptop+fan", recipe)
+        assertEquals(listOf("https://pckuwait.com/product/thermaltake-n001/", "https://pckuwait.com/product/thermaltake-n002/"), out.map { it.url })
+    }
 }
 
 class JsonExtractorExtrasTest {

@@ -62,9 +62,23 @@ object AutoExtractor {
             "<" + (p?.tagName() ?: "") + "." + (p?.classNames()?.sorted()?.joinToString(".") ?: "")
     }
 
+    private val notProductLink = Regex("""/(product-category|product_cat|category|categories|tag|tags|brand|brands|collections?)(/|$)|[?&](add-to-cart|add_to_wishlist|wishlist)=""", RegexOption.IGNORE_CASE)
+
+    private val isProductPath = Regex("""/(products?|p)/""", RegexOption.IGNORE_CASE)
+    private val cartLink = Regex("""[?&](add-to-cart|add_to_wishlist|wishlist)=""", RegexOption.IGNORE_CASE)
+
+    /** The card's link to the product: not a category/tag/cart link; preferably the one around the picture or title. */
+    private fun productLink(card: Element): Element? {
+        val all = card.select("a[href]").filter { val h = it.attr("href"); h.isNotBlank() && !h.startsWith("#") && !h.startsWith("javascript") }
+        val good = all.filter { a ->
+            val h = a.attr("href")
+            a.attr("rel") != "tag" && (!notProductLink.containsMatchIn(h) || (isProductPath.containsMatchIn(h) && !cartLink.containsMatchIn(h)))
+        }
+        return good.firstOrNull { it.selectFirst("img, h1, h2, h3, h4, h5, h6, picture") != null } ?: good.firstOrNull() ?: all.firstOrNull()
+    }
+
     private fun toResult(card: Element, recipe: StoreRecipe): ProductResult? {
-        val link = (if (card.tagName() == "a") card else card.select("a[href]")
-            .firstOrNull { val h = it.attr("href"); h.isNotBlank() && !h.startsWith("#") && !h.startsWith("javascript") })
+        val link = (if (card.tagName() == "a") card else productLink(card))
             ?.absUrl("href")?.takeIf { it.startsWith("http") } ?: return null
         val name = nameOf(card) ?: return null
         val priceText = card.select("*").firstOrNull { e ->
