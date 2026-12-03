@@ -206,7 +206,19 @@ fun HomeScreen(
                 ProductResults(vm, onOpen)
                 return@Column
             }
-            if (storeMode) StoreTools(shown.size, view, sort, onView, onSort)
+            if (!storeMode) {
+                // Products tab before a search: no store grid, just what the search covers.
+                Column(Modifier.fillMaxSize().padding(32.dp), horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center) {
+                    Icon(Icons.Filled.Search, null, Modifier.size(56.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.height(12.dp))
+                    val n = stores.inCategory(tab).size
+                    Text(stringResource(R.string.products_hint, pluralStringResource(R.plurals.stores_count, n, n)),
+                        style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
+                }
+                return@Column
+            }
+            StoreTools(shown.size, view, sort, onView, onSort)
             if (view == StoreView.LIST) LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(vertical = 8.dp)) {
                 if (shown.isEmpty()) item { NoStores() }
                 listSection(R.string.local_stores, shown.filter { it.group == Group.LOCAL }, onOpenStore)

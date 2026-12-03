@@ -86,6 +86,7 @@
     <string name="sort_default">Default</string>
     <string name="sort_az">Name A–Z</string>
     <string name="sort_za">Name Z–A</string>
+    <string name="products_hint">Search for a product in %1$s at once</string>
     <plurals name="results_count">
         <item quantity="one">%d result</item>
         <item quantity="other">%d results</item>

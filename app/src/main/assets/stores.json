@@ -97,10 +97,7 @@
      "true"
     ]
    },
-   "logo": "https://www.google.com/s2/favicons?domain=www.xcite.com&sz=128",
-   "payLater": [
-    "tamara"
-   ]
+   "logo": "https://www.google.com/s2/favicons?domain=www.xcite.com&sz=128"
   },
   {
    "id": "be3ah",
@@ -204,8 +201,8 @@
    },
    "logo": "https://www.google.com/s2/favicons?domain=www.blink.com.kw&sz=128",
    "payLater": [
-    "taly",
-    "tabby"
+    "deema",
+    "taly"
    ]
   },
   {
@@ -412,10 +409,7 @@
     "electronics",
     "phones"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=ourshopee.com&sz=128",
-   "payLater": [
-    "tamara"
-   ]
+   "logo": "https://www.google.com/s2/favicons?domain=ourshopee.com&sz=128"
   },
   {
    "id": "muji",
@@ -568,8 +562,7 @@
    "logo": "https://www.google.com/s2/favicons?domain=wibi.com.kw&sz=128",
    "payLater": [
     "deema",
-    "taly",
-    "tabby"
+    "taly"
    ]
   },
   {
@@ -704,10 +697,7 @@
     "gaming",
     "electronics"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.geekay.com&sz=128",
-   "payLater": [
-    "tabby"
-   ]
+   "logo": "https://www.google.com/s2/favicons?domain=www.geekay.com&sz=128"
   },
   {
    "id": "souqkw",
@@ -1371,8 +1361,7 @@
    "logo": "https://www.google.com/s2/favicons?domain=newtechq8.com&sz=128",
    "payLater": [
     "deema",
-    "taly",
-    "tabby"
+    "taly"
    ]
   },
   {
@@ -1401,8 +1390,7 @@
    },
    "logo": "https://www.google.com/s2/favicons?domain=burhanicaracc.com&sz=128",
    "payLater": [
-    "deema",
-    "tabby"
+    "deema"
    ]
   },
   {
@@ -2046,11 +2034,7 @@
     "gaming",
     "phones"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.godukkan.com&sz=128",
-   "payLater": [
-    "tabby",
-    "tamara"
-   ]
+   "logo": "https://www.google.com/s2/favicons?domain=www.godukkan.com&sz=128"
   },
   {
    "id": "gamewavez",
@@ -2203,8 +2187,7 @@
    },
    "logo": "https://www.google.com/s2/favicons?domain=www.outdoor.com.kw&sz=128",
    "payLater": [
-    "taly",
-    "tabby"
+    "taly"
    ]
   },
   {
@@ -2286,7 +2269,7 @@
    "logo": "https://www.google.com/s2/favicons?domain=www.abyat.com&sz=128",
    "payLater": [
     "deema",
-    "tamara"
+    "taly"
    ]
   },
   {
@@ -2302,9 +2285,7 @@
    ],
    "logo": "https://www.google.com/s2/favicons?domain=jysk.com.kw&sz=128",
    "payLater": [
-    "deema",
-    "tabby",
-    "tamara"
+    "deema"
    ]
   },
   {
@@ -2318,10 +2299,7 @@
    "categories": [
     "home"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.safathome.com&sz=128",
-   "payLater": [
-    "tamara"
-   ]
+   "logo": "https://www.google.com/s2/favicons?domain=www.safathome.com&sz=128"
   },
   {
    "id": "next",
@@ -2398,7 +2376,7 @@
    "id": "boutiqaat",
    "nameEn": "Boutiqaat",
    "nameAr": "بوتيكات",
-   "homepage": "https://www.boutiqaat.com/en-kw/",
+   "homepage": "https://www.boutiqaat.com/en-kw",
    "group": "LOCAL",
    "method": "WEBVIEW",
    "searchUrl": "https://www.boutiqaat.com/en-kw/women/catalogsearch/?q={query}",
@@ -2406,10 +2384,7 @@
     "beauty",
     "fashion"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.boutiqaat.com&sz=128",
-   "payLater": [
-    "tamara"
-   ]
+   "logo": "https://www.google.com/s2/favicons?domain=www.boutiqaat.com&sz=128"
   },
   {
    "id": "furdtk",

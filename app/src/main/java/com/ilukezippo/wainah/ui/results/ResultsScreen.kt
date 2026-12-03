@@ -462,7 +462,7 @@ fun PayLaterMark(id: String, height: androidx.compose.ui.unit.Dp) {
 
 /** Display name for a pay-later service id. */
 fun payLaterName(id: String): String = when (id.lowercase()) {
-    "deema" -> "deema"; "taly" -> "Taly"; "tabby" -> "Tabby"; "tamara" -> "Tamara"
+    "deema" -> "deema"; "taly" -> "Taly"
     else -> id.replaceFirstChar { it.uppercase() }
 }
 

@@ -86,6 +86,7 @@
     <string name="sort_default">الافتراضي</string>
     <string name="sort_az">الاسم أ–ي</string>
     <string name="sort_za">الاسم ي–أ</string>
+    <string name="products_hint">ابحث عن أي منتج في %1$s دفعة واحدة</string>
     <plurals name="results_count">
         <item quantity="zero">لا نتائج</item>
         <item quantity="one">نتيجة واحدة</item>
