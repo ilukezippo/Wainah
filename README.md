@@ -34,7 +34,7 @@
   <a href="#build-from-source">Build</a>
 </p>
 
-<p align="center"><img src="shots/results.png" width="300" alt="Wainah: laptop fan results from several stores with filters, pay-later logos and stock"></p>
+![Wainah: the Stores tab, results from several stores with pay-later logos and stock, and the same product grouped across stores](shots/combo.png)
 
 <p align="center"><sub>If Wainah saves you money, a ⭐ star on this page helps other people find it.</sub></p>
 
@@ -70,6 +70,31 @@ Finding who sells something in Kuwait — and who sells it cheapest — means op
 - Arabic searches no longer hide stores with English product names; Arabic digits work in search and prices
 
 Everything that changed is in the [changelog](CHANGELOG.md).
+
+<table>
+  <tr>
+    <td align="center"><img src="shots/filters.png" width="260" alt="Filters open above the results: sort, in stock, pay later, price, stores"></td>
+    <td align="center"><img src="shots/grouped.png" width="260" alt="The same product from three stores grouped in one card"></td>
+    <td align="center"><img src="shots/saved.png" width="260" alt="Saved items with the latest price and stock"></td>
+  </tr>
+  <tr>
+    <td align="center">Filters on the same screen</td>
+    <td align="center">Same product, grouped</td>
+    <td align="center">Saved items with price alerts</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="shots/stores.png" width="260" alt="The Stores tab with pinned stores"></td>
+    <td align="center"><img src="shots/settings.png" width="260" alt="Settings: theme, language, price alerts, stores to search"></td>
+    <td align="center"><img src="shots/arabic.png" width="260" alt="Wainah in Arabic, right to left"></td>
+  </tr>
+  <tr>
+    <td align="center">Every store, pin your favourites</td>
+    <td align="center">Theme, language, stores to search</td>
+    <td align="center">Arabic, right to left</td>
+  </tr>
+</table>
+
+<sub>Screenshots show made-up sample products and prices.</sub>
 
 ## Features
 

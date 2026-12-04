@@ -399,11 +399,16 @@ private fun ResultCard(r: RankedResult, store: StoreRecipe?, saved: Boolean, onT
                 }
                 Spacer(Modifier.height(6.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    store?.let { StoreLogo(it, 18.dp); Spacer(Modifier.width(6.dp)); Text(it.displayName(), style = MaterialTheme.typography.labelMedium) }
-                    store?.payLater?.takeIf { it.isNotEmpty() }?.let { pl ->
-                        pl.forEach { Spacer(Modifier.width(6.dp)); PayLaterMark(it, 18.dp) }
+                    // The stock badge keeps its width; a long store name shortens with "…" instead.
+                    Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
+                        store?.let {
+                            StoreLogo(it, 18.dp); Spacer(Modifier.width(6.dp))
+                            Text(it.displayName(), style = MaterialTheme.typography.labelMedium, maxLines = 1,
+                                overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                        }
+                        store?.payLater?.forEach { Spacer(Modifier.width(6.dp)); PayLaterMark(it, 18.dp) }
                     }
-                    Spacer(Modifier.weight(1f))
+                    Spacer(Modifier.width(6.dp))
                     StockBadge(p.stock)
                 }
             }
@@ -494,7 +499,7 @@ private fun StockBadge(s: StockStatus) {
         StockStatus.OUT_OF_STOCK -> Triple(stringResource(R.string.out_of_stock), c.tertiary.copy(alpha = 0.15f), c.tertiary)
         StockStatus.UNKNOWN -> return
     }
-    Text(label, style = MaterialTheme.typography.labelSmall, color = fg,
+    Text(label, style = MaterialTheme.typography.labelSmall, color = fg, maxLines = 1, softWrap = false,
         modifier = Modifier.clip(RoundedCornerShape(50)).background(bg).padding(horizontal = 8.dp, vertical = 2.dp))
 }
 
