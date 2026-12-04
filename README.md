@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Type it once. See every store in Kuwait that sells it.</b><br>
-  A free, ad-free shopping search for Android: 136 Kuwaiti and international stores in one app, with live prices you can sort and filter.
+  A free, ad-free shopping search for Android: 149 Kuwaiti and international stores in one app, with live prices you can sort and filter.
 </p>
 
 <p align="center">
@@ -60,7 +60,7 @@ Finding who sells something in Kuwait — and who sells it cheapest — means op
 
 ## What's new in 1.1
 
-- **{n} stores** (was 56), and a fix for stores that had stopped answering
+- **149 stores** (was 56), and a fix for stores that had stopped answering
 - **One screen:** search, filters and results together; search again without going back
 - **Saved items with price alerts:** a daily check tells you when a saved product gets cheaper or is back in stock
 - **Find in Wainah:** share a product from another app to compare it across every store
@@ -90,7 +90,7 @@ Everything that changed is in the [changelog](CHANGELOG.md).
 
 ## Stores
 
-### In Kuwait (123)
+### In Kuwait (135)
 
 | Store (website) | الاسم | Search | Pay later | Categories |
 |---|---|---|---|---|
@@ -216,9 +216,21 @@ Everything that changed is in the [changelog](CHANGELOG.md).
 | [GTEX](https://gtex-kw.com/) | جي تكس | ✅ in results |  | Home & Furniture, Electronics |
 | [Deal at City](https://dealatcity.com/en) | ديل أت سيتي | ✅ in results |  | Marketplaces, Electronics, Home & Furniture |
 | [Golden Yarmouk](https://goldenyarmouk.com/) | اليرموك الذهبي | ✅ in results |  | Phones, Electronics |
+| [TimberSmart](https://ordertimber.com/) | تيمبر سمارت | ✅ in results |  | Home & Furniture, Electronics |
+| [Kashkha](https://www.kashkhakuwait.com/) | كشخة | ✅ in results |  | Home & Furniture, Electronics, Sports, Beauty |
+| [Bab Al-Saif](https://babsaif.com/) | باب السيف | ✅ in results |  | Home & Furniture |
+| [Firefly Home](https://firefly.com.kw/) | فايرفلاي هوم | ✅ in results | Taly | Home & Furniture |
+| [Jamali Hardware](https://jamalihardware.com/) | جمالي هاردوير | ✅ in results | Taly | Home & Furniture |
+| [Al Ebdaa](https://alebdaaq8.com/) | الإبداع | ✅ in results | Taly | Home & Furniture, Electronics |
+| [Aljeraiwi Store](https://aljeraiwistore.com/ar) | الجريوي ستور | ✅ in results |  | Home & Furniture |
+| [Tswq Store](https://tswqstore.com/) | تسوق ستور | ✅ in results |  | Electronics, Phones |
+| [8 Souq](https://8souq.com/) | ايت سوق | ✅ in results |  | Marketplaces |
+| [SMQ](https://www.smqkw.com/en/) | إس إم كيو | ✅ in results | deema | Electronics, Phones |
+| [Union Electronics](https://www.unionelectronics.store/kw/ar/) | يونيون إلكترونيكس | ✅ in results |  | Electronics, Home & Furniture |
+| [Vecasa](https://vecasakw.com/en) | ڤيكاسا | ↗ opens the store | deema | Home & Furniture |
 | [Ashyaa](https://www.ashya2stores.com/en) | أشياء | ✅ in results |  | Marketplaces, Home & Furniture |
 
-### Ships to Kuwait (13)
+### Ships to Kuwait (14)
 
 | Store (website) | الاسم | Search | Pay later | Categories |
 |---|---|---|---|---|
@@ -230,6 +242,7 @@ Everything that changed is in the [changelog](CHANGELOG.md).
 | [Newegg](https://www.newegg.com/global/kw-en/) | نيوإيج | ↗ opens the store |  | Electronics, Gaming |
 | [Bikeinn (Tradeinn)](https://www.tradeinn.com/bikeinn/en) | بايك إن | ↗ opens the store |  | Sports |
 | [Motardinn (Tradeinn)](https://www.tradeinn.com/motardinn/en) | موتارد إن | ↗ opens the store |  | Sports |
+| [Microless](https://kuwait.microless.com/) | مايكروليس | ✅ in results |  | Electronics, Gaming |
 | [Amazon](https://www.amazon.com/) | أمازون | ↗ opens the store |  | Marketplaces, Electronics, Books & Office |
 | [Temu](https://www.temu.com/) | تيمو | ↗ opens the store |  | Marketplaces, Fashion, Home & Furniture |
 | [AliExpress](https://ar.aliexpress.com/) | علي إكسبريس | ↗ opens the store |  | Marketplaces, Electronics, Fashion, Home & Furniture |

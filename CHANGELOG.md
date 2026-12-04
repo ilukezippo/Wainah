@@ -2,7 +2,7 @@
 
 ## 1.1 — 2026-12-03
 
-- **136 stores** (was 56), with deema / Taly pay-later info for 33 of them
+- **149 stores** (was 56), with deema / Taly pay-later info for 38 of them
 - **Search on one screen:** editable search box, results under it, filters inline (no pop-ups); Back clears the results; changing category re-runs the search
 - **Filters:** sort, in stock, exact match, local / international, pay later, price range (Arabic digits work), stores with search, All / None and result counts, **group the same product**, **hide accessories**
 - **Saved items** (♡) with a daily **price-drop / back-in-stock notification**; Saved screen shows the latest price
@@ -14,6 +14,8 @@
 - Fixed: some results opened a category page instead of the product (PC Kuwait and other WooCommerce stores)
 - Fixed: stores that stopped answering (NewTech, Tbark, Triple Oud, AlFouz, Ashyaa, Trikart); IT City needs its homepage first; And More stock; Golden Yarmouk results
 - Fixed: "1 results" wording in English and Arabic
+- Fixed: sale prices shown beside a crossed-out old price (Union Electronics) and the "د ك" price label
+- Fixed: after updating, the new built-in store list now replaces an older downloaded one
 - Weekly automatic test search of every store on GitHub
 
 ## 1.0 — 2026-11-29
