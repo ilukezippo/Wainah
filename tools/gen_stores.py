@@ -172,6 +172,17 @@ S = [
       headers={"Origin":"https://www.kashkhakuwait.com","Referer":"https://www.kashkhakuwait.com/"},
       fields=dict(items="", name="name", price="sale_price|price", oldPrice="price", image="thumb", link="slug",
                   linkPrefix="https://www.kashkhakuwait.com/products/")),
+    shopify("babsaif","Bab Al-Saif","باب السيف","https://babsaif.com/",["home"]),
+    shopify("firefly","Firefly Home","فايرفلاي هوم","https://firefly.com.kw/",["home"],locale="/en"),
+    shopify("jamali","Jamali Hardware","جمالي هاردوير","https://jamalihardware.com/",["home"]),
+    shopify("alebdaa","Al Ebdaa","الإبداع","https://alebdaaq8.com/",["home","electronics"],locale="/en"),
+    shopify("aljeraiwi","Aljeraiwi Store","الجريوي ستور","https://aljeraiwistore.com/ar",["home"]),
+    shopify("tswq","Tswq Store","تسوق ستور","https://tswqstore.com/",["electronics","phones"],locale="/en"),
+    page("8souq","8 Souq","ايت سوق","https://8souq.com/","https://8souq.com/?s={query}&post_type=product","HTML",["marketplaces"]),
+    page("smq","SMQ","إس إم كيو","https://www.smqkw.com/","https://www.smqkw.com/products/search?keyword={query}","WEBVIEW",["electronics","phones"]),
+    page("union","Union Electronics","يونيون إلكترونيكس","https://www.unionelectronics.store/kw/ar/","https://www.unionelectronics.store/kw/ar/search?q={query}","WEBVIEW",["electronics","home"]),
+    page("vecasa","Vecasa","ڤيكاسا","https://vecasakw.com/en","https://vecasakw.com/en/search?q={query}&keyword={query}","LINK_ONLY",["home"]),
+    page("naya","Naya Store","نايا ستور","https://nayastore.app/","https://nayastore.app/","LINK_ONLY",["home"]),
     shopify("ashya2","Ashyaa","أشياء","https://www.ashya2stores.com/en",["marketplaces","home"],locale="/en"),
  page("noon","noon","نون","https://www.noon.com/kuwait-en/","https://www.noon.com/kuwait-en/search/?q={query}","WEBVIEW",["marketplaces","electronics","phones","fashion","beauty","home"],"INTERNATIONAL"),
  page("ubuy","Ubuy","يوباي","https://www.a.ubuy.com.kw/en/","https://www.a.ubuy.com.kw/en/search/?q={query}","WEBVIEW",["marketplaces","electronics"],"INTERNATIONAL"),
@@ -180,7 +191,8 @@ S = [
  page("newegg","Newegg","نيوإيج","https://www.newegg.com/global/kw-en/","https://www.newegg.com/p/pl?d={query}","LINK_ONLY",["electronics","gaming"],"INTERNATIONAL"),
  page("bikeinn","Bikeinn (Tradeinn)","بايك إن","https://www.tradeinn.com/bikeinn/en","https://www.tradeinn.com/bikeinn/en","LINK_ONLY",["sports"],"INTERNATIONAL"),
  page("motardinn","Motardinn (Tradeinn)","موتارد إن","https://www.tradeinn.com/motardinn/en","https://www.tradeinn.com/motardinn/en","LINK_ONLY",["sports"],"INTERNATIONAL"),
- page("amazon","Amazon","أمازون","https://www.amazon.com/","https://www.amazon.com/s?k={query}","LINK_ONLY",["marketplaces","electronics","books-office"],"INTERNATIONAL"),
+ page("microless","Microless","مايكروليس","https://kuwait.microless.com/","https://kuwait.microless.com/search/?query={query}","HTML",["electronics","gaming"],group="INTERNATIONAL"),
+    page("amazon","Amazon","أمازون","https://www.amazon.com/","https://www.amazon.com/s?k={query}","LINK_ONLY",["marketplaces","electronics","books-office"],"INTERNATIONAL"),
  page("temu","Temu","تيمو","https://www.temu.com/","https://www.temu.com/search_result.html?search_key={query}","LINK_ONLY",["marketplaces","fashion","home"],"INTERNATIONAL"),
  page("aliexpress","AliExpress","علي إكسبريس","https://ar.aliexpress.com/","https://ar.aliexpress.com/w/wholesale-{query}.html","LINK_ONLY",["marketplaces","electronics","fashion","home"],"INTERNATIONAL"),
  page("alibaba","Alibaba","علي بابا","https://www.alibaba.com/","https://www.alibaba.com/trade/search?SearchText={query}","LINK_ONLY",["marketplaces"],"INTERNATIONAL"),
@@ -201,6 +213,7 @@ PAY_LATER = {
     "abyat": ["deema", "taly"],
     "burhani": ["deema"], "outdoor": ["taly"],
     "ikea": ["deema"], "ubuy": ["deema"], "taw9eel": ["deema"], "aabworld": ["deema"],
+    "smq": ["deema"], "firefly": ["taly"], "jamali": ["taly"], "alebdaa": ["taly"], "vecasa": ["deema"]
 }
 for st in S:
     if st["id"] in PAY_LATER: st["payLater"] = PAY_LATER[st["id"]]

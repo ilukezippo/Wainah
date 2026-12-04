@@ -2513,6 +2513,246 @@
    "logo": "https://www.google.com/s2/favicons?domain=www.kashkhakuwait.com&sz=128"
   },
   {
+   "id": "babsaif",
+   "nameEn": "Bab Al-Saif",
+   "nameAr": "باب السيف",
+   "homepage": "https://babsaif.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "home"
+   ],
+   "searchUrl": "https://babsaif.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://babsaif.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=babsaif.com&sz=128"
+  },
+  {
+   "id": "firefly",
+   "nameEn": "Firefly Home",
+   "nameAr": "فايرفلاي هوم",
+   "homepage": "https://firefly.com.kw/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "home"
+   ],
+   "searchUrl": "https://firefly.com.kw/en/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://firefly.com.kw"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=firefly.com.kw&sz=128",
+   "payLater": [
+    "taly"
+   ]
+  },
+  {
+   "id": "jamali",
+   "nameEn": "Jamali Hardware",
+   "nameAr": "جمالي هاردوير",
+   "homepage": "https://jamalihardware.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "home"
+   ],
+   "searchUrl": "https://jamalihardware.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://jamalihardware.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=jamalihardware.com&sz=128",
+   "payLater": [
+    "taly"
+   ]
+  },
+  {
+   "id": "alebdaa",
+   "nameEn": "Al Ebdaa",
+   "nameAr": "الإبداع",
+   "homepage": "https://alebdaaq8.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "home",
+    "electronics"
+   ],
+   "searchUrl": "https://alebdaaq8.com/en/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://alebdaaq8.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=alebdaaq8.com&sz=128",
+   "payLater": [
+    "taly"
+   ]
+  },
+  {
+   "id": "aljeraiwi",
+   "nameEn": "Aljeraiwi Store",
+   "nameAr": "الجريوي ستور",
+   "homepage": "https://aljeraiwistore.com/ar",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "home"
+   ],
+   "searchUrl": "https://aljeraiwistore.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://aljeraiwistore.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=aljeraiwistore.com&sz=128"
+  },
+  {
+   "id": "tswq",
+   "nameEn": "Tswq Store",
+   "nameAr": "تسوق ستور",
+   "homepage": "https://tswqstore.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "electronics",
+    "phones"
+   ],
+   "searchUrl": "https://tswqstore.com/en/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://tswqstore.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=tswqstore.com&sz=128"
+  },
+  {
+   "id": "8souq",
+   "nameEn": "8 Souq",
+   "nameAr": "ايت سوق",
+   "homepage": "https://8souq.com/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://8souq.com/?s={query}&post_type=product",
+   "categories": [
+    "marketplaces"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=8souq.com&sz=128"
+  },
+  {
+   "id": "smq",
+   "nameEn": "SMQ",
+   "nameAr": "إس إم كيو",
+   "homepage": "https://www.smqkw.com/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.smqkw.com/products/search?keyword={query}",
+   "categories": [
+    "electronics",
+    "phones"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.smqkw.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
+  },
+  {
+   "id": "union",
+   "nameEn": "Union Electronics",
+   "nameAr": "يونيون إلكترونيكس",
+   "homepage": "https://www.unionelectronics.store/kw/ar/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.unionelectronics.store/kw/ar/search?q={query}",
+   "categories": [
+    "electronics",
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.unionelectronics.store&sz=128"
+  },
+  {
+   "id": "vecasa",
+   "nameEn": "Vecasa",
+   "nameAr": "ڤيكاسا",
+   "homepage": "https://vecasakw.com/en",
+   "group": "LOCAL",
+   "method": "LINK_ONLY",
+   "searchUrl": "https://vecasakw.com/en/search?q={query}&keyword={query}",
+   "categories": [
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=vecasakw.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
+  },
+  {
+   "id": "naya",
+   "nameEn": "Naya Store",
+   "nameAr": "نايا ستور",
+   "homepage": "https://nayastore.app/",
+   "group": "LOCAL",
+   "method": "LINK_ONLY",
+   "searchUrl": "https://nayastore.app/",
+   "categories": [
+    "home"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=nayastore.app&sz=128"
+  },
+  {
    "id": "ashya2",
    "nameEn": "Ashyaa",
    "nameAr": "أشياء",
@@ -2642,6 +2882,20 @@
     "sports"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.tradeinn.com&sz=128"
+  },
+  {
+   "id": "microless",
+   "nameEn": "Microless",
+   "nameAr": "مايكروليس",
+   "homepage": "https://kuwait.microless.com/",
+   "group": "INTERNATIONAL",
+   "method": "HTML",
+   "searchUrl": "https://kuwait.microless.com/search/?query={query}",
+   "categories": [
+    "electronics",
+    "gaming"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=kuwait.microless.com&sz=128"
   },
   {
    "id": "amazon",
