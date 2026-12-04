@@ -2696,10 +2696,10 @@
    "id": "smq",
    "nameEn": "SMQ",
    "nameAr": "إس إم كيو",
-   "homepage": "https://www.smqkw.com/",
+   "homepage": "https://www.smqkw.com/en/",
    "group": "LOCAL",
    "method": "WEBVIEW",
-   "searchUrl": "https://www.smqkw.com/products/search?keyword={query}",
+   "searchUrl": "https://www.smqkw.com/en/products/search?keyword={query}",
    "categories": [
     "electronics",
     "phones"

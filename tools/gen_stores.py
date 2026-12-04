@@ -179,7 +179,7 @@ S = [
     shopify("aljeraiwi","Aljeraiwi Store","الجريوي ستور","https://aljeraiwistore.com/ar",["home"]),
     shopify("tswq","Tswq Store","تسوق ستور","https://tswqstore.com/",["electronics","phones"],locale="/en"),
     page("8souq","8 Souq","ايت سوق","https://8souq.com/","https://8souq.com/?s={query}&post_type=product","HTML",["marketplaces"]),
-    page("smq","SMQ","إس إم كيو","https://www.smqkw.com/","https://www.smqkw.com/products/search?keyword={query}","WEBVIEW",["electronics","phones"]),
+    page("smq","SMQ","إس إم كيو","https://www.smqkw.com/en/","https://www.smqkw.com/en/products/search?keyword={query}","WEBVIEW",["electronics","phones"]),
     page("union","Union Electronics","يونيون إلكترونيكس","https://www.unionelectronics.store/kw/ar/","https://www.unionelectronics.store/kw/ar/search?q={query}","WEBVIEW",["electronics","home"]),
     page("vecasa","Vecasa","ڤيكاسا","https://vecasakw.com/en","https://vecasakw.com/en/search?q={query}&keyword={query}","LINK_ONLY",["home"]),
     page("naya","Naya Store","نايا ستور","https://nayastore.app/","https://nayastore.app/","LINK_ONLY",["home"]),
