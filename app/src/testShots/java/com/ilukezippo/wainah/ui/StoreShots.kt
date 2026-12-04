@@ -40,7 +40,7 @@ import java.math.BigDecimal
 
 /**
  * Renders app screens with sample products for the README and website. Output: app/build/store/.
- * Run: WAINAH_SHOTS=1 gradle :app:testDebugUnitTest --tests "*StoreShots*", then python3 tools/frame_shots.py.
+ * Lives in src/testShots (only built with WAINAH_SHOTS=1). Run: WAINAH_SHOTS=1 gradle :app:testDebugUnitTest --tests "*StoreShots*", then python3 tools/frame_shots.py.
  * Product names and prices are made-up examples; store logos show as the app's letter tiles (no network here).
  */
 @RunWith(RobolectricTestRunner::class)

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Perfumes category** with 18 stores
+- New perfume stores: The Perfume Smell, Perfumes Kuwait, Alshaya Perfumes, Details, CZAR, Ajmal, Wholesale KW, Stardust, Reef, Swiss Arabian, Sedra, Mubkhar, and Lattafa (ships from the UAE, prices converted from dirhams)
+- Fixed: the "In stock" label broke into single letters beside long store names
+- Fixed: product names with codes such as "&#8211;" from some stores
+
 ## 1.1 — 2026-12-03
 
 - **149 stores** (was 56), with deema / Taly pay-later info for 38 of them

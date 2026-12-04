@@ -7,7 +7,7 @@ CATS = [
  ("groceries","Groceries","بقالة","grocery"),("fashion","Fashion","أزياء","checkroom"),
  ("sports","Sports","رياضة","sports"),("home","Home & Furniture","المنزل والأثاث","chair"),
  ("books-office","Books & Office","كتب ومكتب","book"),("gaming","Gaming","ألعاب","gamepad"),
- ("beauty","Beauty","تجميل","spa"),("marketplaces","Marketplaces","متاجر شاملة","store"),
+ ("beauty","Beauty","تجميل","spa"),("perfumes","Perfumes","عطور","perfume"),("marketplaces","Marketplaces","متاجر شاملة","store"),
 ]
 
 def logo(home): return f"https://www.google.com/s2/favicons?domain={urlparse(home).netloc}&sz=128"
@@ -79,7 +79,7 @@ S = [
  page("homecentre","Home Centre","هوم سنتر","https://www.homecentre.com/kw/en/","https://www.homecentre.com/kw/en/search?q={query}","HTML",["home"]),
  page("centrepoint","Centrepoint","سنتربوينت","https://www.centrepointstores.com/kw/en/","https://www.centrepointstores.com/kw/en/search?q={query}","HTML",["fashion","beauty","home"]),
  page("max","Max Fashion","ماكس","https://www.maxfashion.com/kw/en/","https://www.maxfashion.com/kw/en/search?q={query}","HTML",["fashion"]),
- page("sephora","Sephora","سيفورا","https://www.sephora.me/kw-en/","https://www.sephora.me/kw-en/search?q={query}","HTML",["beauty"]),
+ page("sephora","Sephora","سيفورا","https://www.sephora.me/kw-en/","https://www.sephora.me/kw-en/search?q={query}","HTML",["beauty","perfumes"]),
  page("namshi","Namshi","نمشي","https://www.namshi.com/kuwait-en/","https://www.namshi.com/kuwait-en/search?q={query}","HTML",["fashion","beauty","sports"],"INTERNATIONAL"),
  shopify("anker","Anker Kuwait","أنكر الكويت","https://ankerkuwait.com/",["electronics","phones"]),
  shopify("saifalnajmi","Saif Al Najmi","سيف النجمي","https://www.saifalnajmi.com/",["electronics","phones","gaming","home"]),
@@ -108,9 +108,9 @@ S = [
  page("kokonano","Kokonano","كوكونانو","https://kokonano.com/","https://kokonano.com/index.php?route=product/search&search={query}","HTML",["marketplaces","electronics","home"]),
 # --- batch 2026-11-30 b (held for v1.1)
  shopify("saffaar","Saffaar","صفار","https://saffaar.com/",["home","sports"]),
- shopify("tripleoud","Triple Oud","تربل عود","https://tripleoud.com/",["beauty"],locale="/en"),
- shopify("afnan","Afnan Perfumes","عطور أفنان","https://kw.afnan.com/",["beauty"]),
- shopify("souqscent","Souq Scent","سوق سنت","https://kw.souqscent.com/",["beauty"]),
+ shopify("tripleoud","Triple Oud","تربل عود","https://tripleoud.com/",["perfumes","beauty"],locale="/en"),
+ shopify("afnan","Afnan Perfumes","عطور أفنان","https://kw.afnan.com/",["perfumes","beauty"]),
+ shopify("souqscent","Souq Scent","سوق سنت","https://kw.souqscent.com/",["perfumes","beauty"]),
  shopify("goodgame","Good Game","جود جيم","https://goodgamekw.com/",["gaming"]),
  shopify("complexq8","Q8 Complex","كيو 8 كومبلكس","https://complexq8.com/",["gaming"]),
  shopify("bumbum","BumBum","بم بم","https://mybumbum.com/",["home"]),
@@ -159,7 +159,7 @@ S = [
  page("opensooq","OpenSooq","السوق المفتوح","https://kw.opensooq.com/ar","https://kw.opensooq.com/ar/find?term={query}","WEBVIEW",["marketplaces"]),
  page("aabworld","AAB World","إيه إيه بي وورلد","https://aabworld.com/","https://aabworld.com/catalogsearch/result/?q={query}","WEBVIEW",["electronics"]),
  page("gstore","G Store","جي ستور","https://www.gstoreq8.com/","https://www.gstoreq8.com/?dispatch=products.search&match=all&subcats=Y&pname=Y&search_performed=Y&q={query}","WEBVIEW",["electronics","phones","gaming"]),
- page("boutiqaat","Boutiqaat","بوتيكات","https://www.boutiqaat.com/en-kw","https://www.boutiqaat.com/en-kw/women/catalogsearch/?q={query}","WEBVIEW",["beauty","fashion"]),
+ page("boutiqaat","Boutiqaat","بوتيكات","https://www.boutiqaat.com/en-kw","https://www.boutiqaat.com/en-kw/women/catalogsearch/?q={query}","WEBVIEW",["beauty","fashion","perfumes"]),
  page("furdtk","Furdtk","فرضتك","https://furdtk.com/en","https://furdtk.com/en/shop?search={query}","HTML",["groceries"]),
  shopify("gtex","GTEX","جي تكس","https://gtex-kw.com/",["home","electronics"],locale="/en"),
  page("dealatcity","Deal at City","ديل أت سيتي","https://dealatcity.com/en","https://dealatcity.com/en/products?keyword={query}","WEBVIEW",["marketplaces","electronics","home"]),
@@ -182,6 +182,19 @@ S = [
     page("smq","SMQ","إس إم كيو","https://www.smqkw.com/en/","https://www.smqkw.com/en/products/search?keyword={query}","WEBVIEW",["electronics","phones"]),
     page("union","Union Electronics","يونيون إلكترونيكس","https://www.unionelectronics.store/kw/ar/","https://www.unionelectronics.store/kw/ar/search?q={query}","WEBVIEW",["electronics","home"]),
     page("vecasa","Vecasa","ڤيكاسا","https://vecasakw.com/en","https://vecasakw.com/en/search?q={query}&keyword={query}","LINK_ONLY",["home"]),
+    # Perfumes (checked in the browser 2026-12-04)
+    page("tps","The Perfume Smell","ذا بيرفيوم سمل","https://www.theperfumesmell.com/","https://www.theperfumesmell.com/search/{query}","WEBVIEW",["perfumes","beauty"]),
+    page("perfumeskw","Perfumes Kuwait","عطور الكويت","https://www.perfumeskuwait.com/","https://www.perfumeskuwait.com/?s={query}&post_type=product","HTML",["perfumes","beauty"]),
+    shopify("alshayaperfumes","Alshaya Perfumes","عطور الشايع","https://alshayaperfumes.com/",["perfumes","beauty"],locale="/en"),
+    shopify("details","Details Perfumes","عطور ديتيلز","https://www.detailsper.com/",["perfumes","beauty"],locale="/en"),
+    page("czar","CZAR","كزار","https://shop.czar.com.kw/","https://shop.czar.com.kw/","LINK_ONLY",["perfumes","beauty"]),
+    page("ajmal","Ajmal Perfumes","عطور أجمل","https://ar-kwt.ajmal.com/","https://ar-kwt.ajmal.com/searchResult?keyword={query}","HTML",["perfumes","beauty"]),
+    shopify("wholesalekw","Wholesale KW","هول سيل الكويت","https://wholesalekw.com/",["perfumes","beauty"]),
+    page("stardust","Stardust Perfume","ستاردست","https://stardustperfume.com/","https://stardustperfume.com/?s={query}&post_type=product","HTML",["perfumes","beauty"]),
+    page("reef","Reef Perfumes","عطور ريف","https://kw.reefperfumes.com/ar","https://kw.reefperfumes.com/ar/search?q={query}","HTML",["perfumes","beauty"]),
+    shopify("swissarabian","Swiss Arabian","سويس أربيان","https://kw.swissarabian.com/",["perfumes","beauty"]),
+    page("sedra","Sedra Perfumes","عطور سدرة","https://www.sedraperfumes.com/","https://www.sedraperfumes.com/shop?search={query}","HTML",["perfumes","beauty"]),
+    shopify("mubkhar","Mubkhar","مبخر","https://kw.mubkhar.com/",["perfumes","beauty"]),
     shopify("ashya2","Ashyaa","أشياء","https://www.ashya2stores.com/en",["marketplaces","home"],locale="/en"),
  page("noon","noon","نون","https://www.noon.com/kuwait-en/","https://www.noon.com/kuwait-en/search/?q={query}","WEBVIEW",["marketplaces","electronics","phones","fashion","beauty","home"],"INTERNATIONAL"),
  page("ubuy","Ubuy","يوباي","https://www.a.ubuy.com.kw/en/","https://www.a.ubuy.com.kw/en/search/?q={query}","WEBVIEW",["marketplaces","electronics"],"INTERNATIONAL"),
@@ -190,6 +203,12 @@ S = [
  page("newegg","Newegg","نيوإيج","https://www.newegg.com/global/kw-en/","https://www.newegg.com/p/pl?d={query}","LINK_ONLY",["electronics","gaming"],"INTERNATIONAL"),
  page("bikeinn","Bikeinn (Tradeinn)","بايك إن","https://www.tradeinn.com/bikeinn/en","https://www.tradeinn.com/bikeinn/en","LINK_ONLY",["sports"],"INTERNATIONAL"),
  page("motardinn","Motardinn (Tradeinn)","موتارد إن","https://www.tradeinn.com/motardinn/en","https://www.tradeinn.com/motardinn/en","LINK_ONLY",["sports"],"INTERNATIONAL"),
+    # Lattafa's own shop (UAE): WooCommerce product feed, prices in dirhams; ships to Kuwait.
+    dict(id="lattafa", nameEn="Lattafa", nameAr="لطافة", homepage="https://lattafa.com/", group="INTERNATIONAL", method="API",
+         categories=["perfumes","beauty"], currency="AED",
+         searchUrl="https://lattafa.com/wp-json/wc/store/v1/products?search={query}&per_page=20",
+         fields=dict(items="", name="name", price="prices.price", oldPrice="prices.regular_price", image="images.0.src",
+                     link="permalink", inStock="is_in_stock", inStockTrue=["true"], priceScale=0)),
  page("microless","Microless","مايكروليس","https://kuwait.microless.com/","https://kuwait.microless.com/search/?query={query}","HTML",["electronics","gaming"],group="INTERNATIONAL"),
     page("amazon","Amazon","أمازون","https://www.amazon.com/","https://www.amazon.com/s?k={query}","LINK_ONLY",["marketplaces","electronics","books-office"],"INTERNATIONAL"),
  page("temu","Temu","تيمو","https://www.temu.com/","https://www.temu.com/search_result.html?search_key={query}","LINK_ONLY",["marketplaces","fashion","home"],"INTERNATIONAL"),
@@ -212,12 +231,14 @@ PAY_LATER = {
     "abyat": ["deema", "taly"],
     "burhani": ["deema"], "outdoor": ["taly"],
     "ikea": ["deema"], "ubuy": ["deema"], "taw9eel": ["deema"], "aabworld": ["deema"],
-    "smq": ["deema"], "firefly": ["taly"], "jamali": ["taly"], "alebdaa": ["taly"], "vecasa": ["deema"]
+    "smq": ["deema"], "firefly": ["taly"], "jamali": ["taly"], "alebdaa": ["taly"], "vecasa": ["deema"],
+    "tps": ["deema", "taly"], "alshayaperfumes": ["deema"], "ajmal": ["deema"], "reef": ["deema"],
+    "sedra": ["taly"], "mubkhar": ["deema"]
 }
 for st in S:
     if st["id"] in PAY_LATER: st["payLater"] = PAY_LATER[st["id"]]
 
-out = dict(version=3, categories=[dict(id=a,nameEn=b,nameAr=c,icon=d) for a,b,c,d in CATS], stores=S)
+out = dict(version=4, categories=[dict(id=a,nameEn=b,nameAr=c,icon=d) for a,b,c,d in CATS], stores=S)
 txt = json.dumps(out, ensure_ascii=False, indent=1)
 open("recipes/stores.json","w").write(txt)
 shutil.copy("recipes/stores.json","app/src/main/assets/stores.json")

@@ -5,6 +5,8 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
 }
 
+val renderShots = System.getenv("WAINAH_SHOTS") == "1"
+
 android {
     applicationVariants.all {
         outputs.all {
@@ -46,6 +48,7 @@ android {
     kotlinOptions { jvmTarget = "17" }
     buildFeatures { compose = true; buildConfig = true }
     androidResources { generateLocaleConfig = true }
+    if (renderShots) sourceSets["test"].apply { java.srcDir("src/testShots/java"); resources.srcDir("src/testShots/resources") }
     testOptions {
         unitTests.isReturnDefaultValues = true
         unitTests.isIncludeAndroidResources = true
@@ -76,10 +79,13 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.coroutines.test)
     testImplementation(libs.mockwebserver)
-    testImplementation("org.robolectric:robolectric:4.14.1")
-    testImplementation("androidx.work:work-testing:2.10.0")
-    testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.43.0")
-    testImplementation("io.github.takahirom.roborazzi:roborazzi:1.43.0")
-    testImplementation("androidx.compose.ui:ui-test-junit4")
-    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    // Screenshot tools (large downloads) only when rendering screenshots: WAINAH_SHOTS=1.
+    if (renderShots) {
+        testImplementation("org.robolectric:robolectric:4.14.1")
+        testImplementation("androidx.work:work-testing:2.10.0")
+        testImplementation("io.github.takahirom.roborazzi:roborazzi-compose:1.43.0")
+        testImplementation("io.github.takahirom.roborazzi:roborazzi:1.43.0")
+        testImplementation("androidx.compose.ui:ui-test-junit4")
+        debugImplementation("androidx.compose.ui:ui-test-manifest")
+    }
 }

@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Type it once. See every store in Kuwait that sells it.</b><br>
-  A free, ad-free shopping search for Android: 149 Kuwaiti and international stores in one app, with live prices you can sort and filter.
+  A free, ad-free shopping search for Android: 162 Kuwaiti and international stores in one app, with live prices you can sort and filter.
 </p>
 
 <p align="center">
@@ -60,7 +60,7 @@ Finding who sells something in Kuwait — and who sells it cheapest — means op
 
 ## What's new in 1.1
 
-- **149 stores** (was 56), and a fix for stores that had stopped answering
+- **162 stores** (was 56), and a fix for stores that had stopped answering
 - **One screen:** search, filters and results together; search again without going back
 - **Saved items with price alerts:** a daily check tells you when a saved product gets cheaper or is back in stock
 - **Find in Wainah:** share a product from another app to compare it across every store
@@ -115,7 +115,7 @@ Everything that changed is in the [changelog](CHANGELOG.md).
 
 ## Stores
 
-### In Kuwait (135)
+### In Kuwait (147)
 
 | Store (website) | الاسم | Search | Pay later | Categories |
 |---|---|---|---|---|
@@ -165,7 +165,7 @@ Everything that changed is in the [changelog](CHANGELOG.md).
 | [Home Centre](https://www.homecentre.com/kw/en/) | هوم سنتر | ✅ in results |  | Home & Furniture |
 | [Centrepoint](https://www.centrepointstores.com/kw/en/) | سنتربوينت | ✅ in results |  | Fashion, Beauty, Home & Furniture |
 | [Max Fashion](https://www.maxfashion.com/kw/en/) | ماكس | ✅ in results |  | Fashion |
-| [Sephora](https://www.sephora.me/kw-en/) | سيفورا | ✅ in results |  | Beauty |
+| [Sephora](https://www.sephora.me/kw-en/) | سيفورا | ✅ in results |  | Beauty, Perfumes |
 | [Anker Kuwait](https://ankerkuwait.com/) | أنكر الكويت | ✅ in results |  | Electronics, Phones |
 | [Saif Al Najmi](https://www.saifalnajmi.com/) | سيف النجمي | ✅ in results |  | Electronics, Phones, Gaming, Home & Furniture |
 | [Tech Goods](https://techgoodskw.com/) | تك جودز | ✅ in results | deema | Electronics, Phones |
@@ -191,9 +191,9 @@ Everything that changed is in the [changelog](CHANGELOG.md).
 | [GameStore](https://www.gamestore.com.kw/) | جيم ستور | ✅ in results | Taly | Gaming |
 | [Kokonano](https://kokonano.com/) | كوكونانو | ✅ in results |  | Marketplaces, Electronics, Home & Furniture |
 | [Saffaar](https://saffaar.com/) | صفار | ✅ in results |  | Home & Furniture, Sports |
-| [Triple Oud](https://tripleoud.com/) | تربل عود | ✅ in results |  | Beauty |
-| [Afnan Perfumes](https://kw.afnan.com/) | عطور أفنان | ✅ in results |  | Beauty |
-| [Souq Scent](https://kw.souqscent.com/) | سوق سنت | ✅ in results |  | Beauty |
+| [Triple Oud](https://tripleoud.com/) | تربل عود | ✅ in results |  | Perfumes, Beauty |
+| [Afnan Perfumes](https://kw.afnan.com/) | عطور أفنان | ✅ in results |  | Perfumes, Beauty |
+| [Souq Scent](https://kw.souqscent.com/) | سوق سنت | ✅ in results |  | Perfumes, Beauty |
 | [Good Game](https://goodgamekw.com/) | جود جيم | ✅ in results |  | Gaming |
 | [Q8 Complex](https://complexq8.com/) | كيو 8 كومبلكس | ✅ in results |  | Gaming |
 | [BumBum](https://mybumbum.com/) | بم بم | ✅ in results |  | Home & Furniture |
@@ -236,7 +236,7 @@ Everything that changed is in the [changelog](CHANGELOG.md).
 | [OpenSooq](https://kw.opensooq.com/ar) | السوق المفتوح | ✅ in results |  | Marketplaces |
 | [AAB World](https://aabworld.com/) | إيه إيه بي وورلد | ✅ in results | deema | Electronics |
 | [G Store](https://www.gstoreq8.com/) | جي ستور | ✅ in results |  | Electronics, Phones, Gaming |
-| [Boutiqaat](https://www.boutiqaat.com/en-kw) | بوتيكات | ✅ in results |  | Beauty, Fashion |
+| [Boutiqaat](https://www.boutiqaat.com/en-kw) | بوتيكات | ✅ in results |  | Beauty, Fashion, Perfumes |
 | [Furdtk](https://furdtk.com/en) | فرضتك | ✅ in results |  | Groceries |
 | [GTEX](https://gtex-kw.com/) | جي تكس | ✅ in results |  | Home & Furniture, Electronics |
 | [Deal at City](https://dealatcity.com/en) | ديل أت سيتي | ✅ in results |  | Marketplaces, Electronics, Home & Furniture |
@@ -253,9 +253,21 @@ Everything that changed is in the [changelog](CHANGELOG.md).
 | [SMQ](https://www.smqkw.com/en/) | إس إم كيو | ✅ in results | deema | Electronics, Phones |
 | [Union Electronics](https://www.unionelectronics.store/kw/ar/) | يونيون إلكترونيكس | ✅ in results |  | Electronics, Home & Furniture |
 | [Vecasa](https://vecasakw.com/en) | ڤيكاسا | ↗ opens the store | deema | Home & Furniture |
+| [The Perfume Smell](https://www.theperfumesmell.com/) | ذا بيرفيوم سمل | ✅ in results | deema + Taly | Perfumes, Beauty |
+| [Perfumes Kuwait](https://www.perfumeskuwait.com/) | عطور الكويت | ✅ in results |  | Perfumes, Beauty |
+| [Alshaya Perfumes](https://alshayaperfumes.com/) | عطور الشايع | ✅ in results | deema | Perfumes, Beauty |
+| [Details Perfumes](https://www.detailsper.com/) | عطور ديتيلز | ✅ in results |  | Perfumes, Beauty |
+| [CZAR](https://shop.czar.com.kw/) | كزار | ↗ opens the store |  | Perfumes, Beauty |
+| [Ajmal Perfumes](https://ar-kwt.ajmal.com/) | عطور أجمل | ✅ in results | deema | Perfumes, Beauty |
+| [Wholesale KW](https://wholesalekw.com/) | هول سيل الكويت | ✅ in results |  | Perfumes, Beauty |
+| [Stardust Perfume](https://stardustperfume.com/) | ستاردست | ✅ in results |  | Perfumes, Beauty |
+| [Reef Perfumes](https://kw.reefperfumes.com/ar) | عطور ريف | ✅ in results | deema | Perfumes, Beauty |
+| [Swiss Arabian](https://kw.swissarabian.com/) | سويس أربيان | ✅ in results |  | Perfumes, Beauty |
+| [Sedra Perfumes](https://www.sedraperfumes.com/) | عطور سدرة | ✅ in results | Taly | Perfumes, Beauty |
+| [Mubkhar](https://kw.mubkhar.com/) | مبخر | ✅ in results | deema | Perfumes, Beauty |
 | [Ashyaa](https://www.ashya2stores.com/en) | أشياء | ✅ in results |  | Marketplaces, Home & Furniture |
 
-### Ships to Kuwait (14)
+### Ships to Kuwait (15)
 
 | Store (website) | الاسم | Search | Pay later | Categories |
 |---|---|---|---|---|
@@ -267,6 +279,7 @@ Everything that changed is in the [changelog](CHANGELOG.md).
 | [Newegg](https://www.newegg.com/global/kw-en/) | نيوإيج | ↗ opens the store |  | Electronics, Gaming |
 | [Bikeinn (Tradeinn)](https://www.tradeinn.com/bikeinn/en) | بايك إن | ↗ opens the store |  | Sports |
 | [Motardinn (Tradeinn)](https://www.tradeinn.com/motardinn/en) | موتارد إن | ↗ opens the store |  | Sports |
+| [Lattafa](https://lattafa.com/) | لطافة | ✅ in results |  | Perfumes, Beauty |
 | [Microless](https://kuwait.microless.com/) | مايكروليس | ✅ in results |  | Electronics, Gaming |
 | [Amazon](https://www.amazon.com/) | أمازون | ↗ opens the store |  | Marketplaces, Electronics, Books & Office |
 | [Temu](https://www.temu.com/) | تيمو | ↗ opens the store |  | Marketplaces, Fashion, Home & Furniture |

@@ -60,6 +60,13 @@ class JsonExtractorTest {
         assertEquals(1, JsonExtractor.extract(b, rr).size)
     }
 
+    @Test fun wooFeedNamesDecodeHtmlCodes() {
+        // WooCommerce's product feed (Lattafa) sends names with HTML codes: "&#8211;" is an en dash.
+        val woo = recipe(Method.API, FieldMap(items = "", name = "name", price = "prices.price", link = "permalink"))
+        val body = """[{"name":"Badee AL Oud &#8211; Air Freshener &amp; More","prices":{"price":"12"},"permalink":"https://shop.com/p/1"}]"""
+        assertEquals("Badee AL Oud \u2013 Air Freshener & More", JsonExtractor.extract(body, woo).single().name)
+    }
+
     @Test fun garbageGivesEmpty() = assertTrue(JsonExtractor.extract("<html>blocked</html>", r).isEmpty())
 }
 

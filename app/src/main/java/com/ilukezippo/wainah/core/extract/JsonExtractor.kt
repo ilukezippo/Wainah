@@ -16,7 +16,9 @@ object JsonExtractor {
         val root = runCatching { Json.parseToJsonElement(body) }.getOrNull() ?: return emptyList()
         val items = path(root, f.items) as? JsonArray ?: return emptyList()
         return items.mapNotNull { item ->
-            val name = text(item, f.name)?.trim()?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+            // Some feeds (WooCommerce) send names with HTML codes such as "&#8211;" and "&amp;".
+            val name = text(item, f.name)?.let { if ('&' in it) org.jsoup.parser.Parser.unescapeEntities(it, false) else it }
+                ?.trim()?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
             val url = prefixed(f.linkPrefix ?: recipe.homepage, text(item, f.link))?.plus(f.linkSuffix.orEmpty()) ?: return@mapNotNull null
             // "a|b": the first field with a price above zero (e.g. sale price, else regular price).
             val price = f.price.split('|').firstNotNullOfOrNull { p ->

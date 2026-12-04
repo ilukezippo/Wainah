@@ -1,5 +1,5 @@
 {
- "version": 3,
+ "version": 4,
  "categories": [
   {
    "id": "electronics",
@@ -54,6 +54,12 @@
    "nameEn": "Beauty",
    "nameAr": "تجميل",
    "icon": "spa"
+  },
+  {
+   "id": "perfumes",
+   "nameEn": "Perfumes",
+   "nameAr": "عطور",
+   "icon": "perfume"
   },
   {
    "id": "marketplaces",
@@ -954,7 +960,8 @@
    "method": "HTML",
    "searchUrl": "https://www.sephora.me/kw-en/search?q={query}",
    "categories": [
-    "beauty"
+    "beauty",
+    "perfumes"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.sephora.me&sz=128"
   },
@@ -1566,6 +1573,7 @@
    "group": "LOCAL",
    "method": "API",
    "categories": [
+    "perfumes",
     "beauty"
    ],
    "searchUrl": "https://tripleoud.com/en/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
@@ -1592,6 +1600,7 @@
    "group": "LOCAL",
    "method": "API",
    "categories": [
+    "perfumes",
     "beauty"
    ],
    "searchUrl": "https://kw.afnan.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
@@ -1618,6 +1627,7 @@
    "group": "LOCAL",
    "method": "API",
    "categories": [
+    "perfumes",
     "beauty"
    ],
    "searchUrl": "https://kw.souqscent.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
@@ -2382,7 +2392,8 @@
    "searchUrl": "https://www.boutiqaat.com/en-kw/women/catalogsearch/?q={query}",
    "categories": [
     "beauty",
-    "fashion"
+    "fashion",
+    "perfumes"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.boutiqaat.com&sz=128"
   },
@@ -2740,6 +2751,258 @@
    ]
   },
   {
+   "id": "tps",
+   "nameEn": "The Perfume Smell",
+   "nameAr": "ذا بيرفيوم سمل",
+   "homepage": "https://www.theperfumesmell.com/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.theperfumesmell.com/search/{query}",
+   "categories": [
+    "perfumes",
+    "beauty"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.theperfumesmell.com&sz=128",
+   "payLater": [
+    "deema",
+    "taly"
+   ]
+  },
+  {
+   "id": "perfumeskw",
+   "nameEn": "Perfumes Kuwait",
+   "nameAr": "عطور الكويت",
+   "homepage": "https://www.perfumeskuwait.com/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://www.perfumeskuwait.com/?s={query}&post_type=product",
+   "categories": [
+    "perfumes",
+    "beauty"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.perfumeskuwait.com&sz=128"
+  },
+  {
+   "id": "alshayaperfumes",
+   "nameEn": "Alshaya Perfumes",
+   "nameAr": "عطور الشايع",
+   "homepage": "https://alshayaperfumes.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "perfumes",
+    "beauty"
+   ],
+   "searchUrl": "https://alshayaperfumes.com/en/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://alshayaperfumes.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=alshayaperfumes.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
+  },
+  {
+   "id": "details",
+   "nameEn": "Details Perfumes",
+   "nameAr": "عطور ديتيلز",
+   "homepage": "https://www.detailsper.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "perfumes",
+    "beauty"
+   ],
+   "searchUrl": "https://www.detailsper.com/en/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://www.detailsper.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=www.detailsper.com&sz=128"
+  },
+  {
+   "id": "czar",
+   "nameEn": "CZAR",
+   "nameAr": "كزار",
+   "homepage": "https://shop.czar.com.kw/",
+   "group": "LOCAL",
+   "method": "LINK_ONLY",
+   "searchUrl": "https://shop.czar.com.kw/",
+   "categories": [
+    "perfumes",
+    "beauty"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=shop.czar.com.kw&sz=128"
+  },
+  {
+   "id": "ajmal",
+   "nameEn": "Ajmal Perfumes",
+   "nameAr": "عطور أجمل",
+   "homepage": "https://ar-kwt.ajmal.com/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://ar-kwt.ajmal.com/searchResult?keyword={query}",
+   "categories": [
+    "perfumes",
+    "beauty"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=ar-kwt.ajmal.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
+  },
+  {
+   "id": "wholesalekw",
+   "nameEn": "Wholesale KW",
+   "nameAr": "هول سيل الكويت",
+   "homepage": "https://wholesalekw.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "perfumes",
+    "beauty"
+   ],
+   "searchUrl": "https://wholesalekw.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://wholesalekw.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=wholesalekw.com&sz=128"
+  },
+  {
+   "id": "stardust",
+   "nameEn": "Stardust Perfume",
+   "nameAr": "ستاردست",
+   "homepage": "https://stardustperfume.com/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://stardustperfume.com/?s={query}&post_type=product",
+   "categories": [
+    "perfumes",
+    "beauty"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=stardustperfume.com&sz=128"
+  },
+  {
+   "id": "reef",
+   "nameEn": "Reef Perfumes",
+   "nameAr": "عطور ريف",
+   "homepage": "https://kw.reefperfumes.com/ar",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://kw.reefperfumes.com/ar/search?q={query}",
+   "categories": [
+    "perfumes",
+    "beauty"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=kw.reefperfumes.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
+  },
+  {
+   "id": "swissarabian",
+   "nameEn": "Swiss Arabian",
+   "nameAr": "سويس أربيان",
+   "homepage": "https://kw.swissarabian.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "perfumes",
+    "beauty"
+   ],
+   "searchUrl": "https://kw.swissarabian.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://kw.swissarabian.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=kw.swissarabian.com&sz=128"
+  },
+  {
+   "id": "sedra",
+   "nameEn": "Sedra Perfumes",
+   "nameAr": "عطور سدرة",
+   "homepage": "https://www.sedraperfumes.com/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://www.sedraperfumes.com/shop?search={query}",
+   "categories": [
+    "perfumes",
+    "beauty"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.sedraperfumes.com&sz=128",
+   "payLater": [
+    "taly"
+   ]
+  },
+  {
+   "id": "mubkhar",
+   "nameEn": "Mubkhar",
+   "nameAr": "مبخر",
+   "homepage": "https://kw.mubkhar.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "perfumes",
+    "beauty"
+   ],
+   "searchUrl": "https://kw.mubkhar.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://kw.mubkhar.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=kw.mubkhar.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
+  },
+  {
    "id": "ashya2",
    "nameEn": "Ashyaa",
    "nameAr": "أشياء",
@@ -2869,6 +3132,34 @@
     "sports"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.tradeinn.com&sz=128"
+  },
+  {
+   "id": "lattafa",
+   "nameEn": "Lattafa",
+   "nameAr": "لطافة",
+   "homepage": "https://lattafa.com/",
+   "group": "INTERNATIONAL",
+   "method": "API",
+   "categories": [
+    "perfumes",
+    "beauty"
+   ],
+   "currency": "AED",
+   "searchUrl": "https://lattafa.com/wp-json/wc/store/v1/products?search={query}&per_page=20",
+   "fields": {
+    "items": "",
+    "name": "name",
+    "price": "prices.price",
+    "oldPrice": "prices.regular_price",
+    "image": "images.0.src",
+    "link": "permalink",
+    "inStock": "is_in_stock",
+    "inStockTrue": [
+     "true"
+    ],
+    "priceScale": 0
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=lattafa.com&sz=128"
   },
   {
    "id": "microless",
