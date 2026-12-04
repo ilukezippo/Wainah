@@ -64,6 +64,13 @@ class RecipeRepositoryTest {
         assertEquals(listOf("new"), repo.current().map { it.id })
     }
 
+    @Test fun newAppBuildWinsOverCachedListOfSameVersion() {
+        // Cached from an older app's download, same version number as the new app's built-in list.
+        val cache = MemStore().apply { put("recipes_json", file(1, store("xcite"))) }
+        val repo = RecipeRepository({ file(1, store("xcite"), store("blink")) }, { null }, cache)
+        assertEquals(listOf("xcite", "blink"), repo.current().map { it.id })
+    }
+
     @Test fun storeNameSearch() {
         val stores = listOf(
             StoreRecipe("xcite", "Xcite", "اكسايت", "", "https://www.xcite.com/", Group.LOCAL, method = Method.API),

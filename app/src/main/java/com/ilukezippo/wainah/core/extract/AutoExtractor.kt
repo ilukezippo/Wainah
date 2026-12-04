@@ -13,7 +13,8 @@ import org.jsoup.nodes.Element
  * the most common card shape wins (drops header cart totals, banners, etc.).
  */
 object AutoExtractor {
-    private const val CUR = """(?:KWD|K\.?D\.?|د\s?\.?\s?ك|دينار)"""
+    // "د.ك", "د ك", "د. ك" — but not د+ك inside a word ("عندك", "دكان").
+    private const val CUR = """(?:KWD|K\.?D\.?|(?<![\u0621-\u064A])د(?:\s*\.\s*|\s+)ك(?![\u0621-\u064A])|دينار)"""
     private const val NUM = """[\d٠-٩][\d.,٫٬]*"""
     private val price = Regex("""(?i)(?<![A-Za-z])$CUR\s*$NUM|$NUM\s*$CUR(?![A-Za-z])""")
     private val skipImg = Regex("""(?i)placeholder|\.svg|icon|logo|wishlist|badge|sprite|loader|spinner|blank\.|label|ribbon|sticker|campaign|/tag|flag""")

@@ -217,7 +217,7 @@ PAY_LATER = {
 for st in S:
     if st["id"] in PAY_LATER: st["payLater"] = PAY_LATER[st["id"]]
 
-out = dict(version=2, categories=[dict(id=a,nameEn=b,nameAr=c,icon=d) for a,b,c,d in CATS], stores=S)
+out = dict(version=3, categories=[dict(id=a,nameEn=b,nameAr=c,icon=d) for a,b,c,d in CATS], stores=S)
 txt = json.dumps(out, ensure_ascii=False, indent=1)
 open("recipes/stores.json","w").write(txt)
 shutil.copy("recipes/stores.json","app/src/main/assets/stores.json")

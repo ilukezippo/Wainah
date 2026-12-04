@@ -38,7 +38,8 @@ class RecipeRepository(
     private fun load(): RecipeFile {
         val b = parse(bundled()) ?: RecipeFile(0, emptyList(), emptyList())
         val c = cache.get(CACHE_KEY)?.let(::parse)
-        return if (c != null && c.version >= b.version) c else b
+        // Same version: the list built into this app is at least as new as one an older app downloaded.
+        return if (c != null && c.version > b.version) c else b
     }
 
     companion object {

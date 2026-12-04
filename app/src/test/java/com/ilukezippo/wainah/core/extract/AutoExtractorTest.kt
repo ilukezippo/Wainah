@@ -246,6 +246,22 @@ class AutoExtractorTest {
         val out = AutoExtractor.extract("<html><body><ul class=\"products\">${c(1)}${c(2)}</ul></body></html>", "https://pckuwait.com/?s=laptop+fan", recipe)
         assertEquals(listOf("https://pckuwait.com/product/thermaltake-n001/", "https://pckuwait.com/product/thermaltake-n002/"), out.map { it.url })
     }
+
+    @Test fun arabicWordsContainingDalKafAreNotPrices() {
+        // "عندك" / "دكان" contain د+ك but are words, not the dinar sign.
+        val tile = { id: String, extra: String -> """<a href="/p/$id"><img src="https://x.example/$id.jpg"><h3>Item $id</h3><p>$extra</p><span>5 KD</span></a>""" }
+        val html = "<html><body>" + tile("a", "عندك 3 ألوان") + tile("b", "4 دكاكين") + "</body></html>"
+        val out = AutoExtractor.extract(html, "https://x.example/search?q=item", recipe)
+        assertEquals(listOf("5", "5"), out.map { it.price?.stripTrailingZeros()?.toPlainString() })
+    }
+
+    @Test fun dinarSignWithDotOrSpace() {
+        listOf("7 د.ك", "7 د ك", "7 د. ك", "د.ك 7").forEach { label ->
+            val html = """<html><body><a href="/p/1"><img src="https://x.example/1.jpg"><h3>Thing</h3><span>$label</span></a><a href="/p/2"><img src="https://x.example/2.jpg"><h3>Other</h3><span>$label</span></a></body></html>"""
+            val out = AutoExtractor.extract(html, "https://x.example/search?q=t", recipe)
+            assertEquals(label, "7", out.firstOrNull()?.price?.stripTrailingZeros()?.toPlainString())
+        }
+    }
 }
 
 class JsonExtractorExtrasTest {
