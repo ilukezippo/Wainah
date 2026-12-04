@@ -221,6 +221,20 @@ class AutoExtractorTest {
         assertEquals(listOf("https://tbarkstore.com/collections/all/products/fan-1", "https://tbarkstore.com/collections/all/products/fan-2"), out.map { it.url })
     }
 
+    @Test fun unionElectronicsSpacedDinarAndPriceNextToOldPrice() {
+        // Union Electronics (Salesforce): "11.500 د ك" written beside the crossed-out "15 د ك" in the same <p>.
+        val tile = { id: String, price: String -> """<a class="chakra-link" data-testid="sf-product-tile-$id" href="/kw/ar/product/$id"><div class="product product-tile">
+            <figure><picture><img alt="Fan $id" src="https://bmcg.example/$id.jpg"></picture></figure>
+            <div class="pdp-link"><span>FAKIR</span><span>فاكير $id</span></div>
+            <p class="chakra-text product-price" aria-label="price">$price</p></div></a>""" }
+        val html = "<html><body><div class=\"grid\">" + tile("SAP00000074", "<s class=\"line-through\">15 د ك</s>11.500 د ك") +
+            tile("SAP00000125", "48 د ك") + "</div></body></html>"
+        val out = AutoExtractor.extract(html, "https://www.unionelectronics.store/kw/ar/search?q=fan", recipe)
+        assertEquals(listOf("11.500", "48"), out.map { it.price?.stripTrailingZeros()?.toPlainString()?.let { p -> if (p == "11.5") "11.500" else p } })
+        assertEquals("15", out[0].oldPrice?.stripTrailingZeros()?.toPlainString())
+        assertEquals("https://www.unionelectronics.store/kw/ar/product/SAP00000074", out[0].url)
+    }
+
     @Test fun categoryLinksBeforeTheProductLinkAreSkipped() {
         // PC Kuwait (WooCommerce/Electro): each card starts with "View All, Accessories…" category tags.
         val c = { i: Int -> """<li class="product type-product instock"><div class="product-outer"><span class="loop-product-categories">

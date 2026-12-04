@@ -13,7 +13,7 @@ import org.jsoup.nodes.Element
  * the most common card shape wins (drops header cart totals, banners, etc.).
  */
 object AutoExtractor {
-    private const val CUR = """(?:KWD|K\.?D\.?|د\.ك|دينار)"""
+    private const val CUR = """(?:KWD|K\.?D\.?|د\s?\.?\s?ك|دينار)"""
     private const val NUM = """[\d٠-٩][\d.,٫٬]*"""
     private val price = Regex("""(?i)(?<![A-Za-z])$CUR\s*$NUM|$NUM\s*$CUR(?![A-Za-z])""")
     private val skipImg = Regex("""(?i)placeholder|\.svg|icon|logo|wishlist|badge|sprite|loader|spinner|blank\.|label|ribbon|sticker|campaign|/tag|flag""")
@@ -26,11 +26,7 @@ object AutoExtractor {
     fun extract(html: String, baseUrl: String, recipe: StoreRecipe): List<ProductResult> {
         val doc = runCatching { Jsoup.parse(html, baseUrl) }.getOrNull() ?: return emptyList()
         doc.select("script, style, noscript, svg").remove()
-        val priceNodes = doc.body()?.select("*").orEmpty().filter { e ->
-            val t = e.text()
-            t.length <= 40 && price.containsMatchIn(t) && e.children().none { price.containsMatchIn(it.text()) } &&
-                e.closest(oldPriceSel) == null
-        }
+        val priceNodes = doc.body()?.select("*").orEmpty().filter { priceTextOf(it) != null }
         val cards = LinkedHashSet<Element>()
         for (p in priceNodes) {
             var e: Element? = p
@@ -48,6 +44,15 @@ object AutoExtractor {
         val best = groups.values.maxBy { it.size }
         val chosen = if (best.size >= 2) best else candidates
         return chosen.mapNotNull { toResult(it, recipe) }.distinctBy { it.url }
+    }
+
+    /** The current-price text of [e], or null: the innermost element with a price that is not an old price.
+     *  "<p><s>15 KD</s>11.500 KD</p>" counts too — its own text beside the crossed-out price. */
+    private fun priceTextOf(e: Element): String? {
+        val t = e.text()
+        if (t.length > 40 || !price.containsMatchIn(t) || e.closest(oldPriceSel) != null) return null
+        if (e.children().none { price.containsMatchIn(it.text()) }) return t
+        return e.ownText().takeIf { price.containsMatchIn(it) }
     }
 
     private fun Element.isAncestorOf(other: Element): Boolean {
@@ -81,10 +86,7 @@ object AutoExtractor {
         val link = (if (card.tagName() == "a") card else productLink(card))
             ?.absUrl("href")?.takeIf { it.startsWith("http") } ?: return null
         val name = nameOf(card) ?: return null
-        val priceText = card.select("*").firstOrNull { e ->
-            price.containsMatchIn(e.text()) && e.text().length <= 40 &&
-                e.children().none { price.containsMatchIn(it.text()) } && e.closest(oldPriceSel) == null
-        }?.text()
+        val priceText = card.select("*").firstNotNullOfOrNull { priceTextOf(it) }
         val p = PriceParser.parse(priceText?.let { price.find(it)?.value })
         val old = card.select(oldPriceSel).firstNotNullOfOrNull { PriceParser.parse(it.text()) }
             ?.takeIf { p != null && it > p }

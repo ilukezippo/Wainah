@@ -182,7 +182,6 @@ S = [
     page("smq","SMQ","إس إم كيو","https://www.smqkw.com/en/","https://www.smqkw.com/en/products/search?keyword={query}","WEBVIEW",["electronics","phones"]),
     page("union","Union Electronics","يونيون إلكترونيكس","https://www.unionelectronics.store/kw/ar/","https://www.unionelectronics.store/kw/ar/search?q={query}","WEBVIEW",["electronics","home"]),
     page("vecasa","Vecasa","ڤيكاسا","https://vecasakw.com/en","https://vecasakw.com/en/search?q={query}&keyword={query}","LINK_ONLY",["home"]),
-    page("naya","Naya Store","نايا ستور","https://nayastore.app/","https://nayastore.app/","LINK_ONLY",["home"]),
     shopify("ashya2","Ashyaa","أشياء","https://www.ashya2stores.com/en",["marketplaces","home"],locale="/en"),
  page("noon","noon","نون","https://www.noon.com/kuwait-en/","https://www.noon.com/kuwait-en/search/?q={query}","WEBVIEW",["marketplaces","electronics","phones","fashion","beauty","home"],"INTERNATIONAL"),
  page("ubuy","Ubuy","يوباي","https://www.a.ubuy.com.kw/en/","https://www.a.ubuy.com.kw/en/search/?q={query}","WEBVIEW",["marketplaces","electronics"],"INTERNATIONAL"),

@@ -2740,19 +2740,6 @@
    ]
   },
   {
-   "id": "naya",
-   "nameEn": "Naya Store",
-   "nameAr": "نايا ستور",
-   "homepage": "https://nayastore.app/",
-   "group": "LOCAL",
-   "method": "LINK_ONLY",
-   "searchUrl": "https://nayastore.app/",
-   "categories": [
-    "home"
-   ],
-   "logo": "https://www.google.com/s2/favicons?domain=nayastore.app&sz=128"
-  },
-  {
    "id": "ashya2",
    "nameEn": "Ashyaa",
    "nameAr": "أشياء",

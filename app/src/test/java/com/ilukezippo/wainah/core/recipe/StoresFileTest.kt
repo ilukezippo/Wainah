@@ -13,7 +13,7 @@ class StoresFileTest {
     @Test fun allStoresParse() {
         val raw = Regex("\"id\":").findAll(assets.readText()).count() - file.categories.size
         assertEquals(raw, file.stores.size)
-        assertEquals(150, file.stores.size)
+        assertEquals(149, file.stores.size)
     }
     @Test fun idsUnique() = assertEquals(file.stores.size, file.stores.map { it.id }.toSet().size)
     @Test fun categoriesKnown() {
