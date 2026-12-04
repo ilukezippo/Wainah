@@ -45,7 +45,7 @@ import java.math.BigDecimal
  */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], qualifiers = "w400dp-h860dp-xxhdpi", application = WainahApp::class)
+@Config(sdk = [35], qualifiers = "w400dp-h860dp-xxhdpi", application = ShotsApp::class)
 class StoreShots {
     private val app: WainahApp get() = ApplicationProvider.getApplicationContext()
     private val stores: List<StoreRecipe> get() = app.recipes.current()

@@ -28,7 +28,7 @@ import java.util.concurrent.TimeUnit
 const val RECIPES_URL = "https://raw.githubusercontent.com/ilukezippo/Wainah/main/recipes/stores.json"
 const val GITHUB_URL = "https://github.com/ilukezippo/Wainah"
 
-class WainahApp : Application(), coil.ImageLoaderFactory {
+open class WainahApp : Application(), coil.ImageLoaderFactory {
     val appScope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     lateinit var http: OkHttpClient private set
     lateinit var settings: AppSettings private set
