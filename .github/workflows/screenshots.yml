@@ -25,6 +25,8 @@ jobs:
         env:
           WAINAH_SHOTS: "1"
         run: ./gradlew :app:testDebugUnitTest --tests "com.ilukezippo.wainah.ui.StoreShots" --no-daemon
+      - name: Run all tests
+        run: ./gradlew :app:testDebugUnitTest --no-daemon
       - name: Frame them and build the banner
         run: |
           pip install --quiet pillow

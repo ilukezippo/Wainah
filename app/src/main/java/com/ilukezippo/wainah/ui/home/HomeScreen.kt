@@ -120,7 +120,8 @@ fun HomeScreen(
     startInStores: Boolean = false,
     startFiltersOpen: Boolean = false,
 ) {
-    var productQuery by rememberSaveable { mutableStateOf("") }
+    // Starts with the current search, if there is one (e.g. opened from a share or a notification).
+    var productQuery by rememberSaveable { mutableStateOf(vm.textFlow.value) }
     var storeQuery by rememberSaveable { mutableStateOf("") }
     var tab by rememberSaveable { mutableStateOf<String?>(null) }
     var storeMode by rememberSaveable { mutableStateOf(startInStores) }

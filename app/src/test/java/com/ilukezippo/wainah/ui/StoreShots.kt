@@ -85,12 +85,12 @@ class StoreShots {
     )
 
     /** A finished search over every store, answered by the stores in [items]. */
-    private fun vm(text: String, items: List<ProductResult>, query: ResultsQuery = ResultsQuery()) = ResultsViewModel(app).apply {
-        val all = stores
+    private fun vm(text: String, items: List<ProductResult>, query: ResultsQuery = ResultsQuery()): ResultsViewModel {
+        val all = stores   // outside apply {}: there `stores` would be the view model's own, still empty, list
         val events = items.groupBy { it.storeId }.map { (id, list) -> SearchEvent.Results(id, list) } +
             all.map { s -> SearchEvent.Status(s.id, StoreStatus.Done(items.count { it.storeId == s.id })) } +
             SearchEvent.Progress(all.size, all.size)
-        showForPreview(text, all, events, query)
+        return ResultsViewModel(app).apply { showForPreview(text, all, events, query) }
     }
 
     private fun shot(name: String, content: @Composable () -> Unit) = captureRoboImage("build/store/$name.png") {
@@ -102,15 +102,15 @@ class StoreShots {
             history = listOf("wireless earbuds", "air fryer", "ps5", "iphone 16 case"), savedCount = savedCount,
             pinned = setOf("xcite", "blink", "noon"), startInStores = inStores, startFiltersOpen = filters)
 
-    @Test fun a_results() { val v = vm("wireless earbuds", english); shot("results") { Home(v) } }
+    @Test fun a_results() { val v = vm("wireless earbuds pro", english); shot("results") { Home(v) } }
 
     @Test fun b_grouped() {
-        val v = vm("wireless earbuds", english, ResultsQuery(groupSame = true, sort = com.ilukezippo.wainah.core.results.SortBy.PRICE_ASC))
+        val v = vm("wireless earbuds pro", english, ResultsQuery(groupSame = true))
         shot("grouped") { Home(v) }
     }
 
     @Test fun c_filters() {
-        val v = vm("wireless earbuds", english, ResultsQuery(inStockOnly = true, payLater = setOf("deema")))
+        val v = vm("wireless earbuds pro", english, ResultsQuery(inStockOnly = true, payLater = setOf("deema")))
         shot("filters") { Home(v, filters = true) }
     }
 
