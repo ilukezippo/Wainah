@@ -72,6 +72,16 @@ class ResultsViewModel(private val app: WainahApp) : ViewModel() {
     }
     fun retryableCount(): Int = model?.retryable()?.size ?: 0
 
+    /** Screenshots and previews: shows [events] for [text] as a finished search, without going online. */
+    internal fun showForPreview(text: String, shown: List<StoreRecipe>, events: List<com.ilukezippo.wainah.core.search.SearchEvent>,
+                                query: ResultsQuery = ResultsQuery()) {
+        job?.cancel()
+        _text.value = text; stores = shown
+        val m = ResultsModel(text, shown, app.converter.value).also { it.setQuery(query) }
+        events.forEach(m::onEvent)
+        model = m; _state.value = m.state
+    }
+
     fun setAtTop(top: Boolean) = update { it.setAtTop(top) }
     fun showPending() = update { it.showPending() }
     fun setQuery(q: ResultsQuery) { model?.let { it.setQuery(q); _state.value = it.state } ?: run { _state.value = _state.value.copy(query = q) } }

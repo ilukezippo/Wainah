@@ -116,11 +116,14 @@ fun HomeScreen(
     sharedText: String? = null,
     resolveShared: suspend (String) -> String? = { null },
     onSharedHandled: () -> Unit = {},
+    /** Screenshots: open on the Stores tab / with the results filters open. */
+    startInStores: Boolean = false,
+    startFiltersOpen: Boolean = false,
 ) {
     var productQuery by rememberSaveable { mutableStateOf("") }
     var storeQuery by rememberSaveable { mutableStateOf("") }
     var tab by rememberSaveable { mutableStateOf<String?>(null) }
-    var storeMode by rememberSaveable { mutableStateOf(false) }
+    var storeMode by rememberSaveable { mutableStateOf(startInStores) }
     // Products and Stores keep their own text in the shared search box.
     val query = if (storeMode) storeQuery else productQuery
     fun setQuery(v: String) { if (storeMode) storeQuery = v else productQuery = v }
@@ -222,7 +225,7 @@ fun HomeScreen(
                 }
             }
             if (showingResults) {
-                ProductResults(vm, onOpen)
+                ProductResults(vm, onOpen, startFiltersOpen = startFiltersOpen)
                 return@Column
             }
             if (!storeMode) {

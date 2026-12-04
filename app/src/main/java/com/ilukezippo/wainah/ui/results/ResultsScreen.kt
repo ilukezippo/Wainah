@@ -113,7 +113,8 @@ import java.math.BigDecimal
 /** Product results shown on the home screen under the search box, with the filters inline above them. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ProductResults(vm: ResultsViewModel, onOpen: (url: String, title: String) -> Unit, modifier: Modifier = Modifier) {
+fun ProductResults(vm: ResultsViewModel, onOpen: (url: String, title: String) -> Unit, modifier: Modifier = Modifier,
+                   startFiltersOpen: Boolean = false) {
     val s by vm.state.collectAsState()
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
@@ -125,7 +126,7 @@ fun ProductResults(vm: ResultsViewModel, onOpen: (url: String, title: String) ->
     }
     LaunchedEffect(pinned) { vm.setAtTop(pinned) }
     var showStatus by remember { mutableStateOf(false) }
-    var filtersOpen by rememberSaveable { mutableStateOf(false) }
+    var filtersOpen by rememberSaveable { mutableStateOf(startFiltersOpen) }
     var storesOpen by rememberSaveable { mutableStateOf(false) }
     var storeSearch by rememberSaveable { mutableStateOf("") }
     var withResults by rememberSaveable { mutableStateOf(false) }

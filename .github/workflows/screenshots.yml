@@ -1,0 +1,47 @@
+name: Screenshots
+
+# Renders the app screens with sample products (StoreShots), frames them and commits
+# shots/*.png and docs/img/*.webp back to the branch that was pushed. Run it on demand
+# from the Actions tab, or by pushing to the "screenshots" branch.
+on:
+  push:
+    branches: [screenshots]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Render screens
+        env:
+          WAINAH_SHOTS: "1"
+        run: ./gradlew :app:testDebugUnitTest --tests "com.ilukezippo.wainah.ui.StoreShots" --no-daemon
+      - name: Frame them and build the banner
+        run: |
+          pip install --quiet pillow
+          python3 tools/frame_shots.py
+      - name: Commit the images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add shots docs/img
+          git diff --cached --quiet && { echo "No changes"; exit 0; }
+          git commit -m "Screenshots rendered by GitHub Actions"
+          git push
+      - name: Keep the raw renders if something failed
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: renders
+          path: |
+            app/build/store
+            app/build/reports/tests
