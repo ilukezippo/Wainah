@@ -2484,6 +2484,35 @@
    "logo": "https://www.google.com/s2/favicons?domain=ordertimber.com&sz=128"
   },
   {
+   "id": "kashkha",
+   "nameEn": "Kashkha",
+   "nameAr": "كشخة",
+   "homepage": "https://www.kashkhakuwait.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "home",
+    "electronics",
+    "sports",
+    "beauty"
+   ],
+   "searchUrl": "https://api.easy-orders.net/api/v1/products?filter=name%7C%7Ccont%7C%7C{query}&fields=id,name,thumb,price,sale_price,slug&limit=40",
+   "headers": {
+    "Origin": "https://www.kashkhakuwait.com",
+    "Referer": "https://www.kashkhakuwait.com/"
+   },
+   "fields": {
+    "items": "",
+    "name": "name",
+    "price": "sale_price|price",
+    "oldPrice": "price",
+    "image": "thumb",
+    "link": "slug",
+    "linkPrefix": "https://www.kashkhakuwait.com/products/"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=www.kashkhakuwait.com&sz=128"
+  },
+  {
    "id": "ashya2",
    "nameEn": "Ashyaa",
    "nameAr": "أشياء",

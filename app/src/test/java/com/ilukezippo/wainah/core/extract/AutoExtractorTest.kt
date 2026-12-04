@@ -235,6 +235,18 @@ class AutoExtractorTest {
 }
 
 class JsonExtractorExtrasTest {
+    @Test fun priceAlternativesTakeTheFirstPositiveValue() {
+        // Easy Orders (Kashkha): sale_price is 0 when there is no sale.
+        val r = StoreRecipe("kk", "K", "K", "", "https://www.kashkhakuwait.com/", Group.LOCAL, method = Method.API,
+            fields = com.ilukezippo.wainah.core.recipe.FieldMap(items = "", name = "name", price = "sale_price|price", oldPrice = "price",
+                link = "slug", linkPrefix = "https://www.kashkhakuwait.com/products/", image = "thumb"))
+        val body = """[{"name":"Smart Bracelet","price":22.99,"sale_price":17.99,"slug":"Smartbracelet","thumb":"https://files.easy-orders.net/1.jpg"},
+            {"name":"Coffee Rack","price":10.5,"sale_price":0,"slug":"rack","thumb":"https://files.easy-orders.net/2.jpg"}]"""
+        val out = JsonExtractor.extract(body, r)
+        assertEquals(listOf("17.99", "10.5"), out.map { it.price?.toPlainString() })
+        assertEquals(listOf("22.99", null), out.map { it.oldPrice?.toPlainString() })
+        assertEquals("https://www.kashkhakuwait.com/products/Smartbracelet", out[0].url)
+    }
     @Test fun quantityAboveZeroMeansInStock() {
         // And More: {"quantity": 15} / {"quantity": 0}
         val r = StoreRecipe("am", "A", "A", "", "https://andmoree.com/", Group.LOCAL, method = Method.API,

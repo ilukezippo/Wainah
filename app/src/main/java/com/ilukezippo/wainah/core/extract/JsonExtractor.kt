@@ -18,7 +18,10 @@ object JsonExtractor {
         return items.mapNotNull { item ->
             val name = text(item, f.name)?.trim()?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
             val url = prefixed(f.linkPrefix ?: recipe.homepage, text(item, f.link))?.plus(f.linkSuffix.orEmpty()) ?: return@mapNotNull null
-            val price = PriceParser.parse(text(item, f.price))?.movePointLeft(f.priceScale)
+            // "a|b": the first field with a price above zero (e.g. sale price, else regular price).
+            val price = f.price.split('|').firstNotNullOfOrNull { p ->
+                PriceParser.parse(text(item, p))?.movePointLeft(f.priceScale)?.takeIf { it.signum() > 0 }
+            } ?: PriceParser.parse(text(item, f.price.substringAfterLast('|')))?.movePointLeft(f.priceScale)
             ProductResult(
                 storeId = recipe.id,
                 name = name,

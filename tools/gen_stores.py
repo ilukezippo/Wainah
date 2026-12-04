@@ -165,6 +165,13 @@ S = [
  page("dealatcity","Deal at City","ديل أت سيتي","https://dealatcity.com/en","https://dealatcity.com/en/products?keyword={query}","WEBVIEW",["marketplaces","electronics","home"]),
  dict(page("goldenyarmouk","Golden Yarmouk","اليرموك الذهبي","https://goldenyarmouk.com/","https://goldenyarmouk.com/search?q={query}","WEBVIEW",["phones","electronics"]), scroll=True),
  shopify("timber","TimberSmart","تيمبر سمارت","https://ordertimber.com/",["home","electronics"]),
+    dict(id="kashkha", nameEn="Kashkha", nameAr="كشخة", homepage="https://www.kashkhakuwait.com/", group="LOCAL", method="API",
+      categories=["home","electronics","sports","beauty"],
+      # Easy Orders: the store is picked by the Origin header; sale_price is 0 when there is no sale.
+      searchUrl="https://api.easy-orders.net/api/v1/products?filter=name%7C%7Ccont%7C%7C{query}&fields=id,name,thumb,price,sale_price,slug&limit=40",
+      headers={"Origin":"https://www.kashkhakuwait.com","Referer":"https://www.kashkhakuwait.com/"},
+      fields=dict(items="", name="name", price="sale_price|price", oldPrice="price", image="thumb", link="slug",
+                  linkPrefix="https://www.kashkhakuwait.com/products/")),
     shopify("ashya2","Ashyaa","أشياء","https://www.ashya2stores.com/en",["marketplaces","home"],locale="/en"),
  page("noon","noon","نون","https://www.noon.com/kuwait-en/","https://www.noon.com/kuwait-en/search/?q={query}","WEBVIEW",["marketplaces","electronics","phones","fashion","beauty","home"],"INTERNATIONAL"),
  page("ubuy","Ubuy","يوباي","https://www.a.ubuy.com.kw/en/","https://www.a.ubuy.com.kw/en/search/?q={query}","WEBVIEW",["marketplaces","electronics"],"INTERNATIONAL"),
