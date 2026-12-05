@@ -23,7 +23,7 @@ import org.json.JSONTokener
 import kotlin.coroutines.resume
 
 /** Fallback for JS-rendered stores: loads the search page off-screen and reads the rendered HTML. */
-class WebViewFetcher(private val context: Context, private val settleMs: Long = 1_500) : StoreFetcher {
+class WebViewFetcher(private val context: Context) : StoreFetcher {
     private val gate = Semaphore(5)
 
     override suspend fun fetch(recipe: StoreRecipe, query: String): List<ProductResult> = gate.withPermit {
@@ -65,12 +65,21 @@ class WebViewFetcher(private val context: Context, private val settleMs: Long = 
                 if (warming) { warming = false; view.loadUrl(url); return }
                 handler.removeCallbacksAndMessages(null)
                 if (scroll) view.evaluateJavascript(SCROLL_JS, null)
-                handler.postDelayed({
-                    view.evaluateJavascript("document.documentElement.outerHTML") { raw ->
-                        val html = runCatching { JSONTokener(raw).nextValue() as String }.getOrDefault("")
-                        done(html)
+                fun read() = view.evaluateJavascript("document.documentElement.outerHTML") { raw ->
+                    done(runCatching { JSONTokener(raw).nextValue() as String }.getOrDefault(""))
+                }
+                // Look every half second until the prices stop changing (Jarir draws its results seconds after loading).
+                val start = android.os.SystemClock.uptimeMillis() + (if (scroll) SCROLL_MS else 0L)
+                val counts = mutableListOf<Int>()
+                fun look() {
+                    if (finished) return
+                    view.evaluateJavascript(PageSettle.COUNT_PRICES_JS) { n ->
+                        counts += n?.toIntOrNull() ?: 0
+                        if (PageSettle.ready(android.os.SystemClock.uptimeMillis() - start, counts)) read()
+                        else handler.postDelayed({ look() }, PageSettle.STEP_MS)
                     }
-                }, if (scroll) settleMs + SCROLL_MS else settleMs)
+                }
+                handler.postDelayed({ look() }, (if (scroll) SCROLL_MS else 0L) + PageSettle.STEP_MS)
             }
         }
         cont.invokeOnCancellation { handler.post { if (!finished) { finished = true; web.stopLoading(); web.destroy() } } }

@@ -5,6 +5,7 @@
 - New: RMS KPC (PC parts)
 - CazaSouq moved to "Ships to Kuwait"
 - **Filter by store is back**, at the top of Filters: tap stores to show or hide their results, All / None, find a store
+- Fixed: Jarir (and other slow stores) sometimes missing: the app now waits until the store's results have appeared instead of a fixed 1.5 s
 - Fixed: Jarir showed the "You saved" amount as the price, and the brand logo instead of the product photo
 
 ## 1.1 — 2026-12-05
