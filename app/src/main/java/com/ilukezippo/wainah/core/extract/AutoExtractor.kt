@@ -22,6 +22,7 @@ object AutoExtractor {
     private val inStock = Regex("""(?i)add to cart|add to bag|add to basket|buy now|in stock|available|أضف|اضف|اشتر|متوفر""")
     // Whole-word class match: "old" must not hit Tailwind's "font-extrabold"/"bold".
     private val oldPriceSel = "s, del, strike, [class~=(?i)(^|[\\s_-])(old|was|compare\\w*|strike\\w*|line-through|regular|before)([\\s_-]|$)]"
+    private val savedLabel = Regex("""(?i)^\s*(you\s+)?sav(e|ed|ing|ings)\b|وفرت|توفير""")
     private val lazyAttrs = listOf("data-src", "data-lazy-src", "data-original", "src", "data-srcset", "srcset")
 
     fun extract(html: String, baseUrl: String, recipe: StoreRecipe): List<ProductResult> {
@@ -52,6 +53,8 @@ object AutoExtractor {
     private fun priceTextOf(e: Element): String? {
         val t = e.text()
         if (t.length > 40 || !price.containsMatchIn(t) || e.closest(oldPriceSel) != null) return null
+        // "You saved KD 1.400" (Jarir) is a discount, not the price.
+        if (savedLabel.containsMatchIn(t) || e.parents().take(6).any { savedLabel.containsMatchIn(it.ownText()) }) return null
         if (e.children().none { price.containsMatchIn(it.text()) }) return t
         return e.ownText().takeIf { price.containsMatchIn(it) }
     }
@@ -192,7 +195,9 @@ object AutoExtractor {
 
     private fun urlOf(img: Element): String? {
         for (a in lazyAttrs) {
-            val raw = img.attr(a).trim().substringBefore(' ').substringBefore(',')
+            // Only srcset lists sizes ("a.jpg 1x, b.jpg 2x"); other addresses may contain commas (".../fit=contain,width=380/...").
+            val v = img.attr(a).trim()
+            val raw = if (a.endsWith("srcset")) v.split(Regex(""",\s+""")).first().substringBefore(' ') else v
             if (raw.isBlank() || raw.startsWith("data:")) continue
             return when {
                 raw.startsWith("//") -> "https:$raw"

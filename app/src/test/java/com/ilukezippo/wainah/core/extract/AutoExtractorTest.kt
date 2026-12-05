@@ -262,6 +262,24 @@ class AutoExtractorTest {
             assertEquals(label, "7", out.firstOrNull()?.price?.stripTrailingZeros()?.toPlainString())
         }
     }
+
+    @Test fun jarirSkipsYouSavedAndKeepsPhotoUrlWithCommas() {
+        // Jarir (2026-12-05): "You saved KD 1.400" comes before the price; photo URLs contain commas.
+        val photo = "https://www.jarir.com/cdn-cgi/image/fit=contain,width=380,height=380,quality=85,metadata=none,format=auto/https://ak-asset.jarir.com/1/d/c/8/x_658045.jpg"
+        val tile = { id: String, saved: String, now: String, old: String -> """<a href="/kw-en/anker-zolo-$id.html" class="product-tile__link">
+            <div class="product-tile__image"><img src="$photo" alt="Anker Zolo Power Bank 10K" class="image image--contain"></div>
+            <div class="product-name__main">Anker Zolo Power Bank 10K $id</div>
+            <div class="j-price-box j-price-box--saved"><div class="j-price-box__label">You saved<span class="j-price-box__saved"><div class="price"><span class="price_alignment"><span class="price__currency">KD</span> $saved</span></div></span></div>
+            <div class="j-price-box__row"><span class="j-price-box__current"><div class="price"><span class="price_alignment"><span class="price__currency">KD</span> $now</span></div></span>
+            <span class="j-price-box__old"><div class="price"><span class="price_alignment"><span class="price__currency">KD</span> $old</span></div></span></div></div>
+            <img src="https://www.jarir.com/brands/anker.png" alt="Anker" class="image"></a>""" }
+        val html = "<html><body>" + tile("658045", "1.400", "6.300", "7.700") + tile("647449", "1.000", "9.990", "10.990") + "</body></html>"
+        val out = AutoExtractor.extract(html, "https://www.jarir.com/kw-en/catalogsearch/result?search=anker", recipe)
+        assertEquals(listOf("6.3", "9.99"), out.map { it.price?.stripTrailingZeros()?.toPlainString() })
+        assertEquals(listOf("7.7", "10.99"), out.map { it.oldPrice?.stripTrailingZeros()?.toPlainString() })
+        assertEquals(photo, out[0].imageUrl)
+    }
+
 }
 
 class JsonExtractorExtrasTest {

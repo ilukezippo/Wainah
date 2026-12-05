@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- New: RMS KPC (PC parts)
+- CazaSouq moved to "Ships to Kuwait"
+- Fixed: Jarir showed the "You saved" amount as the price, and the brand logo instead of the product photo
+
 ## 1.1 — 2026-12-05
 
 - **163 stores** (was 56), with deema / Taly pay-later info for 44 of them

@@ -1,5 +1,5 @@
 {
- "version": 4,
+ "version": 5,
  "categories": [
   {
    "id": "electronics",
@@ -2751,18 +2751,18 @@
    ]
   },
   {
-   "id": "cazasouq",
-   "nameEn": "CazaSouq",
-   "nameAr": "كازا سوق",
-   "homepage": "https://www.cazasouq.com/",
+   "id": "rmskpc",
+   "nameEn": "RMS KPC",
+   "nameAr": "آر إم إس",
+   "homepage": "https://rmskpc.com/",
    "group": "LOCAL",
-   "method": "WEBVIEW",
-   "searchUrl": "https://www.cazasouq.com/shop?q={query}",
+   "method": "HTML",
+   "searchUrl": "https://rmskpc.com/?s={query}&post_type=product",
    "categories": [
     "gaming",
     "electronics"
    ],
-   "logo": "https://www.google.com/s2/favicons?domain=www.cazasouq.com&sz=128"
+   "logo": "https://www.google.com/s2/favicons?domain=rmskpc.com&sz=128"
   },
   {
    "id": "tps",
@@ -3174,6 +3174,20 @@
     "priceScale": 0
    },
    "logo": "https://www.google.com/s2/favicons?domain=lattafa.com&sz=128"
+  },
+  {
+   "id": "cazasouq",
+   "nameEn": "CazaSouq",
+   "nameAr": "كازا سوق",
+   "homepage": "https://www.cazasouq.com/",
+   "group": "INTERNATIONAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.cazasouq.com/shop?q={query}",
+   "categories": [
+    "gaming",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.cazasouq.com&sz=128"
   },
   {
    "id": "microless",

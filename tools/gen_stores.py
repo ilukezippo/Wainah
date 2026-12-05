@@ -182,7 +182,7 @@ S = [
     page("smq","SMQ","إس إم كيو","https://www.smqkw.com/en/","https://www.smqkw.com/en/products/search?keyword={query}","WEBVIEW",["electronics","phones"]),
     page("union","Union Electronics","يونيون إلكترونيكس","https://www.unionelectronics.store/kw/ar/","https://www.unionelectronics.store/kw/ar/search?q={query}","WEBVIEW",["electronics","home"]),
     page("vecasa","Vecasa","ڤيكاسا","https://vecasakw.com/en","https://vecasakw.com/en/search?q={query}&keyword={query}","LINK_ONLY",["home"]),
-    page("cazasouq","CazaSouq","كازا سوق","https://www.cazasouq.com/","https://www.cazasouq.com/shop?q={query}","WEBVIEW",["gaming","electronics"]),
+    page("rmskpc","RMS KPC","آر إم إس","https://rmskpc.com/","https://rmskpc.com/?s={query}&post_type=product","HTML",["gaming","electronics"]),
     # Perfumes (checked in the browser 2026-12-04)
     page("tps","The Perfume Smell","ذا بيرفيوم سمل","https://www.theperfumesmell.com/","https://www.theperfumesmell.com/search/{query}","WEBVIEW",["perfumes","beauty"]),
     page("perfumeskw","Perfumes Kuwait","عطور الكويت","https://www.perfumeskuwait.com/","https://www.perfumeskuwait.com/?s={query}&post_type=product","HTML",["perfumes","beauty"]),
@@ -210,6 +210,7 @@ S = [
          searchUrl="https://lattafa.com/wp-json/wc/store/v1/products?search={query}&per_page=20",
          fields=dict(items="", name="name", price="prices.price", oldPrice="prices.regular_price", image="images.0.src",
                      link="permalink", inStock="is_in_stock", inStockTrue=["true"], priceScale=0)),
+ page("cazasouq","CazaSouq","كازا سوق","https://www.cazasouq.com/","https://www.cazasouq.com/shop?q={query}","WEBVIEW",["gaming","electronics"],group="INTERNATIONAL"),
  page("microless","Microless","مايكروليس","https://kuwait.microless.com/","https://kuwait.microless.com/search/?query={query}","HTML",["electronics","gaming"],group="INTERNATIONAL"),
     page("amazon","Amazon","أمازون","https://www.amazon.com/","https://www.amazon.com/s?k={query}","LINK_ONLY",["marketplaces","electronics","books-office"],"INTERNATIONAL"),
  page("temu","Temu","تيمو","https://www.temu.com/","https://www.temu.com/search_result.html?search_key={query}","LINK_ONLY",["marketplaces","fashion","home"],"INTERNATIONAL"),
@@ -239,7 +240,7 @@ PAY_LATER = {
 for st in S:
     if st["id"] in PAY_LATER: st["payLater"] = PAY_LATER[st["id"]]
 
-out = dict(version=4, categories=[dict(id=a,nameEn=b,nameAr=c,icon=d) for a,b,c,d in CATS], stores=S)
+out = dict(version=5, categories=[dict(id=a,nameEn=b,nameAr=c,icon=d) for a,b,c,d in CATS], stores=S)
 txt = json.dumps(out, ensure_ascii=False, indent=1)
 open("recipes/stores.json","w").write(txt)
 shutil.copy("recipes/stores.json","app/src/main/assets/stores.json")
