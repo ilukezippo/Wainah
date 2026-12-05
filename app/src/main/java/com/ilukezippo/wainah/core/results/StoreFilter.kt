@@ -13,3 +13,10 @@ fun storeRows(stores: List<StoreRecipe>, statuses: Map<String, StoreStatus>, sea
         .map { StoreRow(it, (statuses[it.id] as? StoreStatus.Done)?.count) }
         .filter { !withResultsOnly || (it.count ?: 0) > 0 }
         .sortedWith(compareByDescending<StoreRow> { it.count ?: -1 })
+
+/** Store filter after tapping [id]: null means every store. From "every store", a tap hides that one store. */
+fun toggleStore(current: Set<String>?, all: Set<String>, id: String): Set<String>? {
+    val now = current ?: all
+    val next = if (id in now) now - id else now + id
+    return next.takeUnless { it.containsAll(all) }
+}

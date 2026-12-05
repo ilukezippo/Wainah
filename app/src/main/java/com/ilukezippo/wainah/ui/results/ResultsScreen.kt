@@ -177,7 +177,7 @@ fun ProductResults(vm: ResultsViewModel, onOpen: (url: String, title: String) ->
             }
             if (filtersOpen) {
                 item(key = "filters-panel") {
-                    FilterPanel(q, vm.stores, onChange = vm::setQuery)
+                    FilterPanel(q, vm.stores, s.statuses, onChange = vm::setQuery)
                 }
                 item(key = "stores-head") {
                     Row(Modifier.fillMaxWidth().clickable { storesOpen = !storesOpen }.padding(horizontal = 16.dp, vertical = 10.dp),
@@ -275,9 +275,13 @@ fun ProductResults(vm: ResultsViewModel, onOpen: (url: String, title: String) ->
     }
 }
 
-/** Filters other than stores, laid out inline: sort, show, pay later, price. */
+/** All filters, laid out inline: stores, show, pay later, price, then sort. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
-private fun FilterPanel(q: ResultsQuery, stores: List<StoreRecipe>, onChange: (ResultsQuery) -> Unit) {
+private fun FilterPanel(q: ResultsQuery, stores: List<StoreRecipe>, statuses: Map<String, StoreStatus>, onChange: (ResultsQuery) -> Unit) {
+    val allIds = remember(stores) { stores.map { it.id }.toSet() }
+    var storeSearch by remember { mutableStateOf("") }
+    val rows = com.ilukezippo.wainah.core.results.storeRows(stores, statuses, storeSearch, withResultsOnly = true)
     val providers = remember(stores) { stores.flatMap { it.payLater }.distinct().sortedBy { payLaterName(it) } }
     var min by remember { mutableStateOf(q.minKwd?.toPlainString().orEmpty()) }
     var max by remember { mutableStateOf(q.maxKwd?.toPlainString().orEmpty()) }
@@ -286,9 +290,24 @@ private fun FilterPanel(q: ResultsQuery, stores: List<StoreRecipe>, onChange: (R
         if (com.ilukezippo.wainah.data.parseAmount(max) != q.maxKwd) max = q.maxKwd?.toPlainString().orEmpty()
     }
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        PanelLabel(R.string.sort)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SortBy.entries.forEach { sb -> FilterChip(selected = q.sort == sb, onClick = { onChange(q.copy(sort = sb)) }, label = { Text(sortLabel(sb)) }) }
+        // Stores: the stores that found something, most results first; tap to show or hide each one's results.
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            PanelLabel(R.string.stores)
+            Spacer(Modifier.weight(1f))
+            TextButton(onClick = { onChange(q.copy(storeIds = null)) }) { Text(stringResource(R.string.all)) }
+            TextButton(onClick = { onChange(q.copy(storeIds = emptySet())) }) { Text(stringResource(R.string.select_none)) }
+        }
+        if (rows.size > 8 || storeSearch.isNotEmpty()) {
+            OutlinedTextField(storeSearch, { storeSearch = it }, Modifier.fillMaxWidth(), singleLine = true,
+                placeholder = { Text(stringResource(R.string.search_stores_hint)) })
+        }
+        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            rows.forEach { row ->
+                FilterChip(selected = q.storeIds?.contains(row.store.id) ?: true,
+                    onClick = { onChange(q.copy(storeIds = com.ilukezippo.wainah.core.results.toggleStore(q.storeIds, allIds, row.store.id))) },
+                    leadingIcon = { StoreLogo(row.store, 18.dp) },
+                    label = { Text(row.store.displayName() + (row.count?.let { "  $it" } ?: ""), maxLines = 1) })
+            }
         }
         PanelLabel(R.string.show)
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -316,6 +335,10 @@ private fun FilterPanel(q: ResultsQuery, stores: List<StoreRecipe>, onChange: (R
             OutlinedTextField(max, { max = it; onChange(q.copy(maxKwd = com.ilukezippo.wainah.data.parseAmount(it))) }, Modifier.weight(1f),
                 label = { Text(stringResource(R.string.max_kwd)) }, singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+        }
+        PanelLabel(R.string.sort)
+        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            SortBy.entries.forEach { sb -> FilterChip(selected = q.sort == sb, onClick = { onChange(q.copy(sort = sb)) }, label = { Text(sortLabel(sb)) }) }
         }
     }
 }

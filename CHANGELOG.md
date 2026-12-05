@@ -4,6 +4,7 @@
 
 - New: RMS KPC (PC parts)
 - CazaSouq moved to "Ships to Kuwait"
+- **Filter by store is back**, at the top of Filters: tap stores to show or hide their results, All / None, find a store
 - Fixed: Jarir showed the "You saved" amount as the price, and the brand logo instead of the product photo
 
 ## 1.1 — 2026-12-05
