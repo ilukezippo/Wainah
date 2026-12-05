@@ -182,6 +182,7 @@ S = [
     page("smq","SMQ","إس إم كيو","https://www.smqkw.com/en/","https://www.smqkw.com/en/products/search?keyword={query}","WEBVIEW",["electronics","phones"]),
     page("union","Union Electronics","يونيون إلكترونيكس","https://www.unionelectronics.store/kw/ar/","https://www.unionelectronics.store/kw/ar/search?q={query}","WEBVIEW",["electronics","home"]),
     page("vecasa","Vecasa","ڤيكاسا","https://vecasakw.com/en","https://vecasakw.com/en/search?q={query}&keyword={query}","LINK_ONLY",["home"]),
+    page("cazasouq","CazaSouq","كازا سوق","https://www.cazasouq.com/","https://www.cazasouq.com/shop?q={query}","WEBVIEW",["gaming","electronics"]),
     # Perfumes (checked in the browser 2026-12-04)
     page("tps","The Perfume Smell","ذا بيرفيوم سمل","https://www.theperfumesmell.com/","https://www.theperfumesmell.com/search/{query}","WEBVIEW",["perfumes","beauty"]),
     page("perfumeskw","Perfumes Kuwait","عطور الكويت","https://www.perfumeskuwait.com/","https://www.perfumeskuwait.com/?s={query}&post_type=product","HTML",["perfumes","beauty"]),

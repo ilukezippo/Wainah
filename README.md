@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Type it once. See every store in Kuwait that sells it.</b><br>
-  A free, ad-free shopping search for Android: 162 Kuwaiti and international stores in one app, with live prices you can sort and filter.
+  A free, ad-free shopping search for Android: 163 Kuwaiti and international stores in one app, with live prices you can sort and filter.
 </p>
 
 <p align="center">
@@ -60,7 +60,7 @@ Finding who sells something in Kuwait — and who sells it cheapest — means op
 
 ## What's new in 1.1
 
-- **162 stores** (was 56), and a fix for stores that had stopped answering
+- **163 stores** (was 56), and a fix for stores that had stopped answering
 - **One screen:** search, filters and results together; search again without going back
 - **Saved items with price alerts:** a daily check tells you when a saved product gets cheaper or is back in stock
 - **Find in Wainah:** share a product from another app to compare it across every store
@@ -115,7 +115,7 @@ Everything that changed is in the [changelog](CHANGELOG.md).
 
 ## Stores
 
-### In Kuwait (147)
+### In Kuwait (148)
 
 | Store (website) | الاسم | Search | Pay later | Categories |
 |---|---|---|---|---|
@@ -253,6 +253,7 @@ Everything that changed is in the [changelog](CHANGELOG.md).
 | [SMQ](https://www.smqkw.com/en/) | إس إم كيو | ✅ in results | deema | Electronics, Phones |
 | [Union Electronics](https://www.unionelectronics.store/kw/ar/) | يونيون إلكترونيكس | ✅ in results |  | Electronics, Home & Furniture |
 | [Vecasa](https://vecasakw.com/en) | ڤيكاسا | ↗ opens the store | deema | Home & Furniture |
+| [CazaSouq](https://www.cazasouq.com/) | كازا سوق | ✅ in results |  | Gaming, Electronics |
 | [The Perfume Smell](https://www.theperfumesmell.com/) | ذا بيرفيوم سمل | ✅ in results | deema + Taly | Perfumes, Beauty |
 | [Perfumes Kuwait](https://www.perfumeskuwait.com/) | عطور الكويت | ✅ in results |  | Perfumes, Beauty |
 | [Alshaya Perfumes](https://alshayaperfumes.com/) | عطور الشايع | ✅ in results | deema | Perfumes, Beauty |

@@ -2751,6 +2751,20 @@
    ]
   },
   {
+   "id": "cazasouq",
+   "nameEn": "CazaSouq",
+   "nameAr": "كازا سوق",
+   "homepage": "https://www.cazasouq.com/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://www.cazasouq.com/shop?q={query}",
+   "categories": [
+    "gaming",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.cazasouq.com&sz=128"
+  },
+  {
    "id": "tps",
    "nameEn": "The Perfume Smell",
    "nameAr": "ذا بيرفيوم سمل",

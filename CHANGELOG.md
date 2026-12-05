@@ -1,15 +1,13 @@
 # Changelog
 
-## Unreleased
+## 1.1 — 2026-12-05
 
+- **163 stores** (was 56), with deema / Taly pay-later info for 44 of them
 - **Perfumes category** with 18 stores
 - New perfume stores: The Perfume Smell, Perfumes Kuwait, Alshaya Perfumes, Details, CZAR, Ajmal, Wholesale KW, Stardust, Reef, Swiss Arabian, Sedra, Mubkhar, and Lattafa (ships from the UAE, prices converted from dirhams)
 - Fixed: the "In stock" label broke into single letters beside long store names
 - Fixed: product names with codes such as "&#8211;" from some stores
-
-## 1.1 — 2026-12-03
-
-- **149 stores** (was 56), with deema / Taly pay-later info for 38 of them
+- New: CazaSouq (gaming PCs and parts)
 - **Search on one screen:** editable search box, results under it, filters inline (no pop-ups); Back clears the results; changing category re-runs the search
 - **Filters:** sort, in stock, exact match, local / international, pay later, price range (Arabic digits work), stores with search, All / None and result counts, **group the same product**, **hide accessories**
 - **Saved items** (♡) with a daily **price-drop / back-in-stock notification**; Saved screen shows the latest price
