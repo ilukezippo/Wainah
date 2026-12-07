@@ -188,6 +188,7 @@ S = [
     shopify("alwan","Alwan","ألوان","https://alwan.kw/",["phones","electronics"]),
     page("mobicrown","MobiCrown","موبي كراون","https://mobicrownkw.com/","https://mobicrownkw.com/search?q={query}","WEBVIEW",["phones","electronics"]),
     page("yeeb","Yeeb","ييب","https://yeebapp.com/","https://yeebapp.com/search?q={query}","WEBVIEW",["groceries"]),
+    page("snoonu","Snoonu","سنونو","https://kwt.snoonu.com/","https://kwt.snoonu.com/search?q={query}","WEBVIEW",["groceries","electronics"]),
     page("rmskpc","RMS KPC","آر إم إس","https://rmskpc.com/","https://rmskpc.com/?s={query}&post_type=product","HTML",["gaming","electronics"]),
     # Perfumes (checked in the browser 2026-12-04)
     page("tps","The Perfume Smell","ذا بيرفيوم سمل","https://www.theperfumesmell.com/","https://www.theperfumesmell.com/search/{query}","WEBVIEW",["perfumes","beauty"]),

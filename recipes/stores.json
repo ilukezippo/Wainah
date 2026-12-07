@@ -2856,6 +2856,20 @@
    ]
   },
   {
+   "id": "snoonu",
+   "nameEn": "Snoonu",
+   "nameAr": "سنونو",
+   "homepage": "https://kwt.snoonu.com/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://kwt.snoonu.com/search?q={query}",
+   "categories": [
+    "groceries",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=kwt.snoonu.com&sz=128"
+  },
+  {
    "id": "rmskpc",
    "nameEn": "RMS KPC",
    "nameAr": "آر إم إس",

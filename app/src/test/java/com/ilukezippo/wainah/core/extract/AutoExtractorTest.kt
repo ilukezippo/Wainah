@@ -293,6 +293,17 @@ class AutoExtractorTest {
         assertEquals(listOf("2", "9", "4.95"), out.map { it.price?.stripTrailingZeros()?.toPlainString() })
     }
 
+
+    @Test fun snoonuSpaceInsteadOfDecimalPoint() {
+        // Snoonu (2026-12-07): "35 000 KWD" is 35.000 KD (AirPods 4), "4 500 KWD" is 4.500; "0.99 KWD" also appears.
+        val tile = { slug: String, price: String -> """<a href="/product/$slug/6afb07"><img src="https://cdn.snoonu.com/$slug.jpg">
+            <div class="info"><h5>$price</h5><p>Apple $slug</p></div></a>""" }
+        val html = "<html><body><div>" + tile("airpods-4", "35 000 KWD") + tile("airpods-max-2", "150 000 KWD") +
+            tile("case", "4 500 KWD") + tile("charger", "0.99 KWD") + "</div></body></html>"
+        val out = AutoExtractor.extract(html, "https://kwt.snoonu.com/search?q=airpods", recipe)
+        assertEquals(listOf("35", "150", "4.5", "0.99"), out.map { it.price?.stripTrailingZeros()?.toPlainString() })
+    }
+
 }
 
 class JsonExtractorExtrasTest {

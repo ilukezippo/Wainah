@@ -15,7 +15,8 @@ import org.jsoup.nodes.Element
 object AutoExtractor {
     // "د.ك", "د ك", "د. ك" — but not د+ك inside a word ("عندك", "دكان").
     private const val CUR = """(?:KWD|K\.?D\.?|(?<![\u0621-\u064A])د(?:\s*\.\s*|\s+)ك(?![\u0621-\u064A])|دينار)"""
-    private const val NUM = """[\d٠-٩][\d.,٫٬]*"""
+    // "35 000 KWD" (Snoonu, Ajmal's home page) writes 35.000 with a space for the decimal point.
+    private const val NUM = """(?:[\d٠-٩]{1,4}[ \u00A0\u202F][\d٠-٩]{3}(?![\d٠-٩])|[\d٠-٩][\d.,٫٬]*)"""
     private val price = Regex("""(?i)(?<![A-Za-z])$CUR\s*$NUM|$NUM\s*$CUR(?![A-Za-z])""")
     private val skipImg = Regex("""(?i)placeholder|\.svg|icon|logo|wishlist|badge|sprite|loader|spinner|blank\.|label|ribbon|sticker|campaign|/tag|flag""")
     private val outOfStock = Regex("""(?i)out of stock|sold out|unavailable|غير متوفر|نفذ|نفدت""")

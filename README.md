@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Type it once. See every store in Kuwait that sells it.</b><br>
-  A free, ad-free shopping search for Android: 169 Kuwaiti and international stores in one app, with live prices you can sort and filter.
+  A free, ad-free shopping search for Android: 170 Kuwaiti and international stores in one app, with live prices you can sort and filter.
 </p>
 
 <p align="center">
@@ -60,7 +60,7 @@ Finding who sells something in Kuwait — and who sells it cheapest — means op
 
 ## What's new in 1.1
 
-- **169 stores** (was 56), and a fix for stores that had stopped answering
+- **170 stores** (was 56), and a fix for stores that had stopped answering
 - **One screen:** search, filters and results together; search again without going back
 - **Saved items with price alerts:** a daily check tells you when a saved product gets cheaper or is back in stock
 - **Find in Wainah:** share a product from another app to compare it across every store
@@ -115,7 +115,7 @@ Everything that changed is in the [changelog](CHANGELOG.md).
 
 ## Stores
 
-### In Kuwait (153)
+### In Kuwait (154)
 
 | Store (website) | الاسم | Search | Pay later | Categories |
 |---|---|---|---|---|
@@ -258,6 +258,7 @@ Everything that changed is in the [changelog](CHANGELOG.md).
 | [Alwan](https://alwan.kw/) | ألوان | ✅ in results |  | Phones, Electronics |
 | [MobiCrown](https://mobicrownkw.com/) | موبي كراون | ✅ in results | deema | Phones, Electronics |
 | [Yeeb](https://yeebapp.com/) | ييب | ✅ in results | deema | Groceries |
+| [Snoonu](https://kwt.snoonu.com/) | سنونو | ✅ in results |  | Groceries, Electronics |
 | [RMS KPC](https://rmskpc.com/) | آر إم إس | ✅ in results |  | Gaming, Electronics |
 | [The Perfume Smell](https://www.theperfumesmell.com/) | ذا بيرفيوم سمل | ✅ in results | deema + Taly | Perfumes, Beauty |
 | [Perfumes Kuwait](https://www.perfumeskuwait.com/) | عطور الكويت | ✅ in results |  | Perfumes, Beauty |

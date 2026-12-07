@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- New: RMS KPC (PC parts), Xmart Mobiles, WiFi Games, Alwan, MobiCrown, Yeeb (groceries)
+- New: RMS KPC (PC parts), Xmart Mobiles, WiFi Games, Alwan, MobiCrown, Yeeb (groceries), Snoonu
+- Fixed: prices written "35 000 KWD" (space for the decimal point) read as 0 (Snoonu)
 - Fixed: a "-1.000 KD" sale badge was read as the price (MobiCrown)
 - CazaSouq moved to "Ships to Kuwait"
 - **Filter by store is back**, at the top of Filters: tap stores to show or hide their results, All / None, find a store
