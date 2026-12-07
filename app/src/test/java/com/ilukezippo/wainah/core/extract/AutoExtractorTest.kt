@@ -395,3 +395,26 @@ class JsonExtractorExtrasTest {
     }
 
 }
+
+/** Kash5a (7 Dec): the search page's "Most popular" side box repeated the product with "?…" on its link. */
+class SameProductTwiceTest {
+    private fun r(url: String, stock: com.ilukezippo.wainah.core.search.StockStatus, name: String = "Afnan 9 PM Night Out Extrait De Parfum 100ML", price: String = "10.900") =
+        com.ilukezippo.wainah.core.search.ProductResult("kash5a", name, java.math.BigDecimal(price), java.math.BigDecimal("12.000"), "KWD", null, url, stock)
+
+    @Test fun sameLinkNameAndPriceIsOneResultKeepingTheOneWithStock() {
+        val out = AutoExtractor.dedupe(listOf(
+            r("https://kash5astore.com/en/directdetails/5772/afnan-9-pm?ref=popular", com.ilukezippo.wainah.core.search.StockStatus.UNKNOWN),
+            r("https://kash5astore.com/en/directdetails/5772/afnan-9-pm", com.ilukezippo.wainah.core.search.StockStatus.IN_STOCK)))
+        assertEquals(1, out.size)
+        assertEquals("https://kash5astore.com/en/directdetails/5772/afnan-9-pm", out.single().url)
+        assertEquals(com.ilukezippo.wainah.core.search.StockStatus.IN_STOCK, out.single().stock)
+    }
+
+    @Test fun differentProductsBehindOneAddressStaySeparate() {
+        // e.g. product.php?id=1 and ?id=2 are different products: different names keep both.
+        val out = AutoExtractor.dedupe(listOf(
+            r("https://shop.com/product.php?id=1", com.ilukezippo.wainah.core.search.StockStatus.IN_STOCK, name = "Rice 1kg", price = "1.000"),
+            r("https://shop.com/product.php?id=2", com.ilukezippo.wainah.core.search.StockStatus.IN_STOCK, name = "Rice 5kg", price = "4.000")))
+        assertEquals(2, out.size)
+    }
+}

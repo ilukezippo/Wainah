@@ -1,6 +1,8 @@
 # Changelog
 
 ## 1.2 (coming)
+- Fixed: a store's "Most popular" side box showed the same product twice (Kash5a).
+- Long-press a result → Open picture; a missing picture and a picture that failed to load now look different.
 - Fixed: Stardust Perfume results had no pictures (now read from its product data feed).
 - Faster: 12 stores no longer open a hidden browser page (eMarket, Chips, Go Fresh, Cavaraty, GameWavez, Hadafy, GameSpot read directly; City Hypermarket, Sheeel, Best, AX Store, SAF Kuwait through their product data feeds).
 - Spinner next to "Searching…"; the store status list shows the slowest stores first, with each store's time.

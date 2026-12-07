@@ -47,7 +47,7 @@ object AutoExtractor {
         val groups = candidates.groupBy(::signature)
         val best = groups.values.maxBy { it.size }
         val chosen = if (best.size >= 2) best else candidates
-        return chosen.mapNotNull { toResult(it, recipe) }.distinctBy { it.url }
+        return dedupe(chosen.mapNotNull { toResult(it, recipe) })
     }
 
     /** The current-price text of [e], or null: the innermost element with a price that is not an old price.
@@ -192,6 +192,18 @@ object AutoExtractor {
     private val photoExt = Regex("""(?i)\.(jpe?g|png|webp|avif)(\?|$)|fmt=|/media/|/products?/|/catalog/""")
 
     /** Picks the product photo: scores each image instead of trusting order (badges, icons and labels come first on many sites). */
+    /**
+     * One result per product: side boxes ("Most popular") can repeat a card with "?ref=…" on its link.
+     * Same address without the "?" part, same name and same price = same product; keeps the card that knows the stock,
+     * then the plainer link.
+     */
+    fun dedupe(items: List<com.ilukezippo.wainah.core.search.ProductResult>): List<com.ilukezippo.wainah.core.search.ProductResult> =
+        items.groupBy { Triple(it.url.substringBefore('?').substringBefore('#').trimEnd('/'), it.name.trim().lowercase(), it.price?.stripTrailingZeros()) }
+            .values.map { same ->
+                same.minWith(compareBy<com.ilukezippo.wainah.core.search.ProductResult> { if (it.stock == com.ilukezippo.wainah.core.search.StockStatus.UNKNOWN) 1 else 0 }
+                    .thenBy { it.url.length })
+            }
+
     private fun imageOf(card: Element, name: String): String? {
         val nameTokens = com.ilukezippo.wainah.core.results.tokens(name).filter { it.length >= 3 }.toSet()
         return card.select("img").mapIndexedNotNull { i, img ->
