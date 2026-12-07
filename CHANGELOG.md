@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.2 (coming)
+- Faster: 12 stores no longer open a hidden browser page (eMarket, Chips, Go Fresh, Cavaraty, GameWavez, Hadafy, GameSpot read directly; City Hypermarket, Sheeel, Best, AX Store, SAF Kuwait through their product data feeds).
 - Spinner next to "Searching…"; the store status list shows the slowest stores first, with each store's time.
 - Faster in-app-browser stores: results are read as soon as prices show (no waiting for pictures/trackers), and trackers, ads, fonts and video are not loaded.
 - Saved: "Check now" runs the price-alert check right away and says what it found.

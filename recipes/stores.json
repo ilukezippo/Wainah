@@ -371,7 +371,7 @@
    "nameAr": "تشيبس",
    "homepage": "https://chipsorders.com/kw-en",
    "group": "LOCAL",
-   "method": "WEBVIEW",
+   "method": "HTML",
    "searchUrl": "https://chipsorders.com/kw-en/search?q={query}",
    "categories": [
     "electronics",
@@ -389,7 +389,7 @@
    "nameAr": "إي ماركت",
    "homepage": "https://www.emarketkw.com/",
    "group": "LOCAL",
-   "method": "WEBVIEW",
+   "method": "HTML",
    "searchUrl": "https://www.emarketkw.com/shop?search={query}",
    "categories": [
     "electronics",
@@ -525,13 +525,25 @@
    "nameAr": "سيتي هايبر ماركت",
    "homepage": "https://www.cityhyper.com/",
    "group": "LOCAL",
-   "method": "WEBVIEW",
-   "searchUrl": "https://www.cityhyper.com/product-search/?q={query}",
+   "method": "API",
    "categories": [
     "groceries",
     "home",
     "electronics"
    ],
+   "searchUrl": "https://search.unbxd.io/fe896ebb00bd8fec247a420f023d31a5/ss-unbxd-auk-cityHyper-prod-EN72441779200671/search?q={query}&rows=24",
+   "fields": {
+    "items": "response.products",
+    "name": "title",
+    "price": "sellingPrice|price",
+    "oldPrice": "price",
+    "image": "imageUrl",
+    "link": "productUrl",
+    "inStock": "storeAvailability_093",
+    "inStockTrue": [
+     "in stock"
+    ]
+   },
    "logo": "https://www.google.com/s2/favicons?domain=www.cityhyper.com&sz=128"
   },
   {
@@ -745,8 +757,7 @@
    "nameAr": "شيل",
    "homepage": "https://www.sheeel.com/en/",
    "group": "LOCAL",
-   "method": "WEBVIEW",
-   "searchUrl": "https://www.sheeel.com/en/catalogsearch/result/?q={query}",
+   "method": "API",
    "categories": [
     "marketplaces",
     "home",
@@ -759,6 +770,21 @@
     "books-office",
     "perfumes"
    ],
+   "searchUrl": "https://search.unbxd.io/d9ac0d99c446cf99be8b3ebf3658ad69/ss-unbxd-auk-prod-sheel-en41461701864825/search?q={query}&rows=24",
+   "fields": {
+    "items": "response.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "originalPrice",
+    "image": "imageUrl",
+    "link": "urlKey",
+    "linkPrefix": "https://www.sheeel.com/en/",
+    "linkSuffix": ".html",
+    "inStock": "availabilityText",
+    "inStockTrue": [
+     "true"
+    ]
+   },
    "logo": "https://www.google.com/s2/favicons?domain=www.sheeel.com&sz=128"
   },
   {
@@ -927,7 +953,7 @@
    "nameAr": "جو فريش",
    "homepage": "https://gofresh.com.kw/shop.php",
    "group": "LOCAL",
-   "method": "WEBVIEW",
+   "method": "HTML",
    "searchUrl": "https://gofresh.com.kw/shop.php?q={query}",
    "categories": [
     "groceries"
@@ -968,8 +994,7 @@
    "nameAr": "بست اليوسفي",
    "homepage": "https://best.com.kw/en/",
    "group": "LOCAL",
-   "method": "WEBVIEW",
-   "searchUrl": "https://best.com.kw/en/search/{query}",
+   "method": "API",
    "categories": [
     "electronics",
     "phones",
@@ -977,6 +1002,21 @@
     "gaming",
     "sports"
    ],
+   "searchUrl": "https://mrflex.best.com.kw/occ/v2/best/products/search?query={query}&pageSize=24&fields=FULL&lang=en&curr=KWD",
+   "fields": {
+    "items": "products",
+    "name": "name",
+    "price": "price.value",
+    "image": "images.0.url",
+    "imagePrefix": "https://mrflex.best.com.kw",
+    "link": "code",
+    "linkPrefix": "https://best.com.kw/en/product/",
+    "inStock": "stock.stockLevelStatus",
+    "inStockTrue": [
+     "inStock",
+     "lowStock"
+    ]
+   },
    "logo": "https://www.google.com/s2/favicons?domain=best.com.kw&sz=128"
   },
   {
@@ -1243,7 +1283,7 @@
    "nameAr": "كفراتي",
    "homepage": "https://www.cavaraty.com/",
    "group": "LOCAL",
-   "method": "WEBVIEW",
+   "method": "HTML",
    "searchUrl": "https://www.cavaraty.com/shop?search={query}",
    "categories": [
     "phones",
@@ -2140,12 +2180,25 @@
    "nameAr": "إيه إكس ستور",
    "homepage": "https://ax.com.kw/",
    "group": "LOCAL",
-   "method": "WEBVIEW",
-   "searchUrl": "https://ax.com.kw/?s={query}&post_type=product",
+   "method": "API",
    "categories": [
     "gaming",
     "electronics"
    ],
+   "searchUrl": "https://ax.com.kw/wp-json/wc/store/v1/products?search={query}&per_page=20",
+   "fields": {
+    "items": "",
+    "name": "name",
+    "price": "prices.price",
+    "oldPrice": "prices.regular_price",
+    "image": "images.0.src",
+    "link": "permalink",
+    "inStock": "is_in_stock",
+    "inStockTrue": [
+     "true"
+    ],
+    "priceScale": 3
+   },
    "logo": "https://www.google.com/s2/favicons?domain=ax.com.kw&sz=128",
    "payLater": [
     "deema",
@@ -2173,7 +2226,7 @@
    "nameAr": "جيم ويفز",
    "homepage": "https://gamewavez.com/en/",
    "group": "LOCAL",
-   "method": "WEBVIEW",
+   "method": "HTML",
    "searchUrl": "https://gamewavez.com/en/catalogsearch/result/?q={query}",
    "categories": [
     "gaming",
@@ -2257,7 +2310,7 @@
    "nameAr": "هدفي",
    "homepage": "https://hadafy.com.kw/en",
    "group": "LOCAL",
-   "method": "WEBVIEW",
+   "method": "HTML",
    "searchUrl": "https://hadafy.com.kw/en/search?q={query}",
    "categories": [
     "books-office"
@@ -2343,7 +2396,7 @@
    "nameAr": "جيم سبوت",
    "homepage": "https://gamespotkw.com/",
    "group": "LOCAL",
-   "method": "WEBVIEW",
+   "method": "HTML",
    "searchUrl": "https://gamespotkw.com/search?key={query}",
    "categories": [
     "gaming"
@@ -3096,13 +3149,22 @@
    "nameAr": "صاف الكويت",
    "homepage": "https://safkuwait.com/",
    "group": "LOCAL",
-   "method": "WEBVIEW",
-   "searchUrl": "https://safkuwait.com/products?search={query}",
+   "method": "API",
    "categories": [
     "groceries",
     "electronics",
     "books-office"
    ],
+   "searchUrl": "https://safkuwait.com/backend/public/api/products?search={query}&per_page=24",
+   "fields": {
+    "items": "data",
+    "name": "name",
+    "price": "offer_price|price",
+    "oldPrice": "price",
+    "image": "image_url",
+    "link": "slug",
+    "linkPrefix": "https://safkuwait.com/product/"
+   },
    "logo": "https://www.google.com/s2/favicons?domain=safkuwait.com&sz=128"
   },
   {
