@@ -401,12 +401,21 @@ private fun ResultCard(r: RankedResult, store: StoreRecipe?, saved: Boolean, onT
         Row(Modifier.padding(10.dp)) {
             // No address from the store: picture icon. Address but download failed: broken-picture icon (tells the two apart).
             var failed by remember(p.imageUrl) { mutableStateOf(false) }
+            var why by remember(p.imageUrl) { mutableStateOf<String?>(null) }
+            var showWhy by remember { mutableStateOf(false) }
+            if (showWhy) androidx.compose.material3.AlertDialog(onDismissRequest = { showWhy = false },
+                confirmButton = { TextButton(onClick = { showWhy = false }) { Text("OK") } },
+                title = { Text(stringResource(R.string.picture_failed)) },
+                text = { androidx.compose.foundation.text.selection.SelectionContainer { Text("${p.imageUrl}\n\n${why ?: "?"}", style = MaterialTheme.typography.bodySmall) } })
             Box(Modifier.size(96.dp).clip(RoundedCornerShape(12.dp)).background(androidx.compose.ui.graphics.Color.White), contentAlignment = Alignment.Center) {
                 if (p.imageUrl == null) Icon(Icons.Filled.Image, null, Modifier.size(32.dp), tint = androidx.compose.ui.graphics.Color.LightGray)
-                else if (failed) Icon(Icons.Filled.BrokenImage, null, Modifier.size(32.dp), tint = androidx.compose.ui.graphics.Color.LightGray)
+                else if (failed) Icon(Icons.Filled.BrokenImage, stringResource(R.string.picture_failed),
+                    Modifier.fillMaxSize().clickable { showWhy = true }.padding(32.dp), tint = androidx.compose.ui.graphics.Color.LightGray)
                 AsyncImage(model = coil.request.ImageRequest.Builder(androidx.compose.ui.platform.LocalContext.current).data(p.imageUrl)
                     .apply { store?.let { addHeader("Referer", it.homepage) } }.build(), contentDescription = null, contentScale = ContentScale.Fit,
-                    onError = { failed = true; android.util.Log.w("Wainah", "picture failed: ${p.imageUrl}", it.result.throwable) },
+                    onError = { val t = it.result.throwable; failed = true
+                        why = generateSequence(t) { e -> e.cause }.take(3).joinToString("\n") { e -> e.javaClass.simpleName + ": " + (e.message ?: "") }
+                        android.util.Log.w("Wainah", "picture failed: ${p.imageUrl}", t) },
                     onSuccess = { failed = false },
                     modifier = Modifier.fillMaxSize())
             }

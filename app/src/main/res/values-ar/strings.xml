@@ -127,4 +127,5 @@
     <string name="check_now">افحص الآن</string>
     <string name="check_done">تم فحص %1$d منتجات محفوظة · %2$d أرخص أو عاد متوفراً</string>
     <string name="open_picture">افتح الصورة</string>
+    <string name="picture_failed">لم تُحمَّل الصورة</string>
 </resources>

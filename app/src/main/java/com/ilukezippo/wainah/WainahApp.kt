@@ -78,6 +78,8 @@ open class WainahApp : Application(), coil.ImageLoaderFactory {
                 .addInterceptor { chain -> chain.proceed(chain.request().withBrowserHeaders()) }
                 .build()
         }
+        // New folder: drops pictures saved by older builds (Tbark's AVIF files fetched before test8).
+        .diskCache { coil.disk.DiskCache.Builder().directory(cacheDir.resolve("pictures_v2")).maxSizeBytes(100L * 1024 * 1024).build() }
         .crossfade(true)
         .build()
 
