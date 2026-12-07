@@ -120,83 +120,83 @@ Everything that changed is in the [changelog](CHANGELOG.md).
 | Store (website) | الاسم | Search | Pay later | Categories |
 |---|---|---|---|---|
 | [Xcite](https://www.xcite.com/) | اكسايت | ✅ in results |  | Electronics, Phones, Gaming, Home & Furniture |
-| [Be3ah](https://www.be3ah.com/) | بيعة | ✅ in results | deema + Taly | Electronics, Phones |
-| [Yaboow](https://yaboow.com/en) | يابوو | ↗ opens the store |  | Marketplaces |
-| [Alfuhod](https://www.alfuhod.com/en-kw) | الفهود | ✅ in results |  | Gaming, Electronics |
-| [3R Store](https://3roodq8.com/) | عروض 3R | ✅ in results |  | Electronics, Gaming, Home & Furniture |
-| [Blink](https://www.blink.com.kw/) | بلينك | ✅ in results | deema + Taly | Electronics, Phones, Home & Furniture, Marketplaces |
-| [Trikart](https://www.trikart.com/kwt_en/) | تراي كارت | ✅ in results |  | Electronics, Phones |
-| [Zayoom](https://zayoom.com/) | زيوم | ✅ in results | deema | Electronics, Phones |
-| [Eureka](https://www.eureka.com.kw/) | يوريكا | ✅ in results |  | Electronics, Phones, Home & Furniture |
-| [Next Store](https://www.nextstore.com.kw/) | نكست ستور | ✅ in results | deema + Taly | Electronics, Gaming |
-| [GulfStore](https://gulfstore.com/) | جلف ستور | ✅ in results | deema + Taly | Electronics, Phones |
-| [Sanam](https://kw.sanamstore.net/en) | سنام | ✅ in results | Taly | Marketplaces, Home & Furniture, Beauty |
-| [Chips](https://chipsorders.com/kw-en) | تشيبس | ✅ in results | deema | Electronics, Phones |
-| [eMarket](https://www.emarketkw.com/) | إي ماركت | ✅ in results | Taly | Electronics, Phones |
-| [Mobile 2000](https://mobile2000.com/) | موبايل 2000 | ✅ in results | deema + Taly | Phones, Electronics |
-| [OurShopee](https://ourshopee.com/kuwait-en/) | أورشوبي | ✅ in results |  | Marketplaces, Electronics, Phones |
-| [MUJI](https://www.muji.com.kw/en/) | موجي | ✅ in results |  | Home & Furniture, Fashion, Books & Office, Beauty |
-| [LuLu Hypermarket](https://gcc.luluhypermarket.com/en-kw/) | لولو هايبر ماركت | ✅ in results |  | Groceries, Electronics, Home & Furniture, Marketplaces, Beauty |
-| [Andalus](https://andalus.com.kw/en/) | الأندلس | ✅ in results |  | Electronics, Home & Furniture |
+| [Be3ah](https://www.be3ah.com/) | بيعة | ✅ in results | deema + Taly | Electronics, Phones, Gaming, Home & Furniture, Sports, Beauty, Perfumes |
+| [Yaboow](https://yaboow.com/en) | يابوو | ↗ opens the store |  | Marketplaces, Electronics, Home & Furniture, Sports |
+| [Alfuhod](https://www.alfuhod.com/en-kw) | الفهود | ✅ in results |  | Gaming, Electronics, Phones, Home & Furniture |
+| [3R Store](https://3roodq8.com/) | عروض 3R | ✅ in results |  | Electronics, Gaming, Home & Furniture, Phones, Sports |
+| [Blink](https://www.blink.com.kw/) | بلينك | ✅ in results | deema + Taly | Electronics, Phones, Home & Furniture, Marketplaces, Gaming |
+| [Trikart](https://www.trikart.com/kwt_en/) | تراي كارت | ✅ in results |  | Electronics, Phones, Home & Furniture, Gaming |
+| [Zayoom](https://zayoom.com/) | زيوم | ✅ in results | deema | Electronics, Phones, Gaming |
+| [Eureka](https://www.eureka.com.kw/) | يوريكا | ✅ in results |  | Electronics, Phones, Home & Furniture, Gaming |
+| [Next Store](https://www.nextstore.com.kw/) | نكست ستور | ✅ in results | deema + Taly | Electronics, Gaming, Phones |
+| [GulfStore](https://gulfstore.com/) | جلف ستور | ✅ in results | deema + Taly | Electronics, Phones, Home & Furniture, Gaming |
+| [Sanam](https://kw.sanamstore.net/en) | سنام | ✅ in results | Taly | Marketplaces, Home & Furniture, Beauty, Sports, Perfumes |
+| [Chips](https://chipsorders.com/kw-en) | تشيبس | ✅ in results | deema | Electronics, Phones, Gaming |
+| [eMarket](https://www.emarketkw.com/) | إي ماركت | ✅ in results | Taly | Electronics, Phones, Gaming |
+| [Mobile 2000](https://mobile2000.com/) | موبايل 2000 | ✅ in results | deema + Taly | Phones, Electronics, Home & Furniture |
+| [OurShopee](https://ourshopee.com/kuwait-en/) | أورشوبي | ✅ in results |  | Marketplaces, Electronics, Phones, Gaming, Sports, Home & Furniture, Beauty |
+| [MUJI](https://www.muji.com.kw/en/) | موجي | ✅ in results |  | Home & Furniture, Fashion, Books & Office, Beauty, Electronics |
+| [LuLu Hypermarket](https://gcc.luluhypermarket.com/en-kw/) | لولو هايبر ماركت | ✅ in results |  | Groceries, Electronics, Home & Furniture, Marketplaces, Beauty, Phones, Perfumes, Fashion |
+| [Andalus](https://andalus.com.kw/en/) | الأندلس | ✅ in results |  | Electronics, Home & Furniture, Phones, Gaming |
 | [Sun & Sand Sports](https://en-kw.sssports.com/) | صن آند ساند سبورتس | ✅ in results |  | Sports, Fashion |
 | [City Hypermarket](https://www.cityhyper.com/) | سيتي هايبر ماركت | ✅ in results |  | Groceries, Home & Furniture, Electronics |
-| [Taw9eel](https://www.taw9eel.com/en/) | توصيل | ✅ in results | deema | Groceries, Marketplaces, Electronics, Home & Furniture |
-| [Future Store](https://future.com.kw/) | فيوتشر | ✅ in results |  | Phones, Electronics |
-| [WiBi](https://wibi.com.kw/) | وي بي | ✅ in results | deema + Taly | Electronics, Phones, Home & Furniture |
-| [Web Store](https://webstoreshops.com/) | ويب ستور | ✅ in results | deema | Phones, Electronics |
-| [IT City](https://itcityonlinestore.com/) | آي تي سيتي | ✅ in results |  | Electronics, Phones, Gaming |
-| [COS](https://kw.cos.com/en/) | كوس | ✅ in results |  | Fashion |
+| [Taw9eel](https://www.taw9eel.com/en/) | توصيل | ✅ in results | deema | Groceries, Marketplaces, Electronics, Home & Furniture, Phones, Fashion, Sports, Books & Office, Gaming, Beauty, Perfumes |
+| [Future Store](https://future.com.kw/) | فيوتشر | ✅ in results |  | Phones, Electronics, Sports, Gaming, Beauty, Perfumes |
+| [WiBi](https://wibi.com.kw/) | وي بي | ✅ in results | deema + Taly | Electronics, Phones, Home & Furniture, Gaming, Books & Office |
+| [Web Store](https://webstoreshops.com/) | ويب ستور | ✅ in results | deema | Phones, Electronics, Home & Furniture, Perfumes |
+| [IT City](https://itcityonlinestore.com/) | آي تي سيتي | ✅ in results |  | Electronics, Phones, Gaming, Home & Furniture, Perfumes |
+| [COS](https://kw.cos.com/en/) | كوس | ✅ in results |  | Fashion, Perfumes |
 | [Jarir Bookstore](https://www.jarir.com/kw-en/) | مكتبة جرير | ✅ in results | deema + Taly | Books & Office, Electronics, Phones, Gaming |
-| [Pinoy Hyper](https://pinoyhyper.com/) | بينوي هايبر | ✅ in results |  | Groceries |
-| [Sheeel](https://www.sheeel.com/en/) | شيل | ✅ in results |  | Marketplaces, Home & Furniture, Beauty |
+| [Pinoy Hyper](https://pinoyhyper.com/) | بينوي هايبر | ✅ in results |  | Groceries, Phones, Fashion, Beauty |
+| [Sheeel](https://www.sheeel.com/en/) | شيل | ✅ in results |  | Marketplaces, Home & Furniture, Beauty, Electronics, Phones, Groceries, Fashion, Sports, Books & Office, Perfumes |
 | [Geekay](https://www.geekay.com/kuwait_en/) | جيكاي | ✅ in results |  | Gaming, Electronics |
-| [Souq Kuwait](https://souq-kw.com/) | سوق الكويت | ✅ in results |  | Home & Furniture, Marketplaces, Electronics |
+| [Souq Kuwait](https://souq-kw.com/) | سوق الكويت | ✅ in results |  | Home & Furniture, Marketplaces, Electronics, Fashion, Sports, Books & Office, Beauty |
 | [Makani Foods](https://makanifoods.com/) | مكاني فودز | ✅ in results |  | Groceries |
-| [Drops](https://drops.me/en-kw) | دروبس | ✅ in results |  | Groceries |
-| [The Sultan Center](https://www.sultan-center.com/) | مركز سلطان | ✅ in results |  | Groceries, Home & Furniture |
-| [Grand Hypermarket](https://kw.grandhyper.com/kw/en) | جراند هايبر ماركت | ↗ opens the store |  | Groceries |
-| [eBaqala](https://ebaqala.com/en/) | إي بقالة | ✅ in results |  | Groceries |
+| [Drops](https://drops.me/en-kw) | دروبس | ✅ in results |  | Groceries, Electronics, Home & Furniture, Beauty |
+| [The Sultan Center](https://www.sultan-center.com/) | مركز سلطان | ✅ in results |  | Groceries, Home & Furniture, Beauty, Perfumes |
+| [Grand Hypermarket](https://kw.grandhyper.com/kw/en) | جراند هايبر ماركت | ↗ opens the store |  | Groceries, Home & Furniture |
+| [eBaqala](https://ebaqala.com/en/) | إي بقالة | ✅ in results |  | Groceries, Electronics, Home & Furniture, Beauty |
 | [Gourmet Grocers](https://gourmet-grocers.com/) | جورميه جروسرز | ✅ in results |  | Groceries |
 | [Go Fresh](https://gofresh.com.kw/shop.php) | جو فريش | ✅ in results |  | Groceries |
 | [Co-op Kuwait](https://www.co-opkw.com/) | الجمعيات التعاونية | ↗ opens the store |  | Groceries |
 | [Ninja](https://ananinja.com/kw/en) | نينجا | ✅ in results |  | Groceries, Home & Furniture, Beauty |
-| [Best Al-Yousifi](https://best.com.kw/en/) | بست اليوسفي | ✅ in results |  | Electronics, Phones, Home & Furniture |
+| [Best Al-Yousifi](https://best.com.kw/en/) | بست اليوسفي | ✅ in results |  | Electronics, Phones, Home & Furniture, Gaming, Sports |
 | [IKEA](https://www.ikea.com/kw/en/) | ايكيا | ✅ in results | deema | Home & Furniture |
 | [Home Centre](https://www.homecentre.com/kw/en/) | هوم سنتر | ✅ in results |  | Home & Furniture |
-| [Centrepoint](https://www.centrepointstores.com/kw/en/) | سنتربوينت | ✅ in results |  | Fashion, Beauty, Home & Furniture |
-| [Max Fashion](https://www.maxfashion.com/kw/en/) | ماكس | ✅ in results |  | Fashion |
+| [Centrepoint](https://www.centrepointstores.com/kw/en/) | سنتربوينت | ✅ in results |  | Fashion, Beauty, Home & Furniture, Sports, Perfumes |
+| [Max Fashion](https://www.maxfashion.com/kw/en/) | ماكس | ✅ in results |  | Fashion, Beauty, Perfumes |
 | [Sephora](https://www.sephora.me/kw-en/) | سيفورا | ✅ in results |  | Beauty, Perfumes |
 | [Anker Kuwait](https://ankerkuwait.com/) | أنكر الكويت | ✅ in results |  | Electronics, Phones |
 | [Saif Al Najmi](https://www.saifalnajmi.com/) | سيف النجمي | ✅ in results |  | Electronics, Phones, Gaming, Home & Furniture |
-| [Tech Goods](https://techgoodskw.com/) | تك جودز | ✅ in results | deema | Electronics, Phones |
-| [Astore](https://astorekw.com/) | أستور | ✅ in results | deema | Electronics, Phones, Home & Furniture, Sports |
+| [Tech Goods](https://techgoodskw.com/) | تك جودز | ✅ in results | deema | Electronics, Phones, Gaming, Home & Furniture |
+| [Astore](https://astorekw.com/) | أستور | ✅ in results | deema | Electronics, Phones, Home & Furniture, Sports, Gaming, Fashion |
 | [Quadra Stores](https://quadrastores.com/) | كوادرا | ✅ in results |  | Gaming, Electronics |
 | [Alpha Store](https://www.alphastore.com.kw/) | ألفا ستور | ✅ in results | deema + Taly | Phones, Electronics |
 | [Cavaraty](https://www.cavaraty.com/) | كفراتي | ✅ in results | Taly | Phones, Electronics |
 | [Gentoo Shop](https://kw.gentooshop.com/ar) | جنتو شوب | ↗ opens the store |  | Phones, Electronics, Gaming |
 | [SOOOQ](https://soooq.com/) | سوق | ✅ in results |  | Home & Furniture, Marketplaces, Phones |
-| [Tashqila](https://tashqila.com/) | تشكيلة | ✅ in results |  | Phones, Electronics, Home & Furniture |
+| [Tashqila](https://tashqila.com/) | تشكيلة | ✅ in results |  | Phones, Electronics, Home & Furniture, Gaming |
 | [Bobyan Gold](https://bobyangold.com/) | بوبيان الذهبي | ✅ in results |  | Phones, Electronics |
 | [Colorwaves](https://www.colorwaveskw.com/) | كلر ويفز | ✅ in results |  | Books & Office, Electronics |
 | [PC Zone](https://pczonekw.com/) | بي سي زون | ✅ in results |  | Gaming, Electronics |
-| [AMC Tech](https://amctechkwt.com/) | إي إم سي تك | ✅ in results |  | Electronics, Phones, Gaming |
+| [AMC Tech](https://amctechkwt.com/) | إي إم سي تك | ✅ in results |  | Electronics, Phones, Gaming, Sports |
 | [NewTech](https://newtechq8.com/) | نيوتيك | ✅ in results | deema + Taly | Electronics, Phones |
 | [Burhani Car Accessories](https://burhanicaracc.com/) | برهاني لإكسسوارات السيارات | ✅ in results | deema | Electronics |
 | [Blando Store](https://blandostore.com/) | بلاندو ستور | ✅ in results |  | Home & Furniture |
-| [Tbark Store](https://tbarkstore.com/) | متجر تبارك | ✅ in results |  | Home & Furniture, Beauty |
+| [Tbark Store](https://tbarkstore.com/) | متجر تبارك | ✅ in results |  | Home & Furniture, Beauty, Electronics, Sports, Books & Office, Perfumes |
 | [Gait](https://gait.com.kw/g_kw_ar/) | جيت | ✅ in results | deema + Taly | Phones, Electronics |
 | [AAW Home](https://aawhome.com/) | إيه إيه دبليو هوم | ✅ in results | deema | Home & Furniture, Electronics |
 | [Pixel Hub](https://pixelhubkw.com/en/) | بكسل هب | ✅ in results | Taly | Gaming, Electronics |
-| [Deerah Market](https://deerahmarket.com/) | ديرة ماركت | ✅ in results |  | Home & Furniture, Electronics, Sports |
+| [Deerah Market](https://deerahmarket.com/) | ديرة ماركت | ✅ in results |  | Home & Furniture, Electronics, Sports, Fashion, Books & Office, Beauty |
 | [GameStore](https://www.gamestore.com.kw/) | جيم ستور | ✅ in results | Taly | Gaming |
-| [Kokonano](https://kokonano.com/) | كوكونانو | ✅ in results |  | Marketplaces, Electronics, Home & Furniture |
+| [Kokonano](https://kokonano.com/) | كوكونانو | ✅ in results |  | Marketplaces, Electronics, Home & Furniture, Phones, Gaming, Beauty, Perfumes, Sports |
 | [Saffaar](https://saffaar.com/) | صفار | ✅ in results |  | Home & Furniture, Sports |
 | [Triple Oud](https://tripleoud.com/) | تربل عود | ✅ in results |  | Perfumes, Beauty |
 | [Afnan Perfumes](https://kw.afnan.com/) | عطور أفنان | ✅ in results |  | Perfumes, Beauty |
 | [Souq Scent](https://kw.souqscent.com/) | سوق سنت | ✅ in results |  | Perfumes, Beauty |
 | [Good Game](https://goodgamekw.com/) | جود جيم | ✅ in results |  | Gaming |
 | [Q8 Complex](https://complexq8.com/) | كيو 8 كومبلكس | ✅ in results |  | Gaming |
-| [BumBum](https://mybumbum.com/) | بم بم | ✅ in results |  | Home & Furniture |
+| [BumBum](https://mybumbum.com/) | بم بم | ✅ in results |  | Home & Furniture, Beauty |
 | [Aljraiwy Online](https://aljraiwyonline.com/ar) | الجريوي أونلاين | ✅ in results |  | Home & Furniture |
 | [AlFouz](https://alfouzshop.com/) | الفوز للمفروشات | ✅ in results |  | Home & Furniture |
 | [BoardGames Q8](https://boardgamesq8.com/) | بورد جيمز كيو 8 | ✅ in results |  | Gaming |
@@ -204,65 +204,65 @@ Everything that changed is in the [changelog](CHANGELOG.md).
 | [AlBaghli United](https://www.albaghli-united.com/ar/) | البغلي المتحدة | ✅ in results |  | Home & Furniture |
 | [Wafir](https://shopwafir.com/) | وافر | ✅ in results |  | Groceries |
 | [Yamama Shop](https://yamamashop.com/) | يمامة شوب | ✅ in results |  | Groceries |
-| [Level Up](https://level-up.gg/) | ليفل أب | ✅ in results | deema + Taly | Gaming, Electronics, Phones |
-| [Star Light](https://starlight-kw.com/) | ستار لايت | ✅ in results |  | Books & Office, Electronics |
+| [Level Up](https://level-up.gg/) | ليفل أب | ✅ in results | deema + Taly | Gaming, Electronics, Phones, Home & Furniture, Sports |
+| [Star Light](https://starlight-kw.com/) | ستار لايت | ✅ in results |  | Books & Office, Electronics, Gaming |
 | [Mufaddal Fono](https://mfono.com/) | مفضل فونو | ✅ in results |  | Phones, Electronics |
-| [Xtreme Store](https://xtremestorekw.com/) | إكستريم ستور | ✅ in results |  | Phones, Electronics |
+| [Xtreme Store](https://xtremestorekw.com/) | إكستريم ستور | ✅ in results |  | Phones, Electronics, Home & Furniture, Gaming |
 | [PC Kuwait](https://pckuwait.com/) | بي سي الكويت | ✅ in results | deema + Taly | Electronics, Gaming |
-| [Techty](https://techty.com/) | تكتي | ✅ in results |  | Electronics, Phones |
-| [H&S Store](https://hsstore.com/) | إتش آند إس ستور | ✅ in results |  | Electronics, Phones |
-| [Brands For Less](https://www.brandsforless.com/en-kw) | براندز فور لس | ✅ in results |  | Fashion |
+| [Techty](https://techty.com/) | تكتي | ✅ in results |  | Electronics, Phones, Sports, Home & Furniture, Gaming |
+| [H&S Store](https://hsstore.com/) | إتش آند إس ستور | ✅ in results |  | Electronics, Phones, Home & Furniture, Gaming |
+| [Brands For Less](https://www.brandsforless.com/en-kw) | براندز فور لس | ✅ in results |  | Fashion, Sports, Home & Furniture |
 | [AX Store](https://ax.com.kw/) | إيه إكس ستور | ✅ in results | deema + Taly | Gaming, Electronics |
 | [Godukkan](https://www.godukkan.com/kuwait_ar/) | جو دكان | ✅ in results |  | Electronics, Gaming, Phones |
-| [GameWavez](https://gamewavez.com/en/) | جيم ويفز | ✅ in results |  | Gaming |
+| [GameWavez](https://gamewavez.com/en/) | جيم ويفز | ✅ in results |  | Gaming, Electronics |
 | [Gayar](https://www.getgayar.com/en) | قيار | ✅ in results |  | Electronics |
-| [Kash5a Store](https://kash5astore.com/) | كشخة ستور | ✅ in results | deema | Marketplaces, Home & Furniture |
-| [Bazaar](https://bazaar.com.kw/) | بازار | ✅ in results |  | Marketplaces, Electronics |
-| [Bzaaarz](https://www.bzaaarz.com/) | بزارز | ✅ in results |  | Marketplaces, Beauty, Electronics |
+| [Kash5a Store](https://kash5astore.com/) | كشخة ستور | ✅ in results | deema | Marketplaces, Home & Furniture, Electronics, Phones, Sports, Gaming, Perfumes |
+| [Bazaar](https://bazaar.com.kw/) | بازار | ✅ in results |  | Marketplaces, Electronics, Home & Furniture |
+| [Bzaaarz](https://www.bzaaarz.com/) | بزارز | ✅ in results |  | Marketplaces, Beauty, Electronics, Fashion, Sports, Home & Furniture, Gaming, Perfumes |
 | [Hadafy](https://hadafy.com.kw/en) | هدفي | ✅ in results |  | Books & Office |
 | [Lawazm](https://lawazm.com/) | لوازم | ✅ in results |  | Home & Furniture |
-| [And More](https://andmoree.com/ar) | أند مور | ✅ in results |  | Beauty, Marketplaces |
+| [And More](https://andmoree.com/ar) | أند مور | ✅ in results |  | Beauty, Marketplaces, Phones, Fashion, Home & Furniture, Perfumes |
 | [Outdoor Kuwait](https://www.outdoor.com.kw/) | آوت دور كويت | ✅ in results | Taly | Sports, Home & Furniture |
 | [GameSpot KW](https://gamespotkw.com/) | جيم سبوت | ✅ in results |  | Gaming |
 | [Dabdoob](https://dabdoob.com/en-KW) | دبدوب | ✅ in results |  | Gaming |
-| [Mamas & Papas](https://en.mamasandpapas.com.kw/) | ماماز آند باباز | ✅ in results |  | Home & Furniture |
+| [Mamas & Papas](https://en.mamasandpapas.com.kw/) | ماماز آند باباز | ✅ in results |  | Home & Furniture, Fashion |
 | [Newline Kuwait](https://www.newlinekuwait.com/en) | نيولاين | ✅ in results |  | Home & Furniture |
 | [Alessa Online](https://www.alessaonline.com/default/) | العيسى أونلاين | ✅ in results |  | Home & Furniture |
 | [Abyat](https://www.abyat.com/kw/en/) | أبيات | ✅ in results | deema + Taly | Home & Furniture |
 | [JYSK](https://jysk.com.kw/ar/) | يوسك | ✅ in results | deema | Home & Furniture |
 | [Safat Home](https://www.safathome.com/ar-KW) | صفاة هوم | ✅ in results |  | Home & Furniture |
-| [Next](https://www.nextdirect.com/kw/en) | نكست | ✅ in results |  | Fashion, Home & Furniture |
+| [Next](https://www.nextdirect.com/kw/en) | نكست | ✅ in results |  | Fashion, Home & Furniture, Sports |
 | [4Sale](https://www.q84sale.com/en) | فورسيل | ✅ in results |  | Marketplaces |
 | [OpenSooq](https://kw.opensooq.com/ar) | السوق المفتوح | ✅ in results |  | Marketplaces |
 | [AAB World](https://aabworld.com/) | إيه إيه بي وورلد | ✅ in results | deema | Electronics |
-| [G Store](https://www.gstoreq8.com/) | جي ستور | ✅ in results |  | Electronics, Phones, Gaming |
+| [G Store](https://www.gstoreq8.com/) | جي ستور | ✅ in results |  | Electronics, Phones, Gaming, Home & Furniture, Sports, Fashion, Beauty |
 | [Boutiqaat](https://www.boutiqaat.com/en-kw) | بوتيكات | ✅ in results |  | Beauty, Fashion, Perfumes |
 | [Furdtk](https://furdtk.com/en) | فرضتك | ✅ in results |  | Groceries |
-| [GTEX](https://gtex-kw.com/) | جي تكس | ✅ in results |  | Home & Furniture, Electronics |
+| [GTEX](https://gtex-kw.com/) | جي تكس | ✅ in results |  | Home & Furniture, Electronics, Phones |
 | [Deal at City](https://dealatcity.com/en) | ديل أت سيتي | ✅ in results |  | Marketplaces, Electronics, Home & Furniture |
 | [Golden Yarmouk](https://goldenyarmouk.com/) | اليرموك الذهبي | ✅ in results |  | Phones, Electronics |
 | [TimberSmart](https://ordertimber.com/) | تيمبر سمارت | ✅ in results |  | Home & Furniture, Electronics |
 | [Kashkha](https://www.kashkhakuwait.com/) | كشخة | ✅ in results |  | Home & Furniture, Electronics, Sports, Beauty |
-| [Bab Al-Saif](https://babsaif.com/) | باب السيف | ✅ in results |  | Home & Furniture |
+| [Bab Al-Saif](https://babsaif.com/) | باب السيف | ✅ in results |  | Home & Furniture, Sports, Books & Office |
 | [Firefly Home](https://firefly.com.kw/) | فايرفلاي هوم | ✅ in results | Taly | Home & Furniture |
 | [Jamali Hardware](https://jamalihardware.com/) | جمالي هاردوير | ✅ in results | Taly | Home & Furniture |
 | [Al Ebdaa](https://alebdaaq8.com/) | الإبداع | ✅ in results | Taly | Home & Furniture, Electronics |
 | [Aljeraiwi Store](https://aljeraiwistore.com/ar) | الجريوي ستور | ✅ in results |  | Home & Furniture |
-| [Tswq Store](https://tswqstore.com/) | تسوق ستور | ✅ in results |  | Electronics, Phones |
-| [8 Souq](https://8souq.com/) | ايت سوق | ✅ in results |  | Marketplaces |
+| [Tswq Store](https://tswqstore.com/) | تسوق ستور | ✅ in results |  | Electronics, Phones, Home & Furniture, Sports |
+| [8 Souq](https://8souq.com/) | ايت سوق | ✅ in results |  | Marketplaces, Electronics, Home & Furniture, Sports |
 | [SMQ](https://www.smqkw.com/en/) | إس إم كيو | ✅ in results | deema | Electronics, Phones |
 | [Union Electronics](https://www.unionelectronics.store/kw/ar/) | يونيون إلكترونيكس | ✅ in results |  | Electronics, Home & Furniture |
 | [Vecasa](https://vecasakw.com/en) | ڤيكاسا | ↗ opens the store | deema | Home & Furniture |
-| [Xmart Mobiles](https://xmartmobiles.com/) | إكسمارت موبايلز | ✅ in results |  | Phones, Electronics |
-| [WiFi Games](https://www.wifi-games-kw.com/) | واي فاي قيمز | ✅ in results | deema + Taly | Gaming, Electronics |
+| [Xmart Mobiles](https://xmartmobiles.com/) | إكسمارت موبايلز | ✅ in results |  | Phones, Electronics, Home & Furniture |
+| [WiFi Games](https://www.wifi-games-kw.com/) | واي فاي قيمز | ✅ in results | deema + Taly | Gaming, Electronics, Phones |
 | [Alwan](https://alwan.kw/) | ألوان | ✅ in results |  | Phones, Electronics |
 | [MobiCrown](https://mobicrownkw.com/) | موبي كراون | ✅ in results | deema | Phones, Electronics |
-| [Yeeb](https://yeebapp.com/) | ييب | ✅ in results | deema | Groceries |
-| [Snoonu](https://kwt.snoonu.com/) | سنونو | ✅ in results |  | Groceries, Electronics |
-| [The 3 Beez](https://the3beez.com/) | ثري بيز | ✅ in results | deema + Taly | Groceries |
-| [Mujeza](https://mujeza.com/ar) | معجزة الشفاء | ✅ in results |  | Groceries, Beauty |
+| [Yeeb](https://yeebapp.com/) | ييب | ✅ in results | deema | Groceries, Home & Furniture, Beauty |
+| [Snoonu](https://kwt.snoonu.com/) | سنونو | ✅ in results |  | Groceries, Electronics, Marketplaces, Sports, Home & Furniture, Books & Office, Gaming, Beauty, Perfumes |
+| [The 3 Beez](https://the3beez.com/) | ثري بيز | ✅ in results | deema + Taly | Groceries, Honey |
+| [Mujeza](https://mujeza.com/ar) | معجزة الشفاء | ✅ in results |  | Groceries, Beauty, Honey |
 | [Ginza Market](https://www.ginzamartkw.com/) | جينزا ماركت | ✅ in results |  | Groceries |
-| [SAF Kuwait](https://safkuwait.com/) | صاف الكويت | ✅ in results |  | Groceries |
+| [SAF Kuwait](https://safkuwait.com/) | صاف الكويت | ✅ in results |  | Groceries, Electronics, Books & Office |
 | [RMS KPC](https://rmskpc.com/) | آر إم إس | ✅ in results |  | Gaming, Electronics |
 | [The Perfume Smell](https://www.theperfumesmell.com/) | ذا بيرفيوم سمل | ✅ in results | deema + Taly | Perfumes, Beauty |
 | [Perfumes Kuwait](https://www.perfumeskuwait.com/) | عطور الكويت | ✅ in results |  | Perfumes, Beauty |
@@ -282,7 +282,7 @@ Everything that changed is in the [changelog](CHANGELOG.md).
 
 | Store (website) | الاسم | Search | Pay later | Categories |
 |---|---|---|---|---|
-| [Namshi](https://www.namshi.com/kuwait-en/) | نمشي | ✅ in results |  | Fashion, Beauty, Sports |
+| [Namshi](https://www.namshi.com/kuwait-en/) | نمشي | ✅ in results |  | Fashion, Beauty, Sports, Perfumes |
 | [noon](https://www.noon.com/kuwait-en/) | نون | ✅ in results |  | Marketplaces, Electronics, Phones, Fashion, Beauty, Home & Furniture |
 | [Ubuy](https://www.a.ubuy.com.kw/en/) | يوباي | ✅ in results | deema | Marketplaces, Electronics |
 | [GCC Gamers](https://gccgamers.com/kw) | جي سي سي جيمرز | ✅ in results |  | Gaming, Electronics |

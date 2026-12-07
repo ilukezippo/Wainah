@@ -1,6 +1,10 @@
 # Changelog
 
 ## 1.2 (coming)
+- Search timer: a live counter next to "Searching…" that stops when the search finishes; the store list shows each store's time.
+- Filters and Sort are now separate: Filters on the left, a Sort menu on the right.
+- New Honey category (The 3 Beez, Mujeza).
+- Store categories re-checked against each store's own menu: 66 stores added to every category they sell in (e.g. Taw9eel, Lulu, Snoonu, Be3ah, Sheeel).
 
 - New: RMS KPC (PC parts), Xmart Mobiles, WiFi Games, Alwan, MobiCrown, Yeeb (groceries), Snoonu, The 3 Beez, Mujeza, Ginza Market, SAF Kuwait
 - Fixed: prices written "35 000 KWD" (space for the decimal point) read as 0 (Snoonu)

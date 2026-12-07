@@ -105,6 +105,7 @@ import com.ilukezippo.wainah.core.results.storeRows
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.saveable.rememberSaveable
 import kotlinx.coroutines.launch
@@ -148,14 +149,22 @@ fun ProductResults(vm: ResultsViewModel, onOpen: (url: String, title: String) ->
     Box(modifier.fillMaxSize()) {
         LazyColumn(state = list, contentPadding = PaddingValues(bottom = 16.dp)) {
             item(key = "status") {
+                var now by remember { mutableStateOf(System.currentTimeMillis()) }
+                LaunchedEffect(s.finished, s.startedAt) { while (!s.finished) { now = System.currentTimeMillis(); kotlinx.coroutines.delay(250) } }
                 Column(Modifier.fillMaxWidth().clickable { showStatus = true }.padding(horizontal = 16.dp, vertical = 8.dp)) {
-                    Text(
+                  Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(modifier = Modifier.weight(1f), text = 
                         if (s.finished) stringResource(R.string.search_done,
                             pluralStringResource(R.plurals.results_count, s.visible.size, s.visible.size),
                             pluralStringResource(R.plurals.stores_count, s.total, s.total))
                         else stringResource(R.string.searching_progress, s.done, pluralStringResource(R.plurals.stores_count, s.total, s.total)),
                         style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
+                    Icon(Icons.Filled.Timer, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Spacer(Modifier.width(4.dp))
+                    Text(formatClock(s.elapsedMs(now)), style = MaterialTheme.typography.labelLarge,
+                        color = if (s.finished) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                  }
                     if (!s.finished) LinearProgressIndicator(
                         progress = { if (s.total == 0) 0f else s.done / s.total.toFloat() },
                         modifier = Modifier.fillMaxWidth().padding(top = 6.dp).clip(RoundedCornerShape(4.dp)),
@@ -169,10 +178,21 @@ fun ProductResults(vm: ResultsViewModel, onOpen: (url: String, title: String) ->
                         leadingIcon = { Icon(Icons.Filled.Tune, null, Modifier.size(18.dp)) },
                         label = { Text(stringResource(R.string.filters) + if (active > 0) " ($active)" else "") },
                         trailingIcon = { Icon(if (filtersOpen) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore, null, Modifier.size(18.dp)) })
-                    Spacer(Modifier.width(8.dp))
-                    Text(sortLabel(q.sort), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     if (active > 0) TextButton(onClick = { vm.setQuery(ResultsQuery(sort = q.sort)) }) { Text(stringResource(R.string.reset)) }
+                    Spacer(Modifier.weight(1f))
+                    Box {
+                        var sortOpen by remember { mutableStateOf(false) }
+                        FilterChip(selected = false, onClick = { sortOpen = true },
+                            leadingIcon = { Icon(Icons.Filled.Sort, null, Modifier.size(18.dp)) },
+                            label = { Text(sortLabel(q.sort), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            trailingIcon = { Icon(Icons.Filled.ExpandMore, null, Modifier.size(18.dp)) })
+                        DropdownMenu(sortOpen, { sortOpen = false }) {
+                            SortBy.entries.forEach { sb ->
+                                DropdownMenuItem(text = { Text(sortLabel(sb)) }, onClick = { vm.setQuery(q.copy(sort = sb)); sortOpen = false },
+                                    leadingIcon = { if (q.sort == sb) Icon(Icons.Filled.Check, null) })
+                            }
+                        }
+                    }
                 }
             }
             if (filtersOpen) {
@@ -212,7 +232,9 @@ fun ProductResults(vm: ResultsViewModel, onOpen: (url: String, title: String) ->
                             val n = row.count
                             if (n != null) Text(if (n > 0) n.toString() else "–", style = MaterialTheme.typography.labelLarge,
                                 color = if (n > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(end = 12.dp))
+                                modifier = Modifier.padding(end = 8.dp))
+                            s.storeMs[st.id]?.let { ms -> Text(formatStoreTime(ms), style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(end = 12.dp)) }
                         }
                     }
                 }
@@ -275,7 +297,7 @@ fun ProductResults(vm: ResultsViewModel, onOpen: (url: String, title: String) ->
     }
 }
 
-/** Filters laid out inline: show, pay later, price, then sort. (Stores are the list above the panel.) */
+/** Filters laid out inline: show, pay later, price. (Stores are the list above; sort is its own menu on the bar.) */
 @Composable
 private fun FilterPanel(q: ResultsQuery, stores: List<StoreRecipe>, onChange: (ResultsQuery) -> Unit) {
     val providers = remember(stores) { stores.flatMap { it.payLater }.distinct().sortedBy { payLaterName(it) } }
@@ -312,10 +334,6 @@ private fun FilterPanel(q: ResultsQuery, stores: List<StoreRecipe>, onChange: (R
             OutlinedTextField(max, { max = it; onChange(q.copy(maxKwd = com.ilukezippo.wainah.data.parseAmount(it))) }, Modifier.weight(1f),
                 label = { Text(stringResource(R.string.max_kwd)) }, singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
-        }
-        PanelLabel(R.string.sort)
-        Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            SortBy.entries.forEach { sb -> FilterChip(selected = q.sort == sb, onClick = { onChange(q.copy(sort = sb)) }, label = { Text(sortLabel(sb)) }) }
         }
     }
 }

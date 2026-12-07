@@ -21,6 +21,30 @@ class ResultsModelTest {
     private fun res(store: String, vararg prices: String) = SearchEvent.Results(store,
         prices.map { ProductResult(store, "tv $it", BigDecimal(it), null, "KWD", null, "https://$store/$it", StockStatus.UNKNOWN) })
 
+    @Test fun timesTheWholeSearchAndEachStore() {
+        var now = 1_000L
+        val m = ResultsModel("tv", stores, CurrencyConverter.KWD_ONLY, clock = { now })
+        assertEquals(null, m.state.finishedAt)
+        now = 3_500; m.onEvent(SearchEvent.Status("a", StoreStatus.Done(0))); m.onEvent(SearchEvent.Progress(1, 2))
+        assertEquals(2_500L, m.state.storeMs["a"])
+        now = 9_000; m.onEvent(SearchEvent.Status("b", StoreStatus.Failed("timeout"))); m.onEvent(SearchEvent.Progress(2, 2))
+        assertEquals(8_000L, m.state.storeMs["b"])
+        assertEquals(8_000L, m.state.elapsedMs(now = 20_000))     // frozen once finished
+        assertEquals(1_000L, m.state.startedAt)
+    }
+
+    @Test fun elapsedKeepsCountingWhileSearching() {
+        var now = 0L
+        val m = ResultsModel("tv", stores, CurrencyConverter.KWD_ONLY, clock = { now })
+        assertEquals(12_000L, m.state.elapsedMs(now = 12_000))
+    }
+
+    @Test fun clockAndStoreTimesRead() {
+        assertEquals("0:00", formatClock(0)); assertEquals("0:09", formatClock(9_999))
+        assertEquals("1:05", formatClock(65_000)); assertEquals("12:00", formatClock(720_000))
+        assertEquals("0.4s", formatStoreTime(400)); assertEquals("2.5s", formatStoreTime(2_480)); assertEquals("1:03", formatStoreTime(63_000))
+    }
+
     @Test fun atTopResultsShowImmediately() {
         val m = model()
         m.onEvent(res("a", "10", "5"))

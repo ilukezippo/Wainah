@@ -62,6 +62,12 @@
    "icon": "perfume"
   },
   {
+   "id": "honey",
+   "nameEn": "Honey",
+   "nameAr": "عسل",
+   "icon": "honey"
+  },
+  {
    "id": "marketplaces",
    "nameEn": "Marketplaces",
    "nameAr": "متاجر شاملة",
@@ -114,7 +120,12 @@
    "method": "API",
    "categories": [
     "electronics",
-    "phones"
+    "phones",
+    "gaming",
+    "home",
+    "sports",
+    "beauty",
+    "perfumes"
    ],
    "searchUrl": "https://www.be3ah.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -145,7 +156,10 @@
    "method": "LINK_ONLY",
    "searchUrl": "https://yaboow.com/en",
    "categories": [
-    "marketplaces"
+    "marketplaces",
+    "electronics",
+    "home",
+    "sports"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=yaboow.com&sz=128"
   },
@@ -159,7 +173,9 @@
    "searchUrl": "https://www.alfuhod.com/en-kw/search?search={query}",
    "categories": [
     "gaming",
-    "electronics"
+    "electronics",
+    "phones",
+    "home"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.alfuhod.com&sz=128"
   },
@@ -174,7 +190,9 @@
    "categories": [
     "electronics",
     "gaming",
-    "home"
+    "home",
+    "phones",
+    "sports"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=3roodq8.com&sz=128"
   },
@@ -189,7 +207,8 @@
     "electronics",
     "phones",
     "home",
-    "marketplaces"
+    "marketplaces",
+    "gaming"
    ],
    "searchUrl": "https://www.blink.com.kw/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -221,7 +240,9 @@
    "searchUrl": "https://www.trikart.com/kwt_en/search-page?query={query}",
    "categories": [
     "electronics",
-    "phones"
+    "phones",
+    "home",
+    "gaming"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.trikart.com&sz=128"
   },
@@ -234,7 +255,8 @@
    "method": "API",
    "categories": [
     "electronics",
-    "phones"
+    "phones",
+    "gaming"
    ],
    "searchUrl": "https://zayoom.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -266,7 +288,8 @@
    "categories": [
     "electronics",
     "phones",
-    "home"
+    "home",
+    "gaming"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.eureka.com.kw&sz=128"
   },
@@ -280,7 +303,8 @@
    "searchUrl": "https://www.nextstore.com.kw/catalogsearch/result/?q={query}",
    "categories": [
     "electronics",
-    "gaming"
+    "gaming",
+    "phones"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.nextstore.com.kw&sz=128",
    "payLater": [
@@ -297,7 +321,9 @@
    "method": "API",
    "categories": [
     "electronics",
-    "phones"
+    "phones",
+    "home",
+    "gaming"
    ],
    "searchUrl": "https://gulfstore.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -330,7 +356,9 @@
    "categories": [
     "marketplaces",
     "home",
-    "beauty"
+    "beauty",
+    "sports",
+    "perfumes"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=kw.sanamstore.net&sz=128",
    "payLater": [
@@ -347,7 +375,8 @@
    "searchUrl": "https://chipsorders.com/kw-en/search?q={query}",
    "categories": [
     "electronics",
-    "phones"
+    "phones",
+    "gaming"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=chipsorders.com&sz=128",
    "payLater": [
@@ -364,7 +393,8 @@
    "searchUrl": "https://www.emarketkw.com/shop?search={query}",
    "categories": [
     "electronics",
-    "phones"
+    "phones",
+    "gaming"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.emarketkw.com&sz=128",
    "payLater": [
@@ -380,7 +410,8 @@
    "method": "API",
    "categories": [
     "phones",
-    "electronics"
+    "electronics",
+    "home"
    ],
    "searchUrl": "https://mobile2000.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -413,7 +444,11 @@
    "categories": [
     "marketplaces",
     "electronics",
-    "phones"
+    "phones",
+    "gaming",
+    "sports",
+    "home",
+    "beauty"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=ourshopee.com&sz=128"
   },
@@ -429,7 +464,8 @@
     "home",
     "fashion",
     "books-office",
-    "beauty"
+    "beauty",
+    "electronics"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.muji.com.kw&sz=128"
   },
@@ -446,7 +482,10 @@
     "electronics",
     "home",
     "marketplaces",
-    "beauty"
+    "beauty",
+    "phones",
+    "perfumes",
+    "fashion"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=gcc.luluhypermarket.com&sz=128"
   },
@@ -460,7 +499,9 @@
    "searchUrl": "https://andalus.com.kw/en/catalogsearch/result/?q={query}",
    "categories": [
     "electronics",
-    "home"
+    "home",
+    "phones",
+    "gaming"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=andalus.com.kw&sz=128"
   },
@@ -505,7 +546,14 @@
     "groceries",
     "marketplaces",
     "electronics",
-    "home"
+    "home",
+    "phones",
+    "fashion",
+    "sports",
+    "books-office",
+    "gaming",
+    "beauty",
+    "perfumes"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.taw9eel.com&sz=128",
    "payLater": [
@@ -521,7 +569,11 @@
    "method": "API",
    "categories": [
     "phones",
-    "electronics"
+    "electronics",
+    "sports",
+    "gaming",
+    "beauty",
+    "perfumes"
    ],
    "searchUrl": "https://future.com.kw/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -549,7 +601,9 @@
    "categories": [
     "electronics",
     "phones",
-    "home"
+    "home",
+    "gaming",
+    "books-office"
    ],
    "searchUrl": "https://wibi.com.kw/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -580,7 +634,9 @@
    "method": "API",
    "categories": [
     "phones",
-    "electronics"
+    "electronics",
+    "home",
+    "perfumes"
    ],
    "searchUrl": "https://webstoreshops.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -612,7 +668,9 @@
    "categories": [
     "electronics",
     "phones",
-    "gaming"
+    "gaming",
+    "home",
+    "perfumes"
    ],
    "warmUp": true,
    "logo": "https://www.google.com/s2/favicons?domain=itcityonlinestore.com&sz=128"
@@ -626,7 +684,8 @@
    "method": "WEBVIEW",
    "searchUrl": "https://kw.cos.com/en/search?q={query}",
    "categories": [
-    "fashion"
+    "fashion",
+    "perfumes"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=kw.cos.com&sz=128"
   },
@@ -659,7 +718,10 @@
    "group": "LOCAL",
    "method": "API",
    "categories": [
-    "groceries"
+    "groceries",
+    "phones",
+    "fashion",
+    "beauty"
    ],
    "searchUrl": "https://pinoyhyper.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -688,7 +750,14 @@
    "categories": [
     "marketplaces",
     "home",
-    "beauty"
+    "beauty",
+    "electronics",
+    "phones",
+    "groceries",
+    "fashion",
+    "sports",
+    "books-office",
+    "perfumes"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.sheeel.com&sz=128"
   },
@@ -716,7 +785,11 @@
    "categories": [
     "home",
     "marketplaces",
-    "electronics"
+    "electronics",
+    "fashion",
+    "sports",
+    "books-office",
+    "beauty"
    ],
    "searchUrl": "https://souq-kw.com/wp-json/wc/store/v1/products?search={query}&per_page=20",
    "fields": {
@@ -769,7 +842,10 @@
    "method": "HTML",
    "searchUrl": "https://drops.me/en-kw/s?q={query}",
    "categories": [
-    "groceries"
+    "groceries",
+    "electronics",
+    "home",
+    "beauty"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=drops.me&sz=128"
   },
@@ -783,7 +859,9 @@
    "searchUrl": "https://www.sultan-center.com/sultansearchs?q={query}",
    "categories": [
     "groceries",
-    "home"
+    "home",
+    "beauty",
+    "perfumes"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.sultan-center.com&sz=128"
   },
@@ -796,7 +874,8 @@
    "method": "LINK_ONLY",
    "searchUrl": "https://kw.grandhyper.com/kw/en",
    "categories": [
-    "groceries"
+    "groceries",
+    "home"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=kw.grandhyper.com&sz=128"
   },
@@ -809,7 +888,10 @@
    "method": "HTML",
    "searchUrl": "https://ebaqala.com/en/search?s={query}",
    "categories": [
-    "groceries"
+    "groceries",
+    "electronics",
+    "home",
+    "beauty"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=ebaqala.com&sz=128"
   },
@@ -891,7 +973,9 @@
    "categories": [
     "electronics",
     "phones",
-    "home"
+    "home",
+    "gaming",
+    "sports"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=best.com.kw&sz=128"
   },
@@ -935,7 +1019,9 @@
    "categories": [
     "fashion",
     "beauty",
-    "home"
+    "home",
+    "sports",
+    "perfumes"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.centrepointstores.com&sz=128"
   },
@@ -948,7 +1034,9 @@
    "method": "HTML",
    "searchUrl": "https://www.maxfashion.com/kw/en/search?q={query}",
    "categories": [
-    "fashion"
+    "fashion",
+    "beauty",
+    "perfumes"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.maxfashion.com&sz=128"
   },
@@ -977,7 +1065,8 @@
    "categories": [
     "fashion",
     "beauty",
-    "sports"
+    "sports",
+    "perfumes"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.namshi.com&sz=128"
   },
@@ -1046,7 +1135,9 @@
    "method": "API",
    "categories": [
     "electronics",
-    "phones"
+    "phones",
+    "gaming",
+    "home"
    ],
    "searchUrl": "https://techgoodskw.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -1078,7 +1169,9 @@
     "electronics",
     "phones",
     "home",
-    "sports"
+    "sports",
+    "gaming",
+    "fashion"
    ],
    "searchUrl": "https://astorekw.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -1214,7 +1307,8 @@
    "categories": [
     "phones",
     "electronics",
-    "home"
+    "home",
+    "gaming"
    ],
    "searchUrl": "https://tashqila.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -1323,7 +1417,8 @@
    "categories": [
     "electronics",
     "phones",
-    "gaming"
+    "gaming",
+    "sports"
    ],
    "searchUrl": "https://amctechkwt.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -1437,7 +1532,11 @@
    "searchUrl": "https://tbarkstore.com/search?q={query}&type=product",
    "categories": [
     "home",
-    "beauty"
+    "beauty",
+    "electronics",
+    "sports",
+    "books-office",
+    "perfumes"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=tbarkstore.com&sz=128"
   },
@@ -1504,7 +1603,10 @@
    "categories": [
     "home",
     "electronics",
-    "sports"
+    "sports",
+    "fashion",
+    "books-office",
+    "beauty"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=deerahmarket.com&sz=128"
   },
@@ -1535,7 +1637,12 @@
    "categories": [
     "marketplaces",
     "electronics",
-    "home"
+    "home",
+    "phones",
+    "gaming",
+    "beauty",
+    "perfumes",
+    "sports"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=kokonano.com&sz=128"
   },
@@ -1707,7 +1814,8 @@
    "group": "LOCAL",
    "method": "API",
    "categories": [
-    "home"
+    "home",
+    "beauty"
    ],
    "searchUrl": "https://mybumbum.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -1865,7 +1973,9 @@
    "categories": [
     "gaming",
     "electronics",
-    "phones"
+    "phones",
+    "home",
+    "sports"
    ],
    "searchUrl": "https://level-up.gg/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -1896,7 +2006,8 @@
    "method": "API",
    "categories": [
     "books-office",
-    "electronics"
+    "electronics",
+    "gaming"
    ],
    "searchUrl": "https://starlight-kw.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -1938,7 +2049,9 @@
    "searchUrl": "https://xtremestorekw.com/en/search?sq={query}",
    "categories": [
     "phones",
-    "electronics"
+    "electronics",
+    "home",
+    "gaming"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=xtremestorekw.com&sz=128"
   },
@@ -1969,7 +2082,10 @@
    "method": "API",
    "categories": [
     "electronics",
-    "phones"
+    "phones",
+    "sports",
+    "home",
+    "gaming"
    ],
    "searchUrl": "https://techty.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -1997,7 +2113,9 @@
    "searchUrl": "https://hsstore.com/search?q={query}",
    "categories": [
     "electronics",
-    "phones"
+    "phones",
+    "home",
+    "gaming"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=hsstore.com&sz=128"
   },
@@ -2010,7 +2128,9 @@
    "method": "HTML",
    "searchUrl": "https://www.brandsforless.com/search?q={query}",
    "categories": [
-    "fashion"
+    "fashion",
+    "sports",
+    "home"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.brandsforless.com&sz=128"
   },
@@ -2056,7 +2176,8 @@
    "method": "WEBVIEW",
    "searchUrl": "https://gamewavez.com/en/catalogsearch/result/?q={query}",
    "categories": [
-    "gaming"
+    "gaming",
+    "electronics"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=gamewavez.com&sz=128"
   },
@@ -2083,7 +2204,12 @@
    "searchUrl": "https://kash5astore.com/en/search?sq={query}",
    "categories": [
     "marketplaces",
-    "home"
+    "home",
+    "electronics",
+    "phones",
+    "sports",
+    "gaming",
+    "perfumes"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=kash5astore.com&sz=128",
    "payLater": [
@@ -2100,7 +2226,8 @@
    "searchUrl": "https://bazaar.com.kw/catalogsearch/result/?q={query}",
    "categories": [
     "marketplaces",
-    "electronics"
+    "electronics",
+    "home"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=bazaar.com.kw&sz=128"
   },
@@ -2115,7 +2242,12 @@
    "categories": [
     "marketplaces",
     "beauty",
-    "electronics"
+    "electronics",
+    "fashion",
+    "sports",
+    "home",
+    "gaming",
+    "perfumes"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.bzaaarz.com&sz=128"
   },
@@ -2154,7 +2286,11 @@
    "method": "API",
    "categories": [
     "beauty",
-    "marketplaces"
+    "marketplaces",
+    "phones",
+    "fashion",
+    "home",
+    "perfumes"
    ],
    "searchUrl": "https://andmoree.com/ar/search?search={query}",
    "fields": {
@@ -2236,7 +2372,8 @@
    "method": "HTML",
    "searchUrl": "https://en.mamasandpapas.com.kw/search?q={query}",
    "categories": [
-    "home"
+    "home",
+    "fashion"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=en.mamasandpapas.com.kw&sz=128"
   },
@@ -2322,7 +2459,8 @@
    "searchUrl": "https://www.nextdirect.com/kw/en/search?w={query}",
    "categories": [
     "fashion",
-    "home"
+    "home",
+    "sports"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.nextdirect.com&sz=128"
   },
@@ -2379,7 +2517,11 @@
    "categories": [
     "electronics",
     "phones",
-    "gaming"
+    "gaming",
+    "home",
+    "sports",
+    "fashion",
+    "beauty"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.gstoreq8.com&sz=128"
   },
@@ -2420,7 +2562,8 @@
    "method": "API",
    "categories": [
     "home",
-    "electronics"
+    "electronics",
+    "phones"
    ],
    "searchUrl": "https://gtex-kw.com/en/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -2532,7 +2675,9 @@
    "group": "LOCAL",
    "method": "API",
    "categories": [
-    "home"
+    "home",
+    "sports",
+    "books-office"
    ],
    "searchUrl": "https://babsaif.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -2673,7 +2818,9 @@
    "method": "API",
    "categories": [
     "electronics",
-    "phones"
+    "phones",
+    "home",
+    "sports"
    ],
    "searchUrl": "https://tswqstore.com/en/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -2700,7 +2847,10 @@
    "method": "HTML",
    "searchUrl": "https://8souq.com/?s={query}&post_type=product",
    "categories": [
-    "marketplaces"
+    "marketplaces",
+    "electronics",
+    "home",
+    "sports"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=8souq.com&sz=128"
   },
@@ -2760,7 +2910,8 @@
    "method": "API",
    "categories": [
     "phones",
-    "electronics"
+    "electronics",
+    "home"
    ],
    "searchUrl": "https://xmartmobiles.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -2788,7 +2939,8 @@
    "searchUrl": "https://www.wifi-games-kw.com/shop?search={query}",
    "categories": [
     "gaming",
-    "electronics"
+    "electronics",
+    "phones"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=www.wifi-games-kw.com&sz=128",
    "payLater": [
@@ -2849,7 +3001,9 @@
    "method": "WEBVIEW",
    "searchUrl": "https://yeebapp.com/search?q={query}",
    "categories": [
-    "groceries"
+    "groceries",
+    "home",
+    "beauty"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=yeebapp.com&sz=128",
    "payLater": [
@@ -2866,7 +3020,14 @@
    "searchUrl": "https://kwt.snoonu.com/search?q={query}",
    "categories": [
     "groceries",
-    "electronics"
+    "electronics",
+    "marketplaces",
+    "sports",
+    "home",
+    "books-office",
+    "gaming",
+    "beauty",
+    "perfumes"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=kwt.snoonu.com&sz=128"
   },
@@ -2878,7 +3039,8 @@
    "group": "LOCAL",
    "method": "API",
    "categories": [
-    "groceries"
+    "groceries",
+    "honey"
    ],
    "searchUrl": "https://the3beez.com/en/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
    "fields": {
@@ -2910,7 +3072,8 @@
    "searchUrl": "https://mujeza.com/ar#7b94/fullscreen/m=f&q={query}",
    "categories": [
     "groceries",
-    "beauty"
+    "beauty",
+    "honey"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=mujeza.com&sz=128"
   },
@@ -2936,7 +3099,9 @@
    "method": "WEBVIEW",
    "searchUrl": "https://safkuwait.com/products?search={query}",
    "categories": [
-    "groceries"
+    "groceries",
+    "electronics",
+    "books-office"
    ],
    "logo": "https://www.google.com/s2/favicons?domain=safkuwait.com&sz=128"
   },

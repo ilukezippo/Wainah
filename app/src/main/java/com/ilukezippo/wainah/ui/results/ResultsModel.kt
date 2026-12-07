@@ -18,19 +18,27 @@ data class ResultsState(
     val total: Int = 0,
     val finished: Boolean = false,
     val totalResults: Int = 0,
+    /** When the search started / finished (clock ms) and how long each store took, for the timer and store list. */
+    val startedAt: Long = 0,
+    val finishedAt: Long? = null,
+    val storeMs: Map<String, Long> = emptyMap(),
 ) {
+    /** Seconds on the timer: still counting while searching, frozen once finished. */
+    fun elapsedMs(now: Long): Long = (finishedAt ?: now) - startedAt
+
     val allFailed: Boolean get() = finished && statuses.isNotEmpty() &&
         statuses.values.all { it is StoreStatus.Failed }
 }
 
 /** Pure state holder for the live results list (no Android). */
-class ResultsModel(private val text: String, stores: List<StoreRecipe>, private var converter: CurrencyConverter) {
+class ResultsModel(private val text: String, stores: List<StoreRecipe>, private var converter: CurrencyConverter,
+                   private val clock: () -> Long = { System.currentTimeMillis() }) {
     private val recipes = stores.associateBy { it.id }
     private val all = mutableListOf<RankedResult>()
     private var shownCount = 0          // how many of `all` are reflected in `visible`
     private var atTop = true
     private var retryBase: Int? = null  // while retrying: how many stores were already done
-    var state = ResultsState(); private set
+    var state = ResultsState(startedAt = clock()); private set
 
     fun onEvent(e: SearchEvent) {
         when (e) {
@@ -38,12 +46,14 @@ class ResultsModel(private val text: String, stores: List<StoreRecipe>, private 
                 all += e.items.map { rank(text, it, converter) }
                 if (atTop) refresh() else state = state.copy(pending = countNew(), totalResults = all.size)
             }
-            is SearchEvent.Status -> state = state.copy(statuses = state.statuses + (e.storeId to e.status))
+            is SearchEvent.Status -> state = state.copy(statuses = state.statuses + (e.storeId to e.status),
+                storeMs = if (e.status is StoreStatus.Searching) state.storeMs - e.storeId
+                          else state.storeMs + (e.storeId to clock() - state.startedAt))
             is SearchEvent.Progress -> {
                 val base = retryBase
                 state = if (base == null) state.copy(done = e.done, total = e.total, finished = e.done >= e.total)
                 else (base + e.done).let { d -> state.copy(done = d, finished = d >= state.total) }
-                if (state.finished) retryBase = null
+                if (state.finished) { retryBase = null; state = state.copy(finishedAt = clock()) }
             }
         }
     }
@@ -66,7 +76,7 @@ class ResultsModel(private val text: String, stores: List<StoreRecipe>, private 
         if (ids.isEmpty()) return
         retryBase = state.total - ids.size
         state = state.copy(statuses = state.statuses + ids.associateWith { StoreStatus.Searching },
-            done = state.total - ids.size, finished = false)
+            done = state.total - ids.size, finished = false, startedAt = clock(), finishedAt = null)
     }
 
     fun setQuery(q: ResultsQuery) { state = state.copy(query = q); refresh() }
@@ -83,3 +93,9 @@ class ResultsModel(private val text: String, stores: List<StoreRecipe>, private 
         state = state.copy(visible = all.applyQuery(state.query, recipes), pending = 0, totalResults = all.size)
     }
 }
+
+/** Search timer, m:ss. */
+fun formatClock(ms: Long): String { val s = ms.coerceAtLeast(0) / 1000; return "%d:%02d".format(s / 60, s % 60) }
+
+/** One store's time: tenths of a second under a minute ("2.5s"), m:ss above. */
+fun formatStoreTime(ms: Long): String = if (ms < 60_000) "%.1fs".format(java.util.Locale.US, ms / 1000.0) else formatClock(ms)
