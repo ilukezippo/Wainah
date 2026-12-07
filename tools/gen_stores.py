@@ -189,6 +189,11 @@ S = [
     page("mobicrown","MobiCrown","موبي كراون","https://mobicrownkw.com/","https://mobicrownkw.com/search?q={query}","WEBVIEW",["phones","electronics"]),
     page("yeeb","Yeeb","ييب","https://yeebapp.com/","https://yeebapp.com/search?q={query}","WEBVIEW",["groceries"]),
     page("snoonu","Snoonu","سنونو","https://kwt.snoonu.com/","https://kwt.snoonu.com/search?q={query}","WEBVIEW",["groceries","electronics"]),
+    shopify("the3beez","The 3 Beez","ثري بيز","https://the3beez.com/",["groceries"],locale="/en"),
+    # Mujeza: Doofinder search pop-up opened from the address; Arabic searches only (English finds nothing on the site).
+    page("mujeza","Mujeza","معجزة الشفاء","https://mujeza.com/ar","https://mujeza.com/ar#7b94/fullscreen/m=f&q={query}","WEBVIEW",["groceries","beauty"]),
+    page("ginzamart","Ginza Market","جينزا ماركت","https://www.ginzamartkw.com/","https://www.ginzamartkw.com/search?q={query}","HTML",["groceries"]),
+    page("safkuwait","SAF Kuwait","صاف الكويت","https://safkuwait.com/","https://safkuwait.com/products?search={query}","WEBVIEW",["groceries"]),
     page("rmskpc","RMS KPC","آر إم إس","https://rmskpc.com/","https://rmskpc.com/?s={query}&post_type=product","HTML",["gaming","electronics"]),
     # Perfumes (checked in the browser 2026-12-04)
     page("tps","The Perfume Smell","ذا بيرفيوم سمل","https://www.theperfumesmell.com/","https://www.theperfumesmell.com/search/{query}","WEBVIEW",["perfumes","beauty"]),
@@ -243,7 +248,7 @@ PAY_LATER = {
     "smq": ["deema"], "firefly": ["taly"], "jamali": ["taly"], "alebdaa": ["taly"], "vecasa": ["deema"],
     "tps": ["deema", "taly"], "alshayaperfumes": ["deema"], "ajmal": ["deema"], "reef": ["deema"],
     "sedra": ["taly"], "mubkhar": ["deema"],
-    "wifigames": ["deema", "taly"], "mobicrown": ["deema"], "yeeb": ["deema"]
+    "wifigames": ["deema", "taly"], "the3beez": ["deema", "taly"], "mobicrown": ["deema"], "yeeb": ["deema"]
 }
 for st in S:
     if st["id"] in PAY_LATER: st["payLater"] = PAY_LATER[st["id"]]
