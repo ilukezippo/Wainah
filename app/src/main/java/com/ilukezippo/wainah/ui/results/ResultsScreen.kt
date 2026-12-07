@@ -106,6 +106,8 @@ import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Timer
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.BrokenImage
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.runtime.saveable.rememberSaveable
 import kotlinx.coroutines.launch
@@ -397,9 +399,17 @@ private fun ResultCard(r: RankedResult, store: StoreRecipe?, saved: Boolean, onT
         shape = RoundedCornerShape(16.dp),
         modifier = Modifier.clip(RoundedCornerShape(16.dp)).combinedClickable(onClick = onClick, onLongClick = { menu = true })) {
         Row(Modifier.padding(10.dp)) {
-            AsyncImage(model = coil.request.ImageRequest.Builder(androidx.compose.ui.platform.LocalContext.current).data(p.imageUrl)
-                .apply { store?.let { addHeader("Referer", it.homepage) } }.build(), contentDescription = null, contentScale = ContentScale.Fit,
-                modifier = Modifier.size(96.dp).clip(RoundedCornerShape(12.dp)).background(androidx.compose.ui.graphics.Color.White))
+            // No address from the store: picture icon. Address but download failed: broken-picture icon (tells the two apart).
+            var failed by remember(p.imageUrl) { mutableStateOf(false) }
+            Box(Modifier.size(96.dp).clip(RoundedCornerShape(12.dp)).background(androidx.compose.ui.graphics.Color.White), contentAlignment = Alignment.Center) {
+                if (p.imageUrl == null) Icon(Icons.Filled.Image, null, Modifier.size(32.dp), tint = androidx.compose.ui.graphics.Color.LightGray)
+                else if (failed) Icon(Icons.Filled.BrokenImage, null, Modifier.size(32.dp), tint = androidx.compose.ui.graphics.Color.LightGray)
+                AsyncImage(model = coil.request.ImageRequest.Builder(androidx.compose.ui.platform.LocalContext.current).data(p.imageUrl)
+                    .apply { store?.let { addHeader("Referer", it.homepage) } }.build(), contentDescription = null, contentScale = ContentScale.Fit,
+                    onError = { failed = true; android.util.Log.w("Wainah", "picture failed: ${p.imageUrl}", it.result.throwable) },
+                    onSuccess = { failed = false },
+                    modifier = Modifier.fillMaxSize())
+            }
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Row {
@@ -437,7 +447,7 @@ private fun ResultCard(r: RankedResult, store: StoreRecipe?, saved: Boolean, onT
             }
         }
     }
-    ResultMenu(menu, { menu = false }, p.name, p.url, saved, onToggleSave)
+    ResultMenu(menu, { menu = false }, p.name, p.url, saved, onToggleSave, p.imageUrl)
     }
 }
 
@@ -476,7 +486,7 @@ private fun GroupCard(
 
 /** Long-press actions for a result: save, share, copy name, open in the phone's browser. */
 @Composable
-private fun ResultMenu(open: Boolean, onDismiss: () -> Unit, name: String, url: String, saved: Boolean, onToggleSave: () -> Unit) {
+private fun ResultMenu(open: Boolean, onDismiss: () -> Unit, name: String, url: String, saved: Boolean, onToggleSave: () -> Unit, imageUrl: String? = null) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
     val uri = androidx.compose.ui.platform.LocalUriHandler.current
@@ -494,6 +504,8 @@ private fun ResultMenu(open: Boolean, onDismiss: () -> Unit, name: String, url: 
             })
         DropdownMenuItem(text = { Text(stringResource(R.string.open_in_browser)) }, leadingIcon = { Icon(Icons.AutoMirrored.Filled.OpenInNew, null) },
             onClick = { runCatching { uri.openUri(url) }; onDismiss() })
+        if (imageUrl != null) DropdownMenuItem(text = { Text(stringResource(R.string.open_picture)) }, leadingIcon = { Icon(Icons.Filled.Image, null) },
+            onClick = { runCatching { uri.openUri(imageUrl) }; onDismiss() })
     }
 }
 

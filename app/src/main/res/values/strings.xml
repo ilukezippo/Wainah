@@ -114,4 +114,5 @@
     </plurals>
     <string name="check_now">Check now</string>
     <string name="check_done">Checked %1$d saved items · %2$d cheaper or back in stock</string>
+    <string name="open_picture">Open picture</string>
 </resources>
