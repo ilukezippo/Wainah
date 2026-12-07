@@ -320,6 +320,22 @@ class AutoExtractorTest {
         assertEquals(listOf(photo, null), out.map { it.imageUrl })
     }
 
+
+    private val NBSP = "\u00A0"
+
+    @Test fun odooPagesWithRegularInASectionClass() {
+        // WiFi Games (Odoo, 2026-12-07): "<span class=oe_currency_value>195.000</span>&nbsp;KD" — a non-breaking space.
+        val tile = { slug: String, p: String -> """<div class="oe_product"><a href="/shop/$slug"><img src="/web/image/$slug.jpg"></a>
+            <h6><a href="/shop/$slug">PlayStation $slug</a></h6>
+            <span class="wifi-games-product-price-from">From</span><span class="mb-0"><span class="oe_currency_value">$p</span>${NBSP}KD</span></div>""" }
+        // The whole grid sits in <section class="o_wsale_products_opt_name_color_regular">: "regular" there is a display
+        // option, not an old (regular) price.
+        val html = "<html><body><section class=\"o_wsale_products_opt_name_color_regular\"><div class=\"grid\">" +
+            tile("ps5-slim-3921", "195.000") + tile("pulse-elite-5016", "45.000") + "</div></section></body></html>"
+        val out = AutoExtractor.extract(html, "https://www.wifi-games-kw.com/shop?search=ps5", recipe)
+        assertEquals(listOf("195", "45"), out.map { it.price?.stripTrailingZeros()?.toPlainString() })
+    }
+
 }
 
 class JsonExtractorExtrasTest {

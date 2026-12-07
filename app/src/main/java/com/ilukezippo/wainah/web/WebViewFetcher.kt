@@ -22,8 +22,8 @@ import kotlin.coroutines.resume
 
 /** Fallback for JS-rendered stores: loads the search page off-screen and reads the rendered HTML. */
 class WebViewFetcher(private val context: Context) : StoreFetcher {
-    // 5 pages at a time; each page gets 20 s from when its turn starts (load + up to 5 s waiting for results).
-    private val gate = com.ilukezippo.wainah.core.search.PageGate(permits = 5, pageTimeoutMs = 20_000)
+    // 8 pages at a time; each page gets 20 s from when its turn starts (load + up to 5 s waiting for results).
+    private val gate = com.ilukezippo.wainah.core.search.PageGate(permits = 8, pageTimeoutMs = 20_000)
 
     override suspend fun fetch(recipe: StoreRecipe, query: String): List<ProductResult> = gate.run {
         val url = recipe.buildSearchUrl(query)

@@ -26,11 +26,4 @@ class StoreFilterTest {
     @Test fun withResultsOnlyHidesEmptyAndFailedStores() {
         assertEquals(listOf("blink", "xcite"), storeRows(stores, statuses, "", true).map { it.store.id })
     }
-
-    @Test fun tappingStoresTogglesThemAndAllOnMeansNoFilter() {
-        val all = setOf("xcite", "blink", "jarir")
-        assertEquals(setOf("blink", "jarir"), toggleStore(null, all, "xcite"))        // from "all stores"
-        assertEquals(setOf("blink"), toggleStore(setOf("blink", "jarir"), all, "jarir"))
-        assertEquals(null, toggleStore(setOf("blink", "jarir"), all, "xcite"))        // every store on again = no filter
-    }
 }

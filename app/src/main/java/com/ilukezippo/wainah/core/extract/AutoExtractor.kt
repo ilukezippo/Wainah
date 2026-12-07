@@ -14,10 +14,11 @@ import org.jsoup.nodes.Element
  */
 object AutoExtractor {
     // "د.ك", "د ك", "د. ك" — but not د+ك inside a word ("عندك", "دكان").
-    private const val CUR = """(?:KWD|K\.?D\.?|(?<![\u0621-\u064A])د(?:\s*\.\s*|\s+)ك(?![\u0621-\u064A])|دينار)"""
+    private const val CUR = """(?:KWD|K\.?D\.?|(?<![\u0621-\u064A])د(?:[\s\u00A0]*\.[\s\u00A0]*|[\s\u00A0]+)ك(?![\u0621-\u064A])|دينار)"""
     // "35 000 KWD" (Snoonu, Ajmal's home page) writes 35.000 with a space for the decimal point.
     private const val NUM = """(?:[\d٠-٩]{1,4}[ \u00A0\u202F][\d٠-٩]{3}(?![\d٠-٩])|[\d٠-٩][\d.,٫٬]*)"""
-    private val price = Regex("""(?i)(?<![A-Za-z])$CUR\s*$NUM|$NUM\s*$CUR(?![A-Za-z])""")
+    // [\s\u00A0\u202F]: Odoo shops (WiFi Games) put a non-breaking space before "KD", which \s does not cover.
+    private val price = Regex("""(?i)(?<![A-Za-z])$CUR[\s\u00A0\u202F]*$NUM|$NUM[\s\u00A0\u202F]*$CUR(?![A-Za-z])""")
     private val skipImg = Regex("""(?i)placeholder|\.svg|icon|logo|wishlist|badge|sprite|loader|spinner|blank\.|label|ribbon|sticker|campaign|/tag|flag""")
     private val outOfStock = Regex("""(?i)out of stock|sold out|unavailable|غير متوفر|نفذ|نفدت""")
     private val inStock = Regex("""(?i)add to cart|add to bag|add to basket|buy now|in stock|available|أضف|اضف|اشتر|متوفر""")
@@ -51,9 +52,18 @@ object AutoExtractor {
 
     /** The current-price text of [e], or null: the innermost element with a price that is not an old price.
      *  "<p><s>15 KD</s>11.500 KD</p>" counts too — its own text beside the crossed-out price. */
+    /** An old price is the element itself or a near wrapper (<s>, class "old-price"…). Not a far ancestor: WiFi Games
+     *  wraps its whole grid in <section class="o_wsale_products_opt_name_color_regular">. */
+    private fun isOldPrice(e: Element): Boolean {
+        var p: Element? = e
+        // …and small: a crossed-out price box holds a price or two, never a whole product grid.
+        repeat(4) { if (p == null || p.tagName() == "body") return false; if (p.`is`(oldPriceSel) && p.text().length <= 60) return true; p = p.parent() }
+        return false
+    }
+
     private fun priceTextOf(e: Element): String? {
         val t = e.text()
-        if (t.length > 40 || !price.containsMatchIn(t) || e.closest(oldPriceSel) != null) return null
+        if (t.length > 40 || !price.containsMatchIn(t) || isOldPrice(e)) return null
         // "-1.000 د.ك" (MobiCrown sale badge) is a discount, not the price.
         if (t.trimStart().firstOrNull() in setOf('-', '−', '–')) return null
         // "You saved KD 1.400" (Jarir) is a discount, not the price.

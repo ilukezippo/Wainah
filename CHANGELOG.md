@@ -6,9 +6,11 @@
 - Fixed: prices written "35 000 KWD" (space for the decimal point) read as 0 (Snoonu)
 - Fixed: a "-1.000 KD" sale badge was read as the price (MobiCrown)
 - CazaSouq moved to "Ships to Kuwait"
-- **Filter by store is back**, at the top of Filters: tap stores to show or hide their results, All / None, find a store
+- **Store filter** now first in Filters and open: tick stores, All / None, With results, find a store
 - Fixed: Jarir (and other slow stores) sometimes missing: the app now waits until the store's results have appeared instead of a fixed 1.5 s
 - Fixed: stores far down the in-app browser line (47 stores, 5 at a time) timed out before their turn — MobiCrown, Yeeb, Snoonu, SAF, CazaSouq and more showed nothing
+- Fixed: WiFi Games found no products (a page section named "…_regular" made every price look like an old price)
+- Faster: 8 stores load in the in-app browser at once (was 5)
 - Fixed: Jarir showed the brand logo or no picture on some cards
 - Fixed: Jarir showed the "You saved" amount as the price, and the brand logo instead of the product photo
 
