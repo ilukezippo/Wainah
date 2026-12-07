@@ -94,6 +94,7 @@ class FallbackFetcher(private val primary: StoreFetcher, private val secondary: 
 /** Image requests look like a phone browser's: many store CDNs refuse OkHttp's default User-Agent or no Referer. */
 fun okhttp3.Request.withBrowserHeaders(): okhttp3.Request = newBuilder()
     .header("User-Agent", MOBILE_UA)
-    .header("Accept", "image/avif,image/webp,image/apng,image/*,*/*;q=0.8")
+    // No AVIF: some store CDNs (Tbark) then send AVIF, which phones fail to show.
+    .header("Accept", "image/webp,image/png,image/jpeg,image/*;q=0.8,*/*;q=0.5")
     .apply { if (header("Referer") == null) header("Referer", "${url.scheme}://${url.host}/") }
     .build()

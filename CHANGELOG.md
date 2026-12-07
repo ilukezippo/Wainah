@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.2 (coming)
+- Fixed: missing pictures from stores whose servers sent AVIF images (Tbark); pictures are now asked for as WebP/PNG/JPEG.
 - Fixed: a store's "Most popular" side box showed the same product twice (Kash5a).
 - Long-press a result → Open picture; a missing picture and a picture that failed to load now look different.
 - Fixed: Stardust Perfume results had no pictures (now read from its product data feed).
