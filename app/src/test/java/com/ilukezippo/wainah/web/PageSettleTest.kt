@@ -23,3 +23,13 @@ class PageSettleTest {
         assertTrue(PageSettle.ready(5_000, List(10) { 1 }))
     }
 }
+
+class PageSettleEarlyTest {
+    @Test fun earlyReadOnlyOnceEnoughPricesStopChanging() {
+        org.junit.Assert.assertFalse(PageSettle.readyEarly(1_000, listOf(5, 5)))          // too soon
+        org.junit.Assert.assertFalse(PageSettle.readyEarly(2_000, listOf(0, 0)))          // nothing yet: never early
+        org.junit.Assert.assertFalse(PageSettle.readyEarly(2_000, listOf(3, 8)))          // still growing
+        org.junit.Assert.assertTrue(PageSettle.readyEarly(2_000, listOf(3, 8, 8)))
+        org.junit.Assert.assertFalse(PageSettle.readyEarly(60_000, listOf(0, 0)))         // no time limit on this path
+    }
+}

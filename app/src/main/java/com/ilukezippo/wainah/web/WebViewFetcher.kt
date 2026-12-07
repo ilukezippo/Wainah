@@ -58,15 +58,40 @@ class WebViewFetcher(private val context: Context) : StoreFetcher {
             loadsImagesAutomatically = false
             blockNetworkImage = true
         }
+        fun read(view: WebView) = view.evaluateJavascript("document.documentElement.outerHTML") { raw ->
+            done(runCatching { JSONTokener(raw).nextValue() as String }.getOrDefault(""))
+        }
         web.webViewClient = object : WebViewClient() {
             var warming = warmUrl != null
+            var earlyStarted = false
+
+            // Trackers, ads, fonts and video are not needed to read prices; skipping them finishes the page sooner.
+            override fun shouldInterceptRequest(view: WebView, req: android.webkit.WebResourceRequest): android.webkit.WebResourceResponse? =
+                if (WebBlock.shouldBlock(req.url.toString())) android.webkit.WebResourceResponse("text/plain", "utf-8", java.io.ByteArrayInputStream(ByteArray(0)))
+                else null
+
+            // As soon as the results page starts drawing, look for prices; read once they stop changing,
+            // without waiting for every picture and tracker to finish loading. (Not for scroll stores, which must scroll first.)
+            override fun onPageCommitVisible(view: WebView, u: String) {
+                if (warming || scroll || earlyStarted) return
+                earlyStarted = true
+                val start = android.os.SystemClock.uptimeMillis()
+                val counts = mutableListOf<Int>()
+                fun look() {
+                    if (finished) return
+                    view.evaluateJavascript(PageSettle.COUNT_PRICES_JS) { n ->
+                        counts += n?.toIntOrNull() ?: 0
+                        if (PageSettle.readyEarly(android.os.SystemClock.uptimeMillis() - start, counts)) read(view)
+                        else handler.postDelayed({ look() }, PageSettle.STEP_MS)
+                    }
+                }
+                handler.postDelayed({ look() }, PageSettle.STEP_MS)
+            }
+
             override fun onPageFinished(view: WebView, u: String) {
                 if (warming) { warming = false; view.loadUrl(url); return }
                 handler.removeCallbacksAndMessages(null)
                 if (scroll) view.evaluateJavascript(SCROLL_JS, null)
-                fun read() = view.evaluateJavascript("document.documentElement.outerHTML") { raw ->
-                    done(runCatching { JSONTokener(raw).nextValue() as String }.getOrDefault(""))
-                }
                 // Look every half second until the prices stop changing (Jarir draws its results seconds after loading).
                 val start = android.os.SystemClock.uptimeMillis() + (if (scroll) SCROLL_MS else 0L)
                 val counts = mutableListOf<Int>()
@@ -74,7 +99,7 @@ class WebViewFetcher(private val context: Context) : StoreFetcher {
                     if (finished) return
                     view.evaluateJavascript(PageSettle.COUNT_PRICES_JS) { n ->
                         counts += n?.toIntOrNull() ?: 0
-                        if (PageSettle.ready(android.os.SystemClock.uptimeMillis() - start, counts)) read()
+                        if (PageSettle.ready(android.os.SystemClock.uptimeMillis() - start, counts)) read(view)
                         else handler.postDelayed({ look() }, PageSettle.STEP_MS)
                     }
                 }

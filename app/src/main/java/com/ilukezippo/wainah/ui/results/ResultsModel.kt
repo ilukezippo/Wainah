@@ -99,3 +99,8 @@ fun formatClock(ms: Long): String { val s = ms.coerceAtLeast(0) / 1000; return "
 
 /** One store's time: tenths of a second under a minute ("2.5s"), m:ss above. */
 fun formatStoreTime(ms: Long): String = if (ms < 60_000) "%.1fs".format(java.util.Locale.US, ms / 1000.0) else formatClock(ms)
+
+/** Store-status list order: stores still searching first, then the slowest finished store first. */
+fun slowestFirst(ids: List<String>, statuses: Map<String, StoreStatus>, storeMs: Map<String, Long>): List<String> =
+    ids.sortedWith(compareBy<String> { val st = statuses[it]; if (st == null || st is StoreStatus.Searching) 0 else 1 }
+        .thenByDescending { storeMs[it] ?: 0L })

@@ -38,7 +38,8 @@ class PriceWatchWorker(context: Context, params: WorkerParameters) : CoroutineWo
     override suspend fun doWork(): Result {
         val app = applicationContext as WainahApp
         val settings = app.settings.flow.first()
-        if (!settings.priceAlerts || settings.saved.isEmpty()) return Result.success()
+        val manual = inputData.getBoolean(KEY_MANUAL, false)
+        if ((!settings.priceAlerts && !manual) || settings.saved.isEmpty()) return Result.success()
         val stores = app.recipes.current().associateBy { it.id }
         val updates = mutableMapOf<String, SavedItem>()
         val alerts = mutableListOf<PriceAlert>()
@@ -58,7 +59,7 @@ class PriceWatchWorker(context: Context, params: WorkerParameters) : CoroutineWo
             list.map { s -> updates[s.url]?.let { u -> s.copy(lastPrice = u.lastPrice, lastStock = u.lastStock, checkedAt = u.checkedAt) } ?: s }
         }
         alerts.forEach { notify(applicationContext, it, stores[it.item.storeId]?.nameEn ?: it.item.storeId) }
-        return Result.success()
+        return Result.success(androidx.work.workDataOf(KEY_CHECKED to updates.size, KEY_ALERTS to alerts.size))
     }
 
     companion object {
@@ -67,6 +68,18 @@ class PriceWatchWorker(context: Context, params: WorkerParameters) : CoroutineWo
         const val CHANNEL = "price_alerts"
         const val EXTRA_URL = "open_url"
         const val EXTRA_TITLE = "open_title"
+
+        const val KEY_MANUAL = "manual"
+        const val KEY_CHECKED = "checked"
+        const val KEY_ALERTS = "alerts"
+
+        /** "Check now" on the Saved screen: runs the same check once, right away. */
+        fun checkNow(context: Context): java.util.UUID {
+            val req = androidx.work.OneTimeWorkRequestBuilder<PriceWatchWorker>()
+                .setInputData(androidx.work.workDataOf(KEY_MANUAL to true)).build()
+            WorkManager.getInstance(context).enqueueUniqueWork("price-watch-now", androidx.work.ExistingWorkPolicy.REPLACE, req)
+            return req.id
+        }
 
         fun schedule(context: Context) {
             val req = PeriodicWorkRequestBuilder<PriceWatchWorker>(1, TimeUnit.DAYS)

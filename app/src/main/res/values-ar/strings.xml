@@ -124,4 +124,6 @@
         <item quantity="many">+%d نتيجة جديدة</item>
         <item quantity="other">+%d نتيجة جديدة</item>
     </plurals>
+    <string name="check_now">افحص الآن</string>
+    <string name="check_done">تم فحص %1$d منتجات محفوظة · %2$d أرخص أو عاد متوفراً</string>
 </resources>

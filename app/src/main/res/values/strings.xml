@@ -112,4 +112,6 @@
         <item quantity="one">+%d new result</item>
         <item quantity="other">+%d new results</item>
     </plurals>
+    <string name="check_now">Check now</string>
+    <string name="check_done">Checked %1$d saved items · %2$d cheaper or back in stock</string>
 </resources>

@@ -31,6 +31,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -68,9 +69,28 @@ fun SavedScreen(stores: List<StoreRecipe>, onBack: () -> Unit, onOpen: (url: Str
     val settings by app.settings.flow.collectAsState(initial = Settings())
     val byId = remember(stores) { stores.associateBy { it.id } }
     val scope = rememberCoroutineScope()
-    Scaffold(topBar = {
+    val snack = remember { androidx.compose.material3.SnackbarHostState() }
+    var checkId by remember { androidx.compose.runtime.mutableStateOf<java.util.UUID?>(null) }
+    val info by remember(checkId) {
+        checkId?.let { androidx.work.WorkManager.getInstance(context).getWorkInfoByIdFlow(it) } ?: kotlinx.coroutines.flow.flowOf(null)
+    }.collectAsState(initial = null)
+    val checking = checkId != null && info?.state?.isFinished != true
+    val doneMsg = info?.takeIf { it.state.isFinished }?.let { i ->
+        stringResource(R.string.check_done, i.outputData.getInt(com.ilukezippo.wainah.alerts.PriceWatchWorker.KEY_CHECKED, 0),
+            i.outputData.getInt(com.ilukezippo.wainah.alerts.PriceWatchWorker.KEY_ALERTS, 0))
+    }
+    androidx.compose.runtime.LaunchedEffect(doneMsg) { if (doneMsg != null) { snack.showSnackbar(doneMsg); checkId = null } }
+    Scaffold(snackbarHost = { androidx.compose.material3.SnackbarHost(snack) }, topBar = {
         TopAppBar(title = { Text(stringResource(R.string.saved)) },
-            navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } })
+            navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back)) } },
+            actions = {
+                if (settings.saved.isNotEmpty()) {
+                    if (checking) androidx.compose.material3.CircularProgressIndicator(Modifier.padding(12.dp).size(24.dp), strokeWidth = 2.dp)
+                    else androidx.compose.material3.TextButton(onClick = { checkId = com.ilukezippo.wainah.alerts.PriceWatchWorker.checkNow(context) }) {
+                        Text(stringResource(R.string.check_now))
+                    }
+                }
+            })
     }) { pad ->
         if (settings.saved.isEmpty()) Column(Modifier.padding(pad).fillMaxSize().padding(32.dp),
             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
@@ -79,6 +99,10 @@ fun SavedScreen(stores: List<StoreRecipe>, onBack: () -> Unit, onOpen: (url: Str
             Text(stringResource(R.string.no_saved), style = MaterialTheme.typography.titleMedium)
             Text(stringResource(R.string.no_saved_hint), color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
         } else LazyColumn(Modifier.padding(pad), contentPadding = PaddingValues(12.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            item(key = "alerts-hint") {
+                Text(stringResource(R.string.price_alerts_hint), style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 4.dp, vertical = 4.dp))
+            }
             items(settings.saved, key = { it.url }) { item ->
                 SavedCard(item, byId[item.storeId], onClick = { onOpen(item.url, item.name) },
                     onShare = { shareLink(context, item.name, item.url) },

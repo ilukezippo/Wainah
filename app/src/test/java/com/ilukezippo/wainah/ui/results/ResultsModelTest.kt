@@ -45,6 +45,13 @@ class ResultsModelTest {
         assertEquals("0.4s", formatStoreTime(400)); assertEquals("2.5s", formatStoreTime(2_480)); assertEquals("1:03", formatStoreTime(63_000))
     }
 
+    @Test fun statusListPutsStoresStillSearchingThenSlowestFirst() {
+        val ids = listOf("a", "b", "c", "d")
+        val order = slowestFirst(ids, statuses = mapOf("a" to StoreStatus.Done(1), "b" to StoreStatus.Done(0), "c" to StoreStatus.Done(2)),
+            storeMs = mapOf("a" to 2_000L, "b" to 9_000L, "c" to 4_000L))
+        assertEquals(listOf("d", "b", "c", "a"), order)
+    }
+
     @Test fun atTopResultsShowImmediately() {
         val m = model()
         m.onEvent(res("a", "10", "5"))

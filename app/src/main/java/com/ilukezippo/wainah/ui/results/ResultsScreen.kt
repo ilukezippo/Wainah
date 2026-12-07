@@ -160,7 +160,8 @@ fun ProductResults(vm: ResultsViewModel, onOpen: (url: String, title: String) ->
                         else stringResource(R.string.searching_progress, s.done, pluralStringResource(R.plurals.stores_count, s.total, s.total)),
                         style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Icon(Icons.Filled.Timer, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (s.finished) Icon(Icons.Filled.Timer, null, Modifier.size(16.dp), tint = MaterialTheme.colorScheme.primary)
+                    else androidx.compose.material3.CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                     Spacer(Modifier.width(4.dp))
                     Text(formatClock(s.elapsedMs(now)), style = MaterialTheme.typography.labelLarge,
                         color = if (s.finished) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
@@ -279,8 +280,10 @@ fun ProductResults(vm: ResultsViewModel, onOpen: (url: String, title: String) ->
             Icon(Icons.Filled.Refresh, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
             Text(stringResource(R.string.retry_failed, retry))
         }
+        val byId = remember(vm.stores) { vm.stores.associateBy { it.id } }
+        val ordered = remember(s.statuses, s.storeMs) { slowestFirst(vm.stores.map { it.id }, s.statuses, s.storeMs).mapNotNull { byId[it] } }
         LazyColumn(contentPadding = PaddingValues(bottom = 24.dp)) {
-            items(vm.stores, key = { it.id }) { store ->
+            items(ordered, key = { it.id }) { store ->
                 val st = s.statuses[store.id] ?: StoreStatus.Searching
                 val canOpen = st is StoreStatus.LinkOnly || st is StoreStatus.Blocked || st is StoreStatus.Failed || st is StoreStatus.Done
                 Row(
@@ -290,6 +293,8 @@ fun ProductResults(vm: ResultsViewModel, onOpen: (url: String, title: String) ->
                 ) {
                     StoreLogo(store, 32.dp); Spacer(Modifier.width(12.dp))
                     Text(store.displayName(), Modifier.weight(1f))
+                    s.storeMs[store.id]?.let { ms -> Text(formatStoreTime(ms), style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(end = 10.dp)) }
                     StatusLabel(st)
                 }
             }

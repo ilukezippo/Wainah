@@ -1,6 +1,9 @@
 # Changelog
 
 ## 1.2 (coming)
+- Spinner next to "Searching…"; the store status list shows the slowest stores first, with each store's time.
+- Faster in-app-browser stores: results are read as soon as prices show (no waiting for pictures/trackers), and trackers, ads, fonts and video are not loaded.
+- Saved: "Check now" runs the price-alert check right away and says what it found.
 - Search timer: a live counter next to "Searching…" that stops when the search finishes; the store list shows each store's time.
 - Filters and Sort are now separate: Filters on the left, a Sort menu on the right.
 - New Honey category (The 3 Beez, Mujeza).
