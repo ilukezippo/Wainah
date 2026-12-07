@@ -55,6 +55,14 @@ class NewFeedsTest {
         assertEquals(BigDecimal("3.9"), r[1].price); assertEquals(BigDecimal("4.5"), r[1].oldPrice)
     }
 
+    @Test fun stardustWooFeedHasPhotosAndTwoDecimalPrices() {
+        val p = one("stardust", """[{"name":"9 PM Night Out","prices":{"price":"1300","regular_price":"1688","sale_price":"1300","currency_minor_unit":2},
+            "permalink":"https://stardustperfume.com/product/9-pm-night-out/","images":[{"src":"https://stardustperfume.com/wp-content/uploads/2026/02/9-PM-Night-Out-Afnan-Perfumes.webp"}],"is_in_stock":true}]""")
+        assertEquals(0, BigDecimal("13.000").compareTo(p.price)); assertEquals(0, BigDecimal("16.880").compareTo(p.oldPrice))
+        assertEquals("https://stardustperfume.com/wp-content/uploads/2026/02/9-PM-Night-Out-Afnan-Perfumes.webp", p.imageUrl)
+        assertEquals(StockStatus.IN_STOCK, p.stock)
+    }
+
     @Test fun storesWhosePagesCarryThePricesAreReadDirectly() {
         listOf("emarket", "chips", "gofresh", "cavaraty", "gamewavez", "hadafy", "gamespot")
             .forEach { assertEquals(it, Method.HTML, stores.getValue(it).method) }

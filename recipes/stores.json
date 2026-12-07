@@ -3334,12 +3334,25 @@
    "nameAr": "ستاردست",
    "homepage": "https://stardustperfume.com/",
    "group": "LOCAL",
-   "method": "HTML",
-   "searchUrl": "https://stardustperfume.com/?s={query}&post_type=product",
+   "method": "API",
    "categories": [
     "perfumes",
     "beauty"
    ],
+   "searchUrl": "https://stardustperfume.com/wp-json/wc/store/v1/products?search={query}&per_page=20",
+   "fields": {
+    "items": "",
+    "name": "name",
+    "price": "prices.price",
+    "oldPrice": "prices.regular_price",
+    "image": "images.0.src",
+    "link": "permalink",
+    "inStock": "is_in_stock",
+    "inStockTrue": [
+     "true"
+    ],
+    "priceScale": 2
+   },
    "logo": "https://www.google.com/s2/favicons?domain=stardustperfume.com&sz=128"
   },
   {
