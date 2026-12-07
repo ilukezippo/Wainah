@@ -280,6 +280,19 @@ class AutoExtractorTest {
         assertEquals(photo, out[0].imageUrl)
     }
 
+
+    @Test fun mobicrownSaleBadgeWithMinusIsNotThePrice() {
+        // MobiCrown (OSOSS, 2026-12-07): a "-1.000 د.ك" sale badge comes before the price.
+        val tile = { slug: String, badge: String, now: String -> """<div class="new-product-box-small"><a href="/products/$slug"><img src="https://cdn.ososs.com/$slug.jpg">
+            <span class="product-badge product-badge--sale"><span class="product-badge__label">$badge</span></span></a>
+            <a href="/products/$slug"><h3 class="product-name">شاحن $slug</h3></a>
+            <div class="p-0 d-flex"><span class="product-price">$now</span><span class="product-currency">د.ك</span></div></div>""" }
+        val html = "<html><body><div class=\"grid\">" + tile("car-38w", "-1.000 د.ك", "2.000") + tile("samsung-45w", "−4.000 د.ك", "9.000") +
+            tile("fitbit", "", "4.950") + "</div></body></html>"
+        val out = AutoExtractor.extract(html, "https://mobicrownkw.com/search?q=charger", recipe)
+        assertEquals(listOf("2", "9", "4.95"), out.map { it.price?.stripTrailingZeros()?.toPlainString() })
+    }
+
 }
 
 class JsonExtractorExtrasTest {

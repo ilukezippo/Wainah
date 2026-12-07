@@ -2,7 +2,8 @@
 
 ## Unreleased
 
-- New: RMS KPC (PC parts)
+- New: RMS KPC (PC parts), Xmart Mobiles, WiFi Games, Alwan, MobiCrown, Yeeb (groceries)
+- Fixed: a "-1.000 KD" sale badge was read as the price (MobiCrown)
 - CazaSouq moved to "Ships to Kuwait"
 - **Filter by store is back**, at the top of Filters: tap stores to show or hide their results, All / None, find a store
 - Fixed: Jarir (and other slow stores) sometimes missing: the app now waits until the store's results have appeared instead of a fixed 1.5 s

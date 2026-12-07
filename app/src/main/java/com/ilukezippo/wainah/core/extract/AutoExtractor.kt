@@ -53,6 +53,8 @@ object AutoExtractor {
     private fun priceTextOf(e: Element): String? {
         val t = e.text()
         if (t.length > 40 || !price.containsMatchIn(t) || e.closest(oldPriceSel) != null) return null
+        // "-1.000 د.ك" (MobiCrown sale badge) is a discount, not the price.
+        if (t.trimStart().firstOrNull() in setOf('-', '−', '–')) return null
         // "You saved KD 1.400" (Jarir) is a discount, not the price.
         if (savedLabel.containsMatchIn(t) || e.parents().take(6).any { savedLabel.containsMatchIn(it.ownText()) }) return null
         if (e.children().none { price.containsMatchIn(it.text()) }) return t

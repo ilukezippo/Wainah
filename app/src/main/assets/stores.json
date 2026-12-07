@@ -2751,6 +2751,111 @@
    ]
   },
   {
+   "id": "xmart",
+   "nameEn": "Xmart Mobiles",
+   "nameAr": "إكسمارت موبايلز",
+   "homepage": "https://xmartmobiles.com/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "phones",
+    "electronics"
+   ],
+   "searchUrl": "https://xmartmobiles.com/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://xmartmobiles.com"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=xmartmobiles.com&sz=128"
+  },
+  {
+   "id": "wifigames",
+   "nameEn": "WiFi Games",
+   "nameAr": "واي فاي قيمز",
+   "homepage": "https://www.wifi-games-kw.com/",
+   "group": "LOCAL",
+   "method": "HTML",
+   "searchUrl": "https://www.wifi-games-kw.com/shop?search={query}",
+   "categories": [
+    "gaming",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=www.wifi-games-kw.com&sz=128",
+   "payLater": [
+    "deema",
+    "taly"
+   ]
+  },
+  {
+   "id": "alwan",
+   "nameEn": "Alwan",
+   "nameAr": "ألوان",
+   "homepage": "https://alwan.kw/",
+   "group": "LOCAL",
+   "method": "API",
+   "categories": [
+    "phones",
+    "electronics"
+   ],
+   "searchUrl": "https://alwan.kw/search/suggest.json?q={query}&resources[type]=product&resources[limit]=10",
+   "fields": {
+    "items": "resources.results.products",
+    "name": "title",
+    "price": "price",
+    "oldPrice": "compare_at_price_max",
+    "image": "image",
+    "link": "url",
+    "inStock": "available",
+    "inStockTrue": [
+     "true"
+    ],
+    "linkPrefix": "https://alwan.kw"
+   },
+   "logo": "https://www.google.com/s2/favicons?domain=alwan.kw&sz=128"
+  },
+  {
+   "id": "mobicrown",
+   "nameEn": "MobiCrown",
+   "nameAr": "موبي كراون",
+   "homepage": "https://mobicrownkw.com/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://mobicrownkw.com/search?q={query}",
+   "categories": [
+    "phones",
+    "electronics"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=mobicrownkw.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
+  },
+  {
+   "id": "yeeb",
+   "nameEn": "Yeeb",
+   "nameAr": "ييب",
+   "homepage": "https://yeebapp.com/",
+   "group": "LOCAL",
+   "method": "WEBVIEW",
+   "searchUrl": "https://yeebapp.com/search?q={query}",
+   "categories": [
+    "groceries"
+   ],
+   "logo": "https://www.google.com/s2/favicons?domain=yeebapp.com&sz=128",
+   "payLater": [
+    "deema"
+   ]
+  },
+  {
    "id": "rmskpc",
    "nameEn": "RMS KPC",
    "nameAr": "آر إم إس",

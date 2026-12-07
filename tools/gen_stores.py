@@ -182,6 +182,12 @@ S = [
     page("smq","SMQ","إس إم كيو","https://www.smqkw.com/en/","https://www.smqkw.com/en/products/search?keyword={query}","WEBVIEW",["electronics","phones"]),
     page("union","Union Electronics","يونيون إلكترونيكس","https://www.unionelectronics.store/kw/ar/","https://www.unionelectronics.store/kw/ar/search?q={query}","WEBVIEW",["electronics","home"]),
     page("vecasa","Vecasa","ڤيكاسا","https://vecasakw.com/en","https://vecasakw.com/en/search?q={query}&keyword={query}","LINK_ONLY",["home"]),
+    # Checked in Chrome 2026-12-07
+    shopify("xmart","Xmart Mobiles","إكسمارت موبايلز","https://xmartmobiles.com/",["phones","electronics"]),
+    page("wifigames","WiFi Games","واي فاي قيمز","https://www.wifi-games-kw.com/","https://www.wifi-games-kw.com/shop?search={query}","HTML",["gaming","electronics"]),
+    shopify("alwan","Alwan","ألوان","https://alwan.kw/",["phones","electronics"]),
+    page("mobicrown","MobiCrown","موبي كراون","https://mobicrownkw.com/","https://mobicrownkw.com/search?q={query}","WEBVIEW",["phones","electronics"]),
+    page("yeeb","Yeeb","ييب","https://yeebapp.com/","https://yeebapp.com/search?q={query}","WEBVIEW",["groceries"]),
     page("rmskpc","RMS KPC","آر إم إس","https://rmskpc.com/","https://rmskpc.com/?s={query}&post_type=product","HTML",["gaming","electronics"]),
     # Perfumes (checked in the browser 2026-12-04)
     page("tps","The Perfume Smell","ذا بيرفيوم سمل","https://www.theperfumesmell.com/","https://www.theperfumesmell.com/search/{query}","WEBVIEW",["perfumes","beauty"]),
@@ -235,7 +241,8 @@ PAY_LATER = {
     "ikea": ["deema"], "ubuy": ["deema"], "taw9eel": ["deema"], "aabworld": ["deema"],
     "smq": ["deema"], "firefly": ["taly"], "jamali": ["taly"], "alebdaa": ["taly"], "vecasa": ["deema"],
     "tps": ["deema", "taly"], "alshayaperfumes": ["deema"], "ajmal": ["deema"], "reef": ["deema"],
-    "sedra": ["taly"], "mubkhar": ["deema"]
+    "sedra": ["taly"], "mubkhar": ["deema"],
+    "wifigames": ["deema", "taly"], "mobicrown": ["deema"], "yeeb": ["deema"]
 }
 for st in S:
     if st["id"] in PAY_LATER: st["payLater"] = PAY_LATER[st["id"]]
