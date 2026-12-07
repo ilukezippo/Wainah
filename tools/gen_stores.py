@@ -56,7 +56,7 @@ S = [
  shopify("webstore","Web Store","ويب ستور","https://webstoreshops.com/",["phones","electronics"]),
  dict(page("itcity","IT City","آي تي سيتي","https://itcityonlinestore.com/","https://itcityonlinestore.com/search?value={query}","WEBVIEW",["electronics","phones","gaming"]), warmUp=True),
  page("cos","COS","كوس","https://kw.cos.com/en/","https://kw.cos.com/en/search?q={query}","WEBVIEW",["fashion"]),
- page("jarir","Jarir Bookstore","مكتبة جرير","https://www.jarir.com/kw-en/","https://www.jarir.com/kw-en/catalogsearch/result?search={query}","WEBVIEW",["books-office","electronics","phones","gaming"]),
+ dict(page("jarir","Jarir Bookstore","مكتبة جرير","https://www.jarir.com/kw-en/","https://www.jarir.com/kw-en/catalogsearch/result?search={query}","WEBVIEW",["books-office","electronics","phones","gaming"]), scroll=True),  # Jarir draws card photos only once on screen
  shopify("pinoyhyper","Pinoy Hyper","بينوي هايبر","https://pinoyhyper.com/",["groceries"]),
  page("sheeel","Sheeel","شيل","https://www.sheeel.com/en/","https://www.sheeel.com/en/catalogsearch/result/?q={query}","WEBVIEW",["marketplaces","home","beauty"]),
  page("geekay","Geekay","جيكاي","https://www.geekay.com/kuwait_en/","https://www.geekay.com/kuwait_en/catalogsearch/result/?q={query}","HTML",["gaming","electronics"]),

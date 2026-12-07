@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2 (coming)
 
 - New: RMS KPC (PC parts), Xmart Mobiles, WiFi Games, Alwan, MobiCrown, Yeeb (groceries), Snoonu, The 3 Beez, Mujeza, Ginza Market, SAF Kuwait
 - Fixed: prices written "35 000 KWD" (space for the decimal point) read as 0 (Snoonu)
@@ -8,6 +8,8 @@
 - CazaSouq moved to "Ships to Kuwait"
 - **Filter by store is back**, at the top of Filters: tap stores to show or hide their results, All / None, find a store
 - Fixed: Jarir (and other slow stores) sometimes missing: the app now waits until the store's results have appeared instead of a fixed 1.5 s
+- Fixed: stores far down the in-app browser line (47 stores, 5 at a time) timed out before their turn — MobiCrown, Yeeb, Snoonu, SAF, CazaSouq and more showed nothing
+- Fixed: Jarir showed the brand logo or no picture on some cards
 - Fixed: Jarir showed the "You saved" amount as the price, and the brand logo instead of the product photo
 
 ## 1.1 — 2026-12-05

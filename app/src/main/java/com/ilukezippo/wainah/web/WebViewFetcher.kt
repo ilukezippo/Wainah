@@ -16,17 +16,16 @@ import com.ilukezippo.wainah.core.search.StoreFetcher
 import com.ilukezippo.wainah.core.search.looksBlocked
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import org.json.JSONTokener
 import kotlin.coroutines.resume
 
 /** Fallback for JS-rendered stores: loads the search page off-screen and reads the rendered HTML. */
 class WebViewFetcher(private val context: Context) : StoreFetcher {
-    private val gate = Semaphore(5)
+    // 5 pages at a time; each page gets 20 s from when its turn starts (load + up to 5 s waiting for results).
+    private val gate = com.ilukezippo.wainah.core.search.PageGate(permits = 5, pageTimeoutMs = 20_000)
 
-    override suspend fun fetch(recipe: StoreRecipe, query: String): List<ProductResult> = gate.withPermit {
+    override suspend fun fetch(recipe: StoreRecipe, query: String): List<ProductResult> = gate.run {
         val url = recipe.buildSearchUrl(query)
         val html = withContext(Dispatchers.Main) { render(url, recipe.scroll, recipe.homepage.takeIf { recipe.warmUp }) }
         val items = withContext(Dispatchers.Default) { HtmlExtractor.extract(html, url, recipe) }

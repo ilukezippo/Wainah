@@ -47,6 +47,25 @@ class SearchEngineTest {
         assertTrue(events.contains(SearchEvent.Status("w", StoreStatus.Done(1))))
     }
 
+    @Test fun storesWaitingTheirTurnInTheBrowserDoNotTimeOut() = runTest {
+        // 47 in-app-browser stores, 5 pages at a time, ~6 s each (measured: page load + waiting for results).
+        // The last ones start ~55 s in; their own page must get its full time, not what is left of the search's.
+        val gate = PageGate(permits = 5, pageTimeoutMs = 20_000)
+        val f = FakeFetcher { r -> gate.run { delay(6_000); listOf(item(r.id)) } }
+        val stores = (1..47).map { store("w$it", Method.WEBVIEW) }
+        val events = SearchEngine(mapOf(Method.WEBVIEW to f), { 0L }).search("q", stores).toList()
+        val failed = events.filterIsInstance<SearchEvent.Status>().filter { it.status is StoreStatus.Failed }.map { it.storeId }
+        assertEquals(emptyList<String>(), failed)
+    }
+
+    @Test fun aStuckPageStillTimesOutOnItsOwn() = runTest {
+        val gate = PageGate(permits = 5, pageTimeoutMs = 20_000)
+        val f = FakeFetcher { r -> gate.run { delay(if (r.id == "stuck") 60_000 else 1_000); listOf(item(r.id)) } }
+        val events = SearchEngine(mapOf(Method.WEBVIEW to f), { 0L }).search("q", listOf(store("stuck", Method.WEBVIEW), store("ok", Method.WEBVIEW))).toList()
+        assertTrue(events.contains(SearchEvent.Status("stuck", StoreStatus.Failed("timeout"))))
+        assertTrue(events.contains(SearchEvent.Status("ok", StoreStatus.Done(1))))
+    }
+
     @Test fun blockedExceptionMarksBlocked() = runTest {
         val f = FakeFetcher { throw BlockedException("403") }
         val events = SearchEngine(mapOf(Method.HTML to f), { 0L }).search("q", listOf(store("a"))).toList()

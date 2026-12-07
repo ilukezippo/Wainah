@@ -304,6 +304,22 @@ class AutoExtractorTest {
         assertEquals(listOf("35", "150", "4.5", "0.99"), out.map { it.price?.stripTrailingZeros()?.toPlainString() })
     }
 
+
+    @Test fun jarirBrandLogoAndNewArrivalBadgeAreNeverTheProductPhoto() {
+        // Jarir (2026-12-07): each card has the photo, a "New Arrival" badge and the brand logo (alt "Anker").
+        // On a phone the photo may not be drawn yet; then show no picture rather than the logo or the badge.
+        val photo = "https://www.jarir.com/cdn-cgi/image/fit=contain,width=380/https://ak-asset.jarir.com/akeneo-prod/asset/saas/693074.jpg"
+        val tile = { id: String, drawn: Boolean -> """<div class="product-tile"><a href="/kw-en/anker-$id.html" class="product-tile__link"></a>
+            <div class="product-tile__image"><img src="https://www.jarir.com/media/NewArrivals_EN.png" alt="New Arrival">
+            <div class="lazyload-wrapper">${if (drawn) "<img src=\"$photo\" alt=\"Anker Zolo 10000 mAh $id\">" else ""}</div></div>
+            <div class="product-name__main">Anker Zolo 10000 mAh $id</div>
+            <span class="j-price-box__current"><span class="price__currency">KD</span> 6.300</span>
+            <img src="https://www.jarir.com/brands/f47029d1_anker.png" alt="Anker" class="image"></div>""" }
+        val html = "<html><body>" + tile("1", true) + tile("2", false) + "</body></html>"
+        val out = AutoExtractor.extract(html, "https://www.jarir.com/kw-en/catalogsearch/result?search=anker", recipe)
+        assertEquals(listOf(photo, null), out.map { it.imageUrl })
+    }
+
 }
 
 class JsonExtractorExtrasTest {

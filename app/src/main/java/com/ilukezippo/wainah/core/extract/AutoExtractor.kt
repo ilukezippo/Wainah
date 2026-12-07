@@ -178,6 +178,7 @@ object AutoExtractor {
     }
 
     private val iconWords = Regex("""(?i)add to|compare|wishlist|cart|share|rating|star|/static/|icon|logo|badge|label|placeholder""")
+    private val badgeAlt = Regex("""(?i)^\s*(new arrivals?|best ?seller|sale|offer|exclusive|online exclusive|hot deal|وصل حديثا|جديد|عرض|تخفيض)\s*$""")
     private val photoExt = Regex("""(?i)\.(jpe?g|png|webp|avif)(\?|$)|fmt=|/media/|/products?/|/catalog/""")
 
     /** Picks the product photo: scores each image instead of trusting order (badges, icons and labels come first on many sites). */
@@ -186,7 +187,10 @@ object AutoExtractor {
         return card.select("img").mapIndexedNotNull { i, img ->
             val url = urlOf(img) ?: return@mapIndexedNotNull null
             val alt = img.attr("alt")
-            if (skipImg.containsMatchIn(url)) return@mapIndexedNotNull null
+            if (skipImg.containsMatchIn(url) || badgeAlt.containsMatchIn(alt)) return@mapIndexedNotNull null
+            // A brand logo (Jarir: alt "Anker" on a card for "Anker Zolo 10000 mAh") is never the product photo.
+            val altTokens = com.ilukezippo.wainah.core.results.tokens(alt).filter { it.length >= 3 }
+            if (altTokens.size == 1 && altTokens[0] in nameTokens && nameTokens.size >= 3) return@mapIndexedNotNull null
             var score = 0
             if (iconWords.containsMatchIn(alt)) score -= 5
             if (com.ilukezippo.wainah.core.results.tokens(alt).any { it in nameTokens }) score += 3

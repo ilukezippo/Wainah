@@ -30,8 +30,9 @@ class SearchEngine(
     private val fetchers: Map<Method, StoreFetcher>,
     private val clock: () -> Long,
     private val timeoutMs: Long = 15_000,
-    /** Hidden-browser stores (and HTML stores that may fall back to it) render pages, so they get longer. */
-    private val slowTimeoutMs: Long = 25_000,
+    /** Hidden-browser stores (and HTML stores that may fall back to it) wait their turn in [PageGate], which
+     *  limits each page itself; this is only a safety net for the whole wait. */
+    private val slowTimeoutMs: Long = 150_000,
     private val cacheMs: Long = 10 * 60_000,
 ) {
     private data class Entry(val at: Long, val items: List<ProductResult>)
