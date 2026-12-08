@@ -58,16 +58,14 @@ Finding who sells something in Kuwait — and who sells it cheapest — means op
 | Switch to **Stores** | Every store in a grid or list, sorted as you like; star (or long-press) to **pin** your favourites to the top |
 | Tap the progress line | Each store's status, and **try failed stores again** |
 
-## What's new in 1.1
+## What's new in 1.2
 
-- **174 stores** (was 56), and a fix for stores that had stopped answering
-- **One screen:** search, filters and results together; search again without going back
-- **Saved items with price alerts:** a daily check tells you when a saved product gets cheaper or is back in stock
-- **Find in Wainah:** share a product from another app to compare it across every store
-- **Pay later filter** with deema and Taly logos on each store
-- **Group the same product** across stores, cheapest first; **hide accessories** like cases and cables
-- Recent searches, pinned stores, grid or list store view with sorting
-- Arabic searches no longer hide stores with English product names; Arabic digits work in search and prices
+- **Faster search:** 12 stores read directly instead of through a hidden browser page, and the rest skip trackers, ads, fonts and video
+- **Search timer** and spinner while searching; the store list shows the slowest stores first, with each store's time
+- **Filters on the left, Sort on the right**, with the store filter first
+- **Honey category**, and every store now listed in every category it sells
+- **Check now** on Saved runs the price-alert check right away
+- New stores: RMS KPC, Xmart Mobiles, WiFi Games, Alwan, MobiCrown, Yeeb, Snoonu, The 3 Beez, Mujeza, Ginza Market, SAF Kuwait
 
 Everything that changed is in the [changelog](CHANGELOG.md).
 
